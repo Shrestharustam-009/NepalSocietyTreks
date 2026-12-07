@@ -1,0 +1,541 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #0f4c81;
+  --brand-accent: #2563eb;
+}
+
+@theme {
+  --color-on-error: #ffffff;
+  --color-on-background: #1c1917;
+  --color-tertiary-fixed: #ffedd5;
+  --color-surface-container-low: #f8fafc;
+  --color-tertiary-container: #c2410c;
+  --color-primary-fixed: #dbeafe;
+  --color-surface-variant: #e4e8ec;
+  --color-secondary-container: #e4e8ec;
+  --color-on-surface: #1c1917;
+  --color-error-container: #ffdad6;
+  --color-outline: #64748b;
+  --color-surface-container-highest: #dce3ea;
+  --color-on-primary-fixed-variant: #104b87;
+  --color-surface-container-lowest: #ffffff;
+  --color-primary: #104b87;
+  --color-primary-light: #2c6fb0;
+  --color-primary-dark: #0a355f;
+  --color-primary-muted: #104b8726;
+  --color-on-tertiary: #ffffff;
+  --color-on-surface-variant: #57534d;
+  --color-outline-variant: #e2e8f0;
+  --color-surface-bright: #ffffff;
+  --color-inverse-on-surface: #f8fafc;
+  --color-surface-container: #f1f5f9;
+  --color-on-tertiary-fixed-variant: #9a3412;
+  --color-surface-tint: #104b87;
+  --color-secondary-fixed-dim: #c8d0d8;
+  --color-primary-container: #0a355f;
+  --color-on-secondary-container: #334155;
+  --color-on-primary-fixed: #071e38;
+  --color-on-secondary-fixed-variant: #334155;
+  --color-primary-fixed-dim: #93c5fd;
+  --color-accent: #f05e25;
+  --color-accent-hover: #d94e18;
+  --color-accent-soft: #ff7a45;
+  --color-tertiary: #f05e25;
+  --color-on-tertiary-container: #ffedd5;
+  --color-on-secondary-fixed: #0f172a;
+  --color-surface-dim: #e2e8f0;
+  --color-secondary-fixed: #e4e8ec;
+  --color-secondary: #475569;
+  --color-surface: #ffffff;
+  --color-on-tertiary-fixed: #431407;
+  --color-tertiary-fixed-dim: #fdba74;
+  --color-inverse-surface: #071526;
+  --color-on-primary-container: #dbeafe;
+  --color-on-secondary: #ffffff;
+  --color-on-error-container: #93000a;
+  --color-surface-container-high: #e4e8ec;
+  --color-inverse-primary: #60a5fa;
+  --color-background: #ffffff;
+  --color-error: #ba1a1a;
+  --color-on-primary: #ffffff;
+  --color-gold: #f05e25;
+  --color-gold-soft: #ff7a45;
+  --color-paper: #ffffff;
+  --color-paper-foreground: #1c1917;
+  --color-paper-muted: #57534d;
+  --color-ink: #1c1917;
+
+  --spacing-margin: 2.5rem;
+  --spacing-margin-mobile: 1.25rem;
+  --spacing-gutter: 1.25rem;
+  --spacing-gutter-mobile: 0.75rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2.5rem;
+
+  --radius-DEFAULT: 1rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-full: 9999px;
+
+  --font-heading: var(--font-heading), "Outfit", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-heading), "Outfit", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-heading), "Outfit", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+  }
+  body {
+    overscroll-behavior: none;
+    background-color: #ffffff;
+    color: #1c1917;
+    font-family: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), "Outfit", "Plus Jakarta Sans", -apple-system, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* Typography Scale */
+.text-display-lg {
+  font-size: 56px;
+  line-height: 64px;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 640px) {
+  .text-display-lg {
+    font-size: 38px;
+    line-height: 44px;
+    letter-spacing: -0.015em;
+  }
+}
+
+.text-display-md {
+  font-size: 42px;
+  line-height: 48px;
+  letter-spacing: -0.015em;
+}
+@media (max-width: 640px) {
+  .text-display-md {
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.01em;
+  }
+}
+
+.text-headline-lg {
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.text-headline-md {
+  font-size: 26px;
+  line-height: 34px;
+}
+
+.text-headline-sm {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.text-body-lg {
+  font-size: 17px;
+  line-height: 28px;
+  letter-spacing: -0.005em;
+}
+
+.text-body-md {
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.text-body-sm {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.text-label-lg {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+}
+
+.text-label-md {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+}
+
+.text-label-sm {
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.08em;
+}
+
+.font-display-lg,
+.font-display-md,
+.font-headline-lg,
+.font-headline-md,
+.font-headline-sm,
+.font-heading,
+.font-serif {
+  font-family: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-body-lg,
+.font-body-md,
+.font-body-sm,
+.font-label-lg,
+.font-label-md,
+.font-label-sm,
+.font-body {
+  font-family: var(--font-sans), "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Animations */
+@keyframes logoIntroPulse {
+  0% { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes drawRidgeLine {
+  0% { stroke-dashoffset: 600; opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.anim-draw-ridge {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: drawRidgeLine 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-logo-reveal {
+  animation: logoIntroPulse 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-scroll-cue {
+  animation: floatBob 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-logo-reveal,
+  .anim-scroll-cue,
+  .animate-rise,
+  .animate-scroll-line,
+  .animate-trail-flow,
+  .animate-alpine-mist,
+  .animate-summit-beacon,
+  .animate-compass-tick,
+  .animate-elevation-bar,
+  .animate-header-dropdown,
+  .animate-prayer-flag,
+  .animate-prayer-sheen,
+  .animate-prayer-cord,
+  .animate-hero-kenburns,
+  .animate-cloud-slow,
+  .animate-cloud-fast {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ────────── Premium Header Trekking Animations & Dropdowns ────────── */
+@keyframes trailDashFlow {
+  0% { stroke-dashoffset: 36; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes alpineCloudGlide {
+  0%, 100% { transform: translateX(0px); opacity: 0.45; }
+  50% { transform: translateX(10px); opacity: 0.85; }
+}
+
+@keyframes summitBeaconPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes headerDropdownIn {
+  0% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes compassSlowTick {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(12deg); }
+}
+
+@keyframes elevationBarWave {
+  0%, 100% { transform: scaleY(0.55); opacity: 0.65; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.animate-trail-flow {
+  stroke-dasharray: 5 4;
+  animation: trailDashFlow 1.8s linear infinite;
+}
+
+.animate-alpine-mist {
+  animation: alpineCloudGlide 5.5s ease-in-out infinite;
+}
+
+.animate-summit-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: summitBeaconPulse 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.animate-header-dropdown {
+  animation: headerDropdownIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-compass-tick {
+  animation: compassSlowTick 4s ease-in-out infinite;
+}
+
+.animate-elevation-bar {
+  transform-origin: bottom;
+  animation: elevationBarWave 1.8s ease-in-out infinite;
+}
+
+@keyframes prayerFlagWave {
+  0%, 100% {
+    transform: rotate(calc(var(--flag-tilt, 0deg) - 2.6deg));
+  }
+  50% {
+    transform: rotate(calc(var(--flag-tilt, 0deg) + 3.2deg));
+  }
+}
+
+@keyframes prayerFlagSheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes prayerCordBreathe {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-0.8px);
+  }
+}
+
+.animate-prayer-flag {
+  transform-origin: top center;
+  animation: prayerFlagWave var(--flag-dur, 3.6s) ease-in-out var(--flag-delay, 0s) infinite;
+}
+
+.animate-prayer-sheen {
+  will-change: transform;
+  animation: prayerFlagSheen var(--flag-dur, 3.6s) ease-in-out var(--flag-delay, 0s) infinite;
+}
+
+.animate-prayer-cord {
+  animation: prayerCordBreathe 5.4s ease-in-out infinite;
+}
+
+@keyframes heroKenBurns {
+  0%, 100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.085) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+@keyframes heroCloudDriftSlow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes heroCloudDriftFast {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-kenburns {
+  transform-origin: center center;
+  will-change: transform;
+  animation: heroKenBurns 28s ease-in-out infinite;
+}
+
+.animate-cloud-slow {
+  will-change: transform;
+  animation: heroCloudDriftSlow 54s linear infinite;
+}
+
+.animate-cloud-fast {
+  will-change: transform;
+  animation: heroCloudDriftFast 30s linear infinite;
+}
+
+/* ────────── Himalayan Flight Design Utilities & Animations ────────── */
+.text-gold-gradient {
+  background-image: linear-gradient(120deg, #f05e25, #ff8a50 50%, #d94e18);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gold-gradient {
+  background-image: linear-gradient(120deg, #f05e25, #ff7a45 55%, #d94e18);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scroll-line {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.animate-rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.animate-scroll-line { animation: scroll-line 2.4s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+
+.font-display {
+  font-family: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.scene-layer {
+  opacity: 1 !important;
+}
+
+/* ────────── Alpine Atmosphere & Misty Edge Blending ────────── */
+.bg-alpine-mist {
+  background: linear-gradient(to bottom, #e4e8ec 0%, #c8d0d8 50%, #b0bcc6 85%, #ffffff 100%);
+}
+
+.alpine-fade-top {
+  background: linear-gradient(to bottom, #ffffff 0%, #ffffff 15%, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 0.45) 60%, transparent 100%);
+}
+
+.alpine-fade-bottom {
+  background: linear-gradient(to top, #ffffff 0%, #ffffff 15%, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 0.45) 60%, transparent 100%);
+}
+
+/* ────────── Himalayan Floating Clouds & Atmosphere Animations ────────── */
+@keyframes cloudDriftLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes cloudDriftRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes mountainBreathe {
+  0%, 100% { transform: scale(1.02) translateY(0); }
+  50% { transform: scale(1.06) translateY(-10px); }
+}
+
+.animate-cloud-drift-left {
+  animation: cloudDriftLeft 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-cloud-drift-right {
+  animation: cloudDriftRight 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-mountain-breathe {
+  animation: mountainBreathe 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+[data-paused="true"] .animate-cloud-drift-left,
+[data-paused="true"] .animate-cloud-drift-right,
+[data-paused="true"] .animate-mountain-breathe,
+[data-paused="true"] .animate-hero-kenburns,
+[data-paused="true"] .animate-cloud-slow,
+[data-paused="true"] .animate-cloud-fast {
+  animation-play-state: paused;
+}
+
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+/* ────────── Browser Translation (Google Translate) Chrome Suppression ────────── */
+body {
+  top: 0 !important;
+}
+
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
