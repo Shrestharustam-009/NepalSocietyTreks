@@ -81,39 +81,39 @@ export function BlogPostView({
             </Link>
           </div>
 
-          <div className="space-y-2 max-w-4xl">
+          <div className="space-y-2.5 max-w-4xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#faf5e8] border border-[#e5d5b3] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#b7791f]">
-                <EndlessKnotEmblem className="h-3 w-3" />
+              <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#faf5e8] border border-[#e5d5b3] px-2.5 py-1 text-xs font-semibold text-[#b7791f]">
+                <EndlessKnotEmblem className="h-3.5 w-3.5" />
                 <span>{post.category}</span>
               </span>
-              <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#eef5fb] border border-[#d6e4f0] px-2 py-0.5 text-[10.5px] font-semibold text-[#0f4c81] tabular-nums">
-                <Clock className="h-3 w-3" />
+              <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#eef5fb] border border-[#d6e4f0] px-2.5 py-1 text-xs font-semibold text-[#0f4c81] tabular-nums">
+                <Clock className="h-3.5 w-3.5" />
                 <span>{post.readingTimeMin} min read</span>
               </span>
             </div>
 
-            <h1 className="font-heading text-[24px] sm:text-[32px] font-semibold text-slate-900 tracking-tight leading-tight">
+            <h1 className="font-heading text-[28px] sm:text-[38px] font-semibold text-slate-900 tracking-tight leading-tight">
               {post.title}
             </h1>
 
             {post.subtitle && (
-              <p className="text-[14px] sm:text-[16px] text-slate-600 leading-relaxed">
+              <p className="text-[16px] sm:text-[18px] text-slate-600 leading-relaxed">
                 {post.subtitle}
               </p>
             )}
           </div>
 
-          <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11.5px] text-slate-600 border-t border-[#ece5d8]">
+          <div className="pt-2.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-slate-600 border-t border-[#ece5d8]">
             <span className="inline-flex items-center gap-1.5">
-              <User className="h-3.5 w-3.5 text-[#0f4c81]" />
+              <User className="h-4 w-4 text-[#0f4c81]" />
               <span>
                 By <strong className="text-slate-900">{post.authorName}</strong>
                 {post.authorRole ? ` · ${post.authorRole}` : ""}
               </span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-[#b7791f]" />
+              <Calendar className="h-4 w-4 text-[#b7791f]" />
               <span>Published {publishedDisplay}</span>
             </span>
           </div>
@@ -121,9 +121,9 @@ export function BlogPostView({
       </div>
 
       {/* Article Body */}
-      <article className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7">
+      <article className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-8">
         {post.image && (
-          <div className="rounded-[8px] border border-[#e6dfd3] bg-[#faf7f1] overflow-hidden shadow-2xs aspect-[16/9] max-h-[460px] w-full">
+          <div className="rounded-[10px] border border-[#e6dfd3] bg-[#faf7f1] overflow-hidden shadow-2xs aspect-[16/9] max-h-[540px] w-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={post.image}
@@ -136,16 +136,16 @@ export function BlogPostView({
         <div
           className={
             hasToc
-              ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_270px] gap-6 items-start"
+              ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-7 items-start"
               : "max-w-3xl mx-auto"
           }
         >
           {/* Left Main Content Card */}
-          <div className="rounded-[8px] border border-[#e6dfd3] bg-white shadow-2xs overflow-hidden">
+          <div className="rounded-[10px] border border-[#e6dfd3] bg-white shadow-2xs overflow-hidden">
             <NewariHeritageBorder />
-            <div className="p-5 sm:p-8 space-y-5">
+            <div className="p-6 sm:p-9 space-y-6">
               {post.excerpt && (
-                <p className="rounded-[6px] border border-[#ece5d8] bg-[#faf7f1] px-4 py-3 text-[13.5px] sm:text-[14.5px] font-medium text-slate-700 leading-relaxed">
+                <p className="rounded-[6px] border border-[#ece5d8] bg-[#faf7f1] px-5 py-4 text-[15.5px] sm:text-[17px] font-medium text-slate-700 leading-relaxed">
                   {post.excerpt}
                 </p>
               )}

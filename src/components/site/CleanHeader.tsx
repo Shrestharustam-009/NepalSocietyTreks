@@ -654,8 +654,8 @@ export default function CleanHeader({
             }}
             className={`group cursor-pointer whitespace-nowrap ${
               isUtility
-                ? "text-[11.5px] font-medium"
-                : "text-[11px] font-semibold uppercase tracking-[0.06em]"
+                ? "text-[12.5px] xl:text-[13px] font-medium"
+                : "text-[12px] xl:text-[12.5px] font-semibold uppercase tracking-[0.05em]"
             }`}
           >
             <AnimatedNavWrapper
@@ -692,14 +692,14 @@ export default function CleanHeader({
                 : "opacity-0 -translate-y-1 invisible pointer-events-none"
             }`}
           >
-            <div className="w-[252px] rounded-[12px] border border-[#e6e2d8] bg-white py-1.5 shadow-[0_16px_40px_rgba(15,23,42,0.13)]">
+            <div className="w-[268px] rounded-[12px] border border-[#e6e2d8] bg-white py-2 shadow-[0_16px_40px_rgba(15,23,42,0.13)]">
               {companyNavItems.map((sub) => (
                 <Link
                   key={sub.slug}
                   href={`/company/${encodeURIComponent(sub.slug)}`}
                   onClick={closeAllMenus}
                   data-company-subnav={sub.slug}
-                  className="group/item flex items-center justify-between gap-2 px-3.5 py-2 text-[12.5px] font-medium text-slate-800 hover:bg-[#faf8f4] hover:text-[var(--brand-primary)] transition-colors"
+                  className="group/item flex items-center justify-between gap-2 px-4 py-2.5 text-[13.5px] font-medium text-slate-800 hover:bg-[#faf8f4] hover:text-[var(--brand-primary)] transition-colors"
                 >
                   <span className="truncate">{sub.navLabel}</span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover/item:text-[var(--brand-primary)] transition-colors" />
@@ -742,8 +742,8 @@ export default function CleanHeader({
             }}
             className={`group cursor-pointer whitespace-nowrap ${
               isUtility
-                ? "text-[11.5px] font-medium"
-                : "text-[11px] font-semibold uppercase tracking-[0.06em]"
+                ? "text-[12.5px] xl:text-[13px] font-medium"
+                : "text-[12px] xl:text-[12.5px] font-semibold uppercase tracking-[0.05em]"
             }`}
           >
             <AnimatedNavWrapper
@@ -780,14 +780,14 @@ export default function CleanHeader({
                 : "opacity-0 -translate-y-1 invisible pointer-events-none"
             }`}
           >
-            <div className="w-[252px] rounded-[12px] border border-[#e6e2d8] bg-white py-1.5 shadow-[0_16px_40px_rgba(15,23,42,0.13)]">
+            <div className="w-[268px] rounded-[12px] border border-[#e6e2d8] bg-white py-2 shadow-[0_16px_40px_rgba(15,23,42,0.13)]">
               {travelInfoNavItems.map((sub) => (
                 <Link
                   key={sub.slug}
                   href={`/travel-info/${encodeURIComponent(sub.slug)}`}
                   onClick={closeAllMenus}
                   data-travel-info-subnav={sub.slug}
-                  className="group/item flex items-center justify-between gap-2 px-3.5 py-2 text-[12.5px] font-medium text-slate-800 hover:bg-[#faf8f4] hover:text-[var(--brand-primary)] transition-colors"
+                  className="group/item flex items-center justify-between gap-2 px-4 py-2.5 text-[13.5px] font-medium text-slate-800 hover:bg-[#faf8f4] hover:text-[var(--brand-primary)] transition-colors"
                 >
                   <span className="truncate">{sub.navLabel}</span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover/item:text-[var(--brand-primary)] transition-colors" />
@@ -832,8 +832,8 @@ export default function CleanHeader({
             }}
             className={`group cursor-pointer whitespace-nowrap ${
               isUtility
-                ? "text-[11.5px] font-medium"
-                : "text-[11px] font-semibold uppercase tracking-[0.06em]"
+                ? "text-[12.5px] xl:text-[13px] font-medium"
+                : "text-[12px] xl:text-[12.5px] font-semibold uppercase tracking-[0.05em]"
             }`}
           >
             <AnimatedNavWrapper
@@ -882,8 +882,8 @@ export default function CleanHeader({
         onMouseEnter={handleRegularLinkEnter}
         className={`group whitespace-nowrap ${
           isUtility
-            ? "text-[11.5px] font-medium"
-            : "text-[11px] font-semibold uppercase tracking-[0.06em]"
+            ? "text-[12.5px] xl:text-[13px] font-medium"
+            : "text-[12px] xl:text-[12.5px] font-semibold uppercase tracking-[0.05em]"
         }`}
       >
         <AnimatedNavWrapper
@@ -970,11 +970,11 @@ export default function CleanHeader({
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Upper Tier: Brand, Premium Trekking Animation, WhatsApp & CTA */}
-          <div className="flex items-center justify-between gap-2 sm:gap-4 py-2">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 py-2.5">
             {/* Brand Logo */}
             <Link
               href="/"
-              className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink group"
+              className="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink group"
               onClick={closeAllMenus}
             >
               {homepageConfig.brandLogoUrl &&
@@ -986,12 +986,12 @@ export default function CleanHeader({
                 <img
                   src={homepageConfig.brandLogoUrl}
                   alt={homepageConfig.brandShortName}
-                  className="h-9 sm:h-10 w-auto max-w-[165px] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="h-9 sm:h-11 w-auto max-w-[180px] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                 />
               ) : (
-                <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+                <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
                   <NepalSocietyLogoMark
-                    className={`h-7 w-9 sm:h-9 sm:w-11 shrink-0 transition-all duration-200 group-hover:scale-105 ${
+                    className={`h-7 w-9 sm:h-10 sm:w-12 shrink-0 transition-all duration-200 group-hover:scale-105 ${
                       isTransparent
                         ? "text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
                         : "text-[#0c1e30]"
@@ -1000,7 +1000,7 @@ export default function CleanHeader({
                   <div className="leading-none min-w-0">
                     <span
                       translate="no"
-                      className={`notranslate block font-heading text-[13.5px] sm:text-[16.5px] font-bold tracking-tight truncate transition-colors ${
+                      className={`notranslate block font-heading text-[13.5px] sm:text-[18.5px] font-bold tracking-tight truncate transition-colors ${
                         isTransparent
                           ? "text-white drop-shadow-sm"
                           : "text-slate-900"
@@ -1009,7 +1009,7 @@ export default function CleanHeader({
                       {homepageConfig.brandShortName}
                     </span>
                     <span
-                      className={`block text-[8px] sm:text-[9px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] mt-0.5 truncate transition-colors ${
+                      className={`block text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] mt-0.5 truncate transition-colors ${
                         isTransparent ? "text-white/75" : "text-slate-500"
                       }`}
                     >
@@ -1034,19 +1034,19 @@ export default function CleanHeader({
             )}
 
             {/* Right: WhatsApp + Outlined CTA + Mobile Trigger */}
-            <div className="flex items-center gap-1.5 sm:gap-3.5 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:flex items-center gap-2 group"
+                className="hidden sm:flex items-center gap-2.5 group"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs transition-transform duration-300 group-hover:scale-110">
-                  <WhatsAppIcon className="h-[18px] w-[18px]" />
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs transition-transform duration-300 group-hover:scale-110">
+                  <WhatsAppIcon className="h-5 w-5" />
                 </span>
                 <div className="leading-tight">
                   <span
-                    className={`block text-[10px] font-semibold ${
+                    className={`block text-[11px] font-semibold ${
                       isTransparent ? "text-sky-200" : ""
                     }`}
                     style={
@@ -1058,7 +1058,7 @@ export default function CleanHeader({
                     Whatsapp
                   </span>
                   <span
-                    className={`block text-[11.5px] font-semibold tabular-nums ${
+                    className={`block text-[13px] font-semibold tabular-nums ${
                       isTransparent
                         ? "text-white drop-shadow-xs"
                         : "text-slate-900"
@@ -1072,15 +1072,15 @@ export default function CleanHeader({
               {isTransparent ? (
                 <Link
                   href={homepageConfig.headerCtaHref || "/contact"}
-                  className="group hidden sm:inline-flex items-center gap-1.5 rounded-[6px] border border-white/75 bg-slate-950/25 px-3.5 py-1.5 text-[11.5px] font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-slate-900"
+                  className="group hidden sm:inline-flex items-center gap-1.5 rounded-[6px] border border-white/75 bg-slate-950/25 px-4 py-2 text-[13px] font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-slate-900"
                 >
-                  <Send className="h-3 w-3 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <Send className="h-3.5 w-3.5 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   <span>{homepageConfig.headerCtaLabel}</span>
                 </Link>
               ) : (
                 <Link
                   href={homepageConfig.headerCtaHref || "/contact"}
-                  className="group hidden sm:inline-flex items-center gap-1.5 rounded-[6px] border-[1.5px] px-3.5 py-1.5 text-[11.5px] font-semibold transition-all duration-250 hover:shadow-md hover:-translate-y-0.5"
+                  className="group hidden sm:inline-flex items-center gap-1.5 rounded-[6px] border-[1.5px] px-4 py-2 text-[13px] font-semibold transition-all duration-250 hover:shadow-md hover:-translate-y-0.5"
                   style={{
                     borderColor: homepageConfig.accentColor,
                     color: homepageConfig.accentColor,
@@ -1095,7 +1095,7 @@ export default function CleanHeader({
                     e.currentTarget.style.color = homepageConfig.accentColor;
                   }}
                 >
-                  <Send className="h-3 w-3 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <Send className="h-3.5 w-3.5 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   <span>{homepageConfig.headerCtaLabel}</span>
                 </Link>
               )}
@@ -1141,7 +1141,7 @@ export default function CleanHeader({
               isTransparent ? "border-white/15" : "border-slate-100"
             }`}
           >
-            <nav className="flex-1 flex items-center justify-center xl:pl-14 gap-2 xl:gap-3 min-w-0">
+            <nav className="flex-1 flex items-center justify-center xl:pl-10 gap-1.5 xl:gap-3 min-w-0">
               {mainNavItems.map((item) => renderDesktopNavItem(item, false))}
             </nav>
 

@@ -121,24 +121,24 @@ export function ReviewsDualSection({
   return (
     <section
       data-reviews-section="true"
-      className="w-full bg-[#f8fafc] border-t border-stone-200/80 py-8 sm:py-10"
+      className="w-full bg-[#f8fafc] border-t border-stone-200/80 py-11 sm:py-14"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4">
-        {/* Restrained Editorial Section Header */}
-        <div className="max-w-lg space-y-1">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+        {/* Editorial Section Header */}
+        <div className="max-w-2xl space-y-1.5">
           {config.reviewsEyebrow && (
             <p
-              className="text-[10px] font-semibold uppercase tracking-[0.18em]"
+              className="text-xs font-semibold uppercase tracking-[0.18em]"
               style={{ color: config.primaryColor }}
             >
               {config.reviewsEyebrow}
             </p>
           )}
-          <h2 className="font-heading text-[18px] sm:text-[21px] font-semibold text-slate-900 tracking-tight leading-snug">
+          <h2 className="font-heading text-[24px] sm:text-[30px] font-semibold text-slate-900 tracking-tight leading-snug">
             {config.reviewsTitle}
           </h2>
           {config.reviewsSubtitle && (
-            <p className="text-[12px] sm:text-[13px] text-slate-500 leading-relaxed max-w-lg">
+            <p className="text-[14.5px] sm:text-[16px] text-slate-500 leading-relaxed max-w-xl">
               {config.reviewsSubtitle}
             </p>
           )}
@@ -148,24 +148,24 @@ export function ReviewsDualSection({
         <div
           className={
             showGooglePanel
-              ? "grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch"
+              ? "grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch"
               : "max-w-3xl"
           }
         >
           {/* PANEL 1: ADMIN-ENTERED TRAVELER REVIEWS */}
           <div
             data-admin-reviews="true"
-            className="rounded-[8px] border border-stone-200/90 bg-white p-4 flex flex-col justify-between shadow-2xs"
+            className="rounded-[10px] border border-stone-200/90 bg-white p-5 flex flex-col justify-between shadow-2xs"
           >
-            <div className="space-y-3">
+            <div className="space-y-4">
               {/* Left Panel Header */}
-              <div className="flex flex-wrap items-start justify-between gap-2.5 border-b border-stone-100 pb-2.5">
+              <div className="flex flex-wrap items-start justify-between gap-2.5 border-b border-stone-100 pb-3">
                 <div>
-                  <h3 className="font-heading text-[14px] sm:text-[15px] font-semibold text-slate-900">
+                  <h3 className="font-heading text-[17px] sm:text-[18px] font-semibold text-slate-900">
                     {config.reviewsAdminTitle}
                   </h3>
                   {config.reviewsAdminSubtitle && (
-                    <p className="text-[11px] text-slate-500 mt-0.5">
+                    <p className="text-[13px] text-slate-500 mt-0.5">
                       {config.reviewsAdminSubtitle}
                     </p>
                   )}
@@ -174,12 +174,12 @@ export function ReviewsDualSection({
                 <div className="flex items-center gap-2.5 shrink-0">
                   <div className="text-right">
                     <div className="flex items-center justify-end gap-1.5">
-                      <span className="font-heading text-[13px] font-semibold text-slate-900 tabular-nums">
+                      <span className="font-heading text-[15px] font-semibold text-slate-900 tabular-nums">
                         {adminAvgRating}
                       </span>
                       <StarRow rating={Number(adminAvgRating)} />
                     </div>
-                    <span className="block text-[10.5px] text-slate-500 tabular-nums">
+                    <span className="block text-xs text-slate-500 tabular-nums">
                       {adminReviews.length}{" "}
                       {adminReviews.length === 1 ? "review" : "reviews"}
                     </span>
@@ -195,9 +195,9 @@ export function ReviewsDualSection({
                           )
                         }
                         aria-label="Previous traveler reviews"
-                        className="flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
                       >
-                        <ChevronLeft className="h-3.5 w-3.5" />
+                        <ChevronLeft className="h-4 w-4" />
                       </button>
                       <button
                         type="button"
@@ -205,9 +205,9 @@ export function ReviewsDualSection({
                           setAdminPage((p) => (p + 1) % adminTotalPages)
                         }
                         aria-label="Next traveler reviews"
-                        className="flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
                       >
-                        <ChevronRight className="h-3.5 w-3.5" />
+                        <ChevronRight className="h-4 w-4" />
                       </button>
                     </div>
                   )}
@@ -215,60 +215,60 @@ export function ReviewsDualSection({
               </div>
 
               {/* Visible Review Cards (2 per page) */}
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {visibleAdminSlice.map((rev) => (
                   <article
                     key={rev.id}
-                    className="rounded-[6px] border border-stone-200/70 bg-stone-50/50 p-3 space-y-1.5"
+                    className="rounded-[8px] border border-stone-200/70 bg-stone-50/50 p-4 space-y-2"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <StarRow rating={rev.rating} />
                         {rev.verified && (
-                          <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-emerald-700">
-                            <CheckCircle2 className="h-3 w-3 shrink-0" />
+                          <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+                            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                             <span>Verified Guest</span>
                           </span>
                         )}
                       </div>
                       {rev.dateLabel && (
-                        <span className="text-[10.5px] text-slate-400">
+                        <span className="text-xs text-slate-400">
                           {rev.dateLabel}
                         </span>
                       )}
                     </div>
 
                     {rev.title && (
-                      <h4 className="text-[12.5px] font-semibold text-slate-900 leading-snug">
+                      <h4 className="text-[15px] font-semibold text-slate-900 leading-snug">
                         {rev.title}
                       </h4>
                     )}
 
-                    <p className="text-[12px] text-slate-600 leading-relaxed line-clamp-3">
+                    <p className="text-[14px] text-slate-600 leading-relaxed line-clamp-3">
                       &ldquo;{rev.comment}&rdquo;
                     </p>
 
-                    <div className="pt-0.5 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
+                    <div className="pt-1 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
                         <span
-                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white"
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
                           style={{ backgroundColor: config.primaryColor }}
                         >
                           {initialsOf(rev.authorName)}
                         </span>
                         <div className="min-w-0">
-                          <span className="block text-[11.5px] font-semibold text-slate-900 truncate">
+                          <span className="block text-[13.5px] font-semibold text-slate-900 truncate">
                             {rev.authorName}
                           </span>
                           {rev.authorOrigin && (
-                            <span className="block text-[10.5px] text-slate-500 truncate">
+                            <span className="block text-xs text-slate-500 truncate">
                               {rev.authorOrigin}
                             </span>
                           )}
                         </div>
                       </div>
                       {rev.tripName && (
-                        <span className="text-[10.5px] font-medium text-slate-500 truncate max-w-[45%]">
+                        <span className="text-xs font-medium text-slate-500 truncate max-w-[45%]">
                           {rev.tripName}
                         </span>
                       )}
@@ -280,7 +280,7 @@ export function ReviewsDualSection({
 
             {/* Pagination Footer */}
             {adminTotalPages > 1 && (
-              <div className="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between gap-3">
+              <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-1.5">
                   {Array.from({ length: adminTotalPages }).map((_, idx) => {
                     const active = idx === safeAdminPage;
@@ -290,8 +290,8 @@ export function ReviewsDualSection({
                         type="button"
                         aria-label={`Traveler review page ${idx + 1}`}
                         onClick={() => setAdminPage(idx)}
-                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                          active ? "w-6" : "w-1.5 bg-stone-300 hover:bg-stone-400"
+                        className={`h-2 rounded-full transition-all cursor-pointer ${
+                          active ? "w-7" : "w-2 bg-stone-300 hover:bg-stone-400"
                         }`}
                         style={
                           active
@@ -302,7 +302,7 @@ export function ReviewsDualSection({
                     );
                   })}
                 </div>
-                <span className="text-[10.5px] text-slate-400 tabular-nums">
+                <span className="text-xs text-slate-400 tabular-nums">
                   {safeAdminPage + 1} / {adminTotalPages}
                 </span>
               </div>
@@ -313,27 +313,27 @@ export function ReviewsDualSection({
           {showGooglePanel && (
             <div
               data-google-reviews="true"
-              className="rounded-[8px] border border-stone-200/90 bg-white p-4 flex flex-col justify-between shadow-2xs"
+              className="rounded-[10px] border border-stone-200/90 bg-white p-5 flex flex-col justify-between shadow-2xs"
             >
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {/* Right Panel Header */}
-                <div className="flex flex-wrap items-start justify-between gap-2.5 border-b border-stone-100 pb-2.5">
-                  <div className="flex items-start gap-2 min-w-0">
-                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white shadow-2xs">
+                <div className="flex flex-wrap items-start justify-between gap-2.5 border-b border-stone-100 pb-3">
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white shadow-2xs">
                       <GoogleGIcon />
                     </div>
                     <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <h3 className="font-heading text-[14px] sm:text-[15px] font-semibold text-slate-900 truncate">
+                      <div className="flex items-center gap-2">
+                        <h3 className="font-heading text-[17px] sm:text-[18px] font-semibold text-slate-900 truncate">
                           {config.googleReviewsTitle}
                         </h3>
-                        <span className="rounded-[4px] border border-stone-200 bg-stone-50 px-1.5 py-0.5 text-[9.5px] font-semibold text-slate-600 shrink-0">
+                        <span className="rounded-[4px] border border-stone-200 bg-stone-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600 shrink-0">
                           {googleData.source === "google-live"
                             ? "Live Sync"
                             : "Google"}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                      <p className="text-[13px] text-slate-500 truncate mt-0.5">
                         {googleData.businessName}
                       </p>
                     </div>
@@ -342,12 +342,12 @@ export function ReviewsDualSection({
                   <div className="flex items-center gap-2.5 shrink-0">
                     <div className="text-right">
                       <div className="flex items-center justify-end gap-1.5">
-                        <span className="font-heading text-[13px] font-semibold text-slate-900 tabular-nums">
+                        <span className="font-heading text-[15px] font-semibold text-slate-900 tabular-nums">
                           {googleData.rating.toFixed(1)}
                         </span>
                         <StarRow rating={googleData.rating} />
                       </div>
-                      <span className="block text-[10.5px] text-slate-500 tabular-nums">
+                      <span className="block text-xs text-slate-500 tabular-nums">
                         {googleData.totalCount.toLocaleString("en-US")} Google reviews
                       </span>
                     </div>
@@ -362,9 +362,9 @@ export function ReviewsDualSection({
                             )
                           }
                           aria-label="Previous Google reviews"
-                          className="flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
+                          className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
                         >
-                          <ChevronLeft className="h-3.5 w-3.5" />
+                          <ChevronLeft className="h-4 w-4" />
                         </button>
                         <button
                           type="button"
@@ -372,9 +372,9 @@ export function ReviewsDualSection({
                             setGooglePage((p) => (p + 1) % googleTotalPages)
                           }
                           aria-label="Next Google reviews"
-                          className="flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
+                          className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
                         >
-                          <ChevronRight className="h-3.5 w-3.5" />
+                          <ChevronRight className="h-4 w-4" />
                         </button>
                       </div>
                     )}
@@ -382,32 +382,32 @@ export function ReviewsDualSection({
                 </div>
 
                 {/* Visible Google Review Cards (2 per page) */}
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   {visibleGoogleSlice.map((rev) => (
                     <article
                       key={rev.id}
-                      className="rounded-[6px] border border-stone-200/70 bg-stone-50/50 p-3 space-y-1.5"
+                      className="rounded-[8px] border border-stone-200/70 bg-stone-50/50 p-4 space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
+                        <div className="flex items-center gap-2.5 min-w-0">
                           {rev.authorPhotoUrl ? (
                             /* eslint-disable-next-line @next/next/no-img-element */
                             <img
                               src={rev.authorPhotoUrl}
                               alt={rev.authorName}
                               loading="lazy"
-                              className="h-6 w-6 rounded-full object-cover shrink-0"
+                              className="h-8 w-8 rounded-full object-cover shrink-0"
                             />
                           ) : (
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-[10px] font-bold text-[#0f4c81]">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-[#0f4c81]">
                               {initialsOf(rev.authorName)}
                             </span>
                           )}
                           <div className="min-w-0">
-                            <span className="block text-[11.5px] font-semibold text-slate-900 truncate">
+                            <span className="block text-[13.5px] font-semibold text-slate-900 truncate">
                               {rev.authorName}
                             </span>
-                            <span className="block text-[10.5px] text-slate-400">
+                            <span className="block text-xs text-slate-400">
                               {rev.relativeTime}
                             </span>
                           </div>
@@ -416,7 +416,7 @@ export function ReviewsDualSection({
                         <StarRow rating={rev.rating} />
                       </div>
 
-                      <p className="text-[12px] text-slate-600 leading-relaxed line-clamp-3">
+                      <p className="text-[14px] text-slate-600 leading-relaxed line-clamp-3">
                         &ldquo;{rev.comment}&rdquo;
                       </p>
                     </article>
@@ -425,7 +425,7 @@ export function ReviewsDualSection({
               </div>
 
               {/* Google Panel Footer */}
-              <div className="mt-3 pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
+              <div className="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-1.5">
                   {googleTotalPages > 1 &&
                     Array.from({ length: googleTotalPages }).map((_, idx) => {
@@ -436,10 +436,10 @@ export function ReviewsDualSection({
                           type="button"
                           aria-label={`Google review page ${idx + 1}`}
                           onClick={() => setGooglePage(idx)}
-                          className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                          className={`h-2 rounded-full transition-all cursor-pointer ${
                             active
-                              ? "w-6"
-                              : "w-1.5 bg-stone-300 hover:bg-stone-400"
+                              ? "w-7"
+                              : "w-2 bg-stone-300 hover:bg-stone-400"
                           }`}
                           style={
                             active
@@ -455,10 +455,10 @@ export function ReviewsDualSection({
                   href={googleData.mapsUrl || "https://www.google.com/maps"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-[6px] border border-stone-300 bg-white px-2.5 py-1 text-[11.5px] font-medium text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-[6px] border border-stone-300 bg-white px-3.5 py-1.5 text-[13px] font-medium text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors"
                 >
                   <span>Review us on Google</span>
-                  <ExternalLink className="h-3 w-3" />
+                  <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
             </div>

@@ -209,6 +209,12 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
               <div className="relative inline-block">
                 <select
                   className="appearance-none bg-surface rounded-full pl-3.5 pr-8 py-1.5 font-label-lg text-label-lg text-primary font-medium focus:outline-none cursor-pointer border border-outline-variant/30"
+                  style={{
+                    appearance: "none",
+                    WebkitAppearance: "none",
+                    MozAppearance: "none",
+                    backgroundImage: "none",
+                  }}
                   id="sortControl"
                   value={sortMode}
                   onChange={(e) => setSortMode(e.target.value as SortMode)}

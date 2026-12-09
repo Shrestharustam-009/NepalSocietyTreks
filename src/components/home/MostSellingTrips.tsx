@@ -57,7 +57,7 @@ function TripShowcaseCard({
       className="group flex h-full flex-col rounded-[8px] border border-stone-200/90 bg-white overflow-hidden transition-all duration-200 hover:border-stone-300 hover:shadow-[0_6px_18px_rgba(15,23,42,0.06)]"
     >
       {/* Photographic Card Header */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={trip.image}
@@ -65,12 +65,12 @@ function TripShowcaseCard({
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/15 to-transparent" />
 
         {/* Optional Admin Badge (only shown when explicitly set) */}
         {badgeText && (
           <span
-            className="absolute top-2.5 left-2.5 rounded-[4px] px-2 py-0.5 text-[10px] font-semibold text-white shadow-xs"
+            className="absolute top-3 left-3 rounded-[4px] px-2.5 py-1 text-[11.5px] font-semibold text-white shadow-xs"
             style={{ backgroundColor: config.primaryColor }}
           >
             {badgeText}
@@ -78,41 +78,41 @@ function TripShowcaseCard({
         )}
 
         {/* Top Right Duration Tag */}
-        <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-[4px] bg-white/95 px-2 py-0.5 text-[10.5px] font-medium text-slate-800 shadow-2xs">
-          <Clock className="h-3 w-3 text-slate-500" />
+        <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-[4px] bg-white/95 px-2.5 py-1 text-xs font-medium text-slate-800 shadow-2xs">
+          <Clock className="h-3.5 w-3.5 text-slate-500" />
           <span>
             {trip.days} {trip.days === 1 ? "Day" : "Days"}
           </span>
         </span>
 
         {/* Bottom Location Line */}
-        <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between gap-2 text-white">
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white/95 truncate">
-            <MapPin className="h-3 w-3 shrink-0 text-white/80" />
+        <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2 text-white">
+          <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white/95 truncate">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-white/85" />
             <span className="truncate">{trip.area}</span>
           </span>
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-white/85 shrink-0">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-white/90 shrink-0">
             {trip.country}
           </span>
         </div>
       </div>
 
-      {/* Compact Card Body */}
-      <div className="flex flex-1 flex-col p-3.5 space-y-1.5">
-        {/* Quiet Metadata Line */}
-        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col p-5 space-y-2.5">
+        {/* Metadata Line */}
+        <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
           <span className="inline-flex items-center gap-1.5 truncate">
             <span>{trip.difficulty}</span>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1 tabular-nums">
-              <Mountain className="h-3 w-3 text-slate-400" />
+              <Mountain className="h-3.5 w-3.5 text-slate-400" />
               {trip.maxAltitude.toLocaleString("en-US")}m
             </span>
           </span>
 
           {avgRating ? (
             <span className="inline-flex items-center gap-1 font-semibold text-slate-700 shrink-0">
-              <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
               <span>{avgRating}</span>
               <span className="text-slate-400 font-normal">({reviewCount})</span>
             </span>
@@ -124,41 +124,41 @@ function TripShowcaseCard({
         </div>
 
         {/* Title & Tagline */}
-        <div className="space-y-1">
-          <h3 className="font-heading text-[14px] font-semibold text-slate-900 leading-snug line-clamp-1 group-hover:text-[var(--brand-primary)] transition-colors">
+        <div className="space-y-1.5">
+          <h3 className="font-heading text-[17px] sm:text-[18px] font-semibold text-slate-900 leading-snug line-clamp-1 group-hover:text-[var(--brand-primary)] transition-colors">
             {trip.name}
           </h3>
-          <p className="text-[12px] text-slate-500 leading-relaxed line-clamp-2">
+          <p className="text-[14px] text-slate-600 leading-relaxed line-clamp-2">
             {trip.tagline}
           </p>
         </div>
 
-        {/* Quiet Pricing & Inline Action Footer */}
-        <div className="mt-auto pt-2.5 border-t border-stone-100 flex items-end justify-between gap-2">
+        {/* Pricing & Action Footer */}
+        <div className="mt-auto pt-3.5 border-t border-stone-100 flex items-end justify-between gap-2">
           {trip.priceDisplayMode === "HIDDEN" ? (
             <div>
-              <span className="block text-[10px] font-medium uppercase tracking-wider text-slate-400">
+              <span className="block text-[11px] font-medium uppercase tracking-wider text-slate-400">
                 Custom Quote
               </span>
-              <span className="font-heading text-[13.5px] font-semibold text-slate-900">
+              <span className="font-heading text-[15.5px] font-semibold text-slate-900">
                 Price on Request
               </span>
             </div>
           ) : (
             <div>
-              <span className="block text-[10px] font-medium uppercase tracking-wider text-slate-400">
+              <span className="block text-[11px] font-medium uppercase tracking-wider text-slate-400">
                 {trip.priceDisplayMode === "STARTING_FROM"
                   ? "Starting from"
                   : "From"}
               </span>
-              <div className="flex items-baseline gap-1">
-                <span className="font-heading text-[15px] font-semibold text-slate-900 tabular-nums">
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-heading text-[18px] font-semibold text-slate-900 tabular-nums">
                   {formattedPrice}
                 </span>
-                <span className="text-[11px] text-slate-400">/ person</span>
+                <span className="text-xs text-slate-500">/ person</span>
               </div>
               {secondaryPrice && (
-                <span className="block text-[10px] text-slate-400 tabular-nums">
+                <span className="block text-[11.5px] text-slate-500 tabular-nums">
                   {secondaryPrice}
                 </span>
               )}
@@ -166,11 +166,11 @@ function TripShowcaseCard({
           )}
 
           <span
-            className="inline-flex items-center gap-1 text-xs font-semibold transition-all group-hover:gap-1.5 shrink-0"
+            className="inline-flex items-center gap-1 text-[13.5px] font-semibold transition-all group-hover:gap-1.5 shrink-0"
             style={{ color: config.primaryColor }}
           >
             <span>View Trip</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-4 w-4" />
           </span>
         </div>
       </div>
@@ -221,8 +221,8 @@ export function MostSellingTrips({
     return null;
   }
 
-  const isSlider = visibleTrips.length > 4;
-  const maxStep = Math.max(visibleTrips.length - 4, 1);
+  const isSlider = visibleTrips.length > 3;
+  const maxStep = Math.max(visibleTrips.length - 3, 1);
 
   const handleCategoryChange = (slug: string) => {
     setActiveCategory(slug);
@@ -235,9 +235,9 @@ export function MostSellingTrips({
   const getStepPx = (el: HTMLDivElement) => {
     const cardWidth =
       el.clientWidth >= 1024
-        ? el.clientWidth / 4
+        ? (el.clientWidth - 40) / 3
         : el.clientWidth >= 640
-          ? el.clientWidth / 2
+          ? (el.clientWidth - 20) / 2
           : el.clientWidth;
     return cardWidth + 20;
   };
@@ -263,25 +263,25 @@ export function MostSellingTrips({
   };
 
   return (
-    <section className="w-full bg-white py-8 sm:py-10">
+    <section className="w-full bg-white py-11 sm:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Editorial Heading */}
-        <div className="mx-auto max-w-lg text-center space-y-1">
+        <div className="mx-auto max-w-2xl text-center space-y-2">
           {config.mostSellingEyebrow && (
             <p
-              className="text-[10px] font-semibold uppercase tracking-[0.18em]"
+              className="text-xs font-semibold uppercase tracking-[0.18em]"
               style={{ color: config.primaryColor }}
             >
               {config.mostSellingEyebrow}
             </p>
           )}
 
-          <h2 className="font-heading text-[18px] sm:text-[21px] font-semibold text-slate-900 tracking-tight leading-snug">
+          <h2 className="font-heading text-[24px] sm:text-[30px] font-semibold text-slate-900 tracking-tight leading-snug">
             {config.mostSellingTitle}
           </h2>
 
           {config.mostSellingSubtitle && (
-            <p className="text-[12px] sm:text-[13px] text-slate-500 leading-relaxed max-w-lg mx-auto">
+            <p className="text-[14.5px] sm:text-[16px] text-slate-500 leading-relaxed max-w-xl mx-auto">
               {config.mostSellingSubtitle}
             </p>
           )}
@@ -289,11 +289,11 @@ export function MostSellingTrips({
 
         {/* Optional Quick Category Filter Tabs */}
         {config.mostSellingShowFilters && filterTabs.length > 1 && (
-          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
               onClick={() => handleCategoryChange("all")}
-              className={`whitespace-nowrap rounded-[6px] px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+              className={`whitespace-nowrap rounded-[6px] px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
                 activeCategory === "all"
                   ? "text-white"
                   : "bg-white border border-stone-200 text-slate-600 hover:border-stone-300 hover:text-slate-900"
@@ -313,7 +313,7 @@ export function MostSellingTrips({
                   key={tab.slug}
                   type="button"
                   onClick={() => handleCategoryChange(tab.slug)}
-                  className={`whitespace-nowrap rounded-[6px] px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                  className={`whitespace-nowrap rounded-[6px] px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
                     active
                       ? "text-white"
                       : "bg-white border border-stone-200 text-slate-600 hover:border-stone-300 hover:text-slate-900"
@@ -329,10 +329,10 @@ export function MostSellingTrips({
           </div>
         )}
 
-        {/* 4-Card Row (default) OR Horizontal Slider when Admin adds > 4 packages */}
-        <div className="mt-4 sm:mt-5">
+        {/* 3-Card Showcase Row OR Horizontal Slider when > 3 packages */}
+        <div className="mt-6 sm:mt-8">
           {isSlider ? (
-            <div className="space-y-4">
+            <div className="space-y-5">
               <div
                 ref={trackRef}
                 onScroll={handleTrackScroll}
@@ -341,7 +341,7 @@ export function MostSellingTrips({
                 {visibleTrips.map((trip) => (
                   <div
                     key={trip.id}
-                    className="w-[82%] sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] shrink-0 snap-start"
+                    className="w-[86%] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-13.33px)] shrink-0 snap-start"
                   >
                     <TripShowcaseCard trip={trip} config={config} />
                   </div>
@@ -354,9 +354,9 @@ export function MostSellingTrips({
                   type="button"
                   onClick={() => scrollTrack(-1)}
                   aria-label="Previous popular trips"
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
                 >
-                  <ChevronLeft className="h-3.5 w-3.5" />
+                  <ChevronLeft className="h-4 w-4" />
                 </button>
 
                 <div className="flex items-center gap-2">
@@ -368,8 +368,8 @@ export function MostSellingTrips({
                         type="button"
                         aria-label={`Slide ${idx + 1}`}
                         onClick={() => scrollToSlide(idx)}
-                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                          isActive ? "w-6" : "w-1.5 bg-stone-300 hover:bg-stone-400"
+                        className={`h-2 rounded-full transition-all cursor-pointer ${
+                          isActive ? "w-7" : "w-2 bg-stone-300 hover:bg-stone-400"
                         }`}
                         style={
                           isActive
@@ -385,14 +385,14 @@ export function MostSellingTrips({
                   type="button"
                   onClick={() => scrollTrack(1)}
                   aria-label="Next popular trips"
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
                 >
-                  <ChevronRight className="h-3.5 w-3.5" />
+                  <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
             </div>
           ) : (
-            <div className="grid gap-4 lg:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-5 lg:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
               {visibleTrips.map((trip) => (
                 <TripShowcaseCard key={trip.id} trip={trip} config={config} />
               ))}
@@ -401,13 +401,13 @@ export function MostSellingTrips({
         </div>
 
         {/* Clean Centered CTA Footer */}
-        <div className="mt-6 flex flex-col items-center gap-3">
+        <div className="mt-8 flex flex-col items-center gap-3">
           <Link
             href={config.mostSellingCtaHref || "/destinations"}
-            className="inline-flex items-center gap-1.5 rounded-[6px] border border-stone-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors"
+            className="inline-flex items-center gap-2 rounded-[6px] border border-stone-300 bg-white px-5 py-2.5 text-[14px] font-medium text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors"
           >
             <span>{config.mostSellingCtaLabel}</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

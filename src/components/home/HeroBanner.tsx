@@ -415,10 +415,10 @@ export function HeroBanner({
         {config.heroShowSearchBar && (
           <form
             onSubmit={handleSubmit}
-            className="relative w-full max-w-4xl rounded-2xl md:rounded-xl bg-white p-2 sm:p-1.5 shadow-[0_14px_34px_rgba(7,21,38,0.22)] border border-white/85 grid grid-cols-1 md:grid-cols-12 items-center gap-2 md:gap-0"
+            className="relative w-full max-w-5xl rounded-2xl md:rounded-xl bg-white p-2.5 sm:p-2 shadow-[0_14px_34px_rgba(7,21,38,0.22)] border border-white/85 grid grid-cols-1 md:grid-cols-12 items-center gap-2 md:gap-0"
           >
             {/* Trip Search Input + Live Suggestions */}
-            <div className="relative md:col-span-5">
+            <div className="relative md:col-span-4">
               <input
                 type="text"
                 value={query}
@@ -427,39 +427,39 @@ export function HeroBanner({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={config.heroSearchPlaceholder}
                 aria-label={config.heroSearchPlaceholder}
-                className="w-full rounded-xl md:rounded-none md:rounded-l-xl bg-transparent px-4 py-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                className="w-full rounded-xl md:rounded-none md:rounded-l-xl bg-transparent px-4 py-3.5 text-[15px] font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none"
               />
 
               {focused && suggestions.length > 0 && (
                 <div className="absolute left-0 right-0 top-full mt-2 z-50 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl">
-                  <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Matching Trips
                   </div>
                   {suggestions.map((trip) => (
                     <Link
                       key={trip.slug}
                       href={`/destinations/${trip.slug}`}
-                      className="flex items-center justify-between gap-3 rounded-xl px-3 py-2 hover:bg-slate-50 transition-colors"
+                      className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 hover:bg-slate-50 transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={trip.image}
                           alt={trip.name}
-                          className="h-9 w-12 rounded-lg object-cover shrink-0"
+                          className="h-11 w-16 rounded-lg object-cover shrink-0"
                         />
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-slate-900 truncate">
+                          <div className="text-[13.5px] font-bold text-slate-900 truncate">
                             {trip.name}
                           </div>
-                          <div className="text-[11px] text-slate-500 truncate">
+                          <div className="text-xs text-slate-500 truncate">
                             {trip.area} · {trip.days}{" "}
                             {trip.days === 1 ? "Day" : "Days"}
                           </div>
                         </div>
                       </div>
                       <span
-                        className="text-[11px] font-bold shrink-0"
+                        className="text-xs font-bold shrink-0"
                         style={{ color: config.accentColor }}
                       >
                         View →
@@ -480,8 +480,9 @@ export function HeroBanner({
                   appearance: "none",
                   WebkitAppearance: "none",
                   MozAppearance: "none",
+                  backgroundImage: "none",
                 }}
-                className="w-full appearance-none bg-transparent px-4 py-3 pr-9 text-sm font-medium text-slate-700 focus:outline-none cursor-pointer"
+                className="w-full appearance-none bg-transparent px-4 py-3.5 pr-9 text-[15px] font-medium text-slate-700 whitespace-nowrap focus:outline-none cursor-pointer"
               >
                 <option value="">{config.heroDurationLabel}</option>
                 <option value="1-5">1 – 5 Days (Short)</option>
@@ -493,7 +494,7 @@ export function HeroBanner({
             </div>
 
             {/* Price Range Dropdown */}
-            <div className="relative md:col-span-2 md:border-l md:border-slate-200">
+            <div className="relative md:col-span-3 md:border-l md:border-slate-200">
               <select
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
@@ -502,8 +503,9 @@ export function HeroBanner({
                   appearance: "none",
                   WebkitAppearance: "none",
                   MozAppearance: "none",
+                  backgroundImage: "none",
                 }}
-                className="w-full appearance-none bg-transparent px-4 py-3 pr-9 text-sm font-medium text-slate-700 focus:outline-none cursor-pointer"
+                className="w-full appearance-none bg-transparent px-4 py-3.5 pr-9 text-[15px] font-medium text-slate-700 whitespace-nowrap focus:outline-none cursor-pointer"
               >
                 <option value="">{config.heroPriceLabel}</option>
                 <option value="under-50k">Under Rs. 50,000</option>
@@ -518,7 +520,7 @@ export function HeroBanner({
             <div className="md:col-span-2 md:pl-2">
               <button
                 type="submit"
-                className="w-full rounded-lg px-4 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full rounded-lg px-5 py-3.5 text-[13px] font-bold uppercase tracking-wider text-white shadow-sm hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
                 style={{ backgroundColor: config.accentColor }}
               >
                 <Search className="h-4 w-4" />
@@ -539,7 +541,7 @@ export function HeroBanner({
               });
             }}
             aria-label="Scroll to explore trips"
-            className="mt-4 inline-flex flex-col items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/75 hover:text-white transition-colors cursor-pointer"
+            className="mt-5 inline-flex flex-col items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-white transition-colors cursor-pointer"
           >
             <span>Scroll to explore</span>
             <ChevronDown className="h-4 w-4 anim-scroll-cue" />

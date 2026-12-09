@@ -76,10 +76,10 @@ export function BlogCatalogClient({ posts }: { posts: JournalPostDTO[] }) {
       {/* Top Himalayan Heritage Editorial Band */}
       <div className="relative overflow-hidden bg-white border-b border-[#e6dfd3]">
         <BoudhanathWatermark className="absolute -bottom-1 right-4 h-24 sm:h-28 w-auto text-[#0f4c81]/[0.06]" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-2.5">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-7 sm:py-9 space-y-3">
           <nav
             aria-label="Breadcrumb"
-            className="text-[11px] font-medium flex flex-wrap items-center gap-2 text-slate-500"
+            className="text-xs font-medium flex flex-wrap items-center gap-2 text-slate-500"
           >
             <Link
               href="/"
@@ -94,23 +94,23 @@ export function BlogCatalogClient({ posts }: { posts: JournalPostDTO[] }) {
           </nav>
 
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <div className="space-y-1 max-w-2xl">
-              <p className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#b7791f]">
-                <EndlessKnotEmblem className="h-3.5 w-3.5" />
+            <div className="space-y-1.5 max-w-3xl">
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#b7791f]">
+                <EndlessKnotEmblem className="h-4 w-4" />
                 <span>Himalayan Stories &amp; Trail Guides</span>
               </p>
-              <h1 className="font-heading text-[20px] sm:text-[24px] font-semibold text-slate-900 tracking-tight leading-snug">
+              <h1 className="font-heading text-[26px] sm:text-[34px] font-semibold text-slate-900 tracking-tight leading-tight">
                 Nepal Society Treks Blog
               </h1>
-              <p className="text-[12.5px] text-slate-600 leading-relaxed max-w-2xl">
+              <p className="text-[14.5px] sm:text-[15.5px] text-slate-600 leading-relaxed max-w-2xl">
                 Route dispatches, altitude preparation guides, gear checklists,
                 and cultural stories written by our local Himalayan mountain
                 leaders.
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#faf5e8] border border-[#e5d5b3] px-2.5 py-1 text-[11px] font-semibold text-[#0f4c81] tabular-nums shrink-0">
-              <BookOpen className="h-3.5 w-3.5 text-[#b7791f] shrink-0" />
+            <div className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#faf5e8] border border-[#e5d5b3] px-3 py-1.5 text-xs font-semibold text-[#0f4c81] tabular-nums shrink-0">
+              <BookOpen className="h-4 w-4 text-[#b7791f] shrink-0" />
               <span>
                 {posts.length} {posts.length === 1 ? "Article" : "Articles"}
               </span>
@@ -120,10 +120,10 @@ export function BlogCatalogClient({ posts }: { posts: JournalPostDTO[] }) {
       </div>
 
       {/* Main Content */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-7">
         {/* Search & Category Filter Bar */}
-        <div className="rounded-[8px] border border-[#e6dfd3] bg-white p-3.5 sm:p-4 shadow-2xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="rounded-[8px] border border-[#e6dfd3] bg-white p-4 sm:p-5 shadow-2xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             {categories.map((category) => {
               const active = selectedCategory === category;
               return (
@@ -131,7 +131,7 @@ export function BlogCatalogClient({ posts }: { posts: JournalPostDTO[] }) {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-[6px] px-3 py-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${
+                  className={`rounded-[6px] px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
                     active
                       ? "bg-[#0f4c81] text-white"
                       : "bg-[#faf7f1] border border-[#e6dfd3] text-slate-700 hover:border-[#0f4c81]/40 hover:text-[#0f4c81]"
@@ -143,14 +143,14 @@ export function BlogCatalogClient({ posts }: { posts: JournalPostDTO[] }) {
             })}
           </div>
 
-          <div className="relative w-full lg:w-72 shrink-0">
-            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+          <div className="relative w-full lg:w-80 shrink-0">
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search articles, topics, tags..."
-              className="w-full rounded-[6px] border border-[#e6dfd3] bg-[#faf7f1] pl-8 pr-8 py-1.5 text-[12.5px] text-slate-900 placeholder:text-slate-400 focus:border-[#0f4c81] focus:bg-white focus:outline-none"
+              className="w-full rounded-[6px] border border-[#e6dfd3] bg-[#faf7f1] pl-9 pr-8 py-2 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-[#0f4c81] focus:bg-white focus:outline-none"
             />
             {query && (
               <button
@@ -203,35 +203,41 @@ export function BlogCatalogClient({ posts }: { posts: JournalPostDTO[] }) {
             {featuredPost && (
               <article
                 data-blog-featured="true"
-                className="rounded-[8px] border border-[#e6dfd3] bg-white overflow-hidden shadow-2xs hover:border-[#0f4c81]/40 transition-colors"
+                className="rounded-[10px] border border-[#e6dfd3] bg-white overflow-hidden shadow-2xs hover:border-[#0f4c81]/40 transition-colors"
               >
                 <NewariHeritageBorder />
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   <Link
                     href={`/blog/${featuredPost.slug}`}
-                    className="relative lg:col-span-6 block aspect-[16/10] lg:aspect-auto lg:min-h-[300px] bg-[#faf7f1] overflow-hidden"
+                    className="relative lg:col-span-6 block aspect-[4/3] lg:aspect-auto lg:min-h-[380px] bg-[#faf7f1] overflow-hidden"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={featuredPost.image}
+                      src={featuredPost.image || "/images/trips/everest.jpg"}
                       alt={featuredPost.title}
+                      onError={(e) => {
+                        if (e.currentTarget.getAttribute("data-fallback-applied") !== "true") {
+                          e.currentTarget.setAttribute("data-fallback-applied", "true");
+                          e.currentTarget.src = "/images/trips/everest.jpg";
+                        }
+                      }}
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
                     />
                   </Link>
 
-                  <div className="lg:col-span-6 p-5 sm:p-7 flex flex-col justify-between gap-4">
-                    <div className="space-y-2.5">
+                  <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">
+                    <div className="space-y-3">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#faf5e8] border border-[#e5d5b3] px-2 py-0.5 text-[10.5px] font-semibold text-[#b7791f]">
-                          <Sparkles className="h-3 w-3" />
+                        <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#faf5e8] border border-[#e5d5b3] px-2.5 py-1 text-xs font-semibold text-[#b7791f]">
+                          <Sparkles className="h-3.5 w-3.5" />
                           <span>Featured</span>
                         </span>
-                        <span className="rounded-[4px] bg-[#eef5fb] border border-[#d6e4f0] px-2 py-0.5 text-[10.5px] font-semibold text-[#0f4c81]">
+                        <span className="rounded-[4px] bg-[#eef5fb] border border-[#d6e4f0] px-2.5 py-1 text-xs font-semibold text-[#0f4c81]">
                           {featuredPost.category}
                         </span>
                       </div>
 
-                      <h2 className="font-heading text-[18px] sm:text-[22px] font-semibold text-slate-900 leading-snug">
+                      <h2 className="font-heading text-[22px] sm:text-[28px] font-semibold text-slate-900 leading-snug">
                         <Link
                           href={`/blog/${featuredPost.slug}`}
                           className="hover:text-[#0f4c81] transition-colors"
@@ -241,38 +247,38 @@ export function BlogCatalogClient({ posts }: { posts: JournalPostDTO[] }) {
                       </h2>
 
                       {featuredPost.subtitle && (
-                        <p className="text-[13px] font-medium text-slate-600 leading-snug">
+                        <p className="text-[15px] font-medium text-slate-600 leading-snug">
                           {featuredPost.subtitle}
                         </p>
                       )}
 
-                      <p className="text-[12.5px] text-slate-600 leading-relaxed line-clamp-3">
+                      <p className="text-[14.5px] sm:text-[15px] text-slate-600 leading-relaxed line-clamp-3">
                         {featuredPost.excerpt}
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-[#ece5d8] flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-500">
-                        <span className="inline-flex items-center gap-1">
-                          <User className="h-3.5 w-3.5 text-[#0f4c81]" />
+                    <div className="pt-4 border-t border-[#ece5d8] flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-3.5 text-xs font-medium text-slate-500">
+                        <span className="inline-flex items-center gap-1.5">
+                          <User className="h-4 w-4 text-[#0f4c81]" />
                           {featuredPost.authorName}
                         </span>
-                        <span className="inline-flex items-center gap-1">
-                          <Calendar className="h-3.5 w-3.5 text-[#b7791f]" />
+                        <span className="inline-flex items-center gap-1.5">
+                          <Calendar className="h-4 w-4 text-[#b7791f]" />
                           {formatDate(featuredPost.publishedAt)}
                         </span>
-                        <span className="inline-flex items-center gap-1 tabular-nums">
-                          <Clock className="h-3.5 w-3.5 text-slate-400" />
+                        <span className="inline-flex items-center gap-1.5 tabular-nums">
+                          <Clock className="h-4 w-4 text-slate-400" />
                           {featuredPost.readingTimeMin} min read
                         </span>
                       </div>
 
                       <Link
                         href={`/blog/${featuredPost.slug}`}
-                        className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#0f4c81] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:opacity-90 transition-opacity"
+                        className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#0f4c81] px-4 py-2 text-[13.5px] font-semibold text-white hover:opacity-90 transition-opacity"
                       >
                         <span>Read Article</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <ArrowRight className="h-4 w-4" />
                       </Link>
                     </div>
                   </div>
@@ -282,39 +288,45 @@ export function BlogCatalogClient({ posts }: { posts: JournalPostDTO[] }) {
 
             {/* Posts Grid */}
             {gridPosts.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {gridPosts.map((post) => (
                   <article
                     key={post.id}
                     data-blog-card="true"
-                    className="group rounded-[8px] border border-[#e6dfd3] bg-white overflow-hidden flex flex-col justify-between shadow-2xs hover:border-[#0f4c81]/40 transition-colors"
+                    className="group rounded-[10px] border border-[#e6dfd3] bg-white overflow-hidden flex flex-col justify-between shadow-2xs hover:border-[#0f4c81]/40 transition-colors"
                   >
                     <div>
                       <NewariHeritageBorder />
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="relative block aspect-[16/10] w-full bg-[#faf7f1] border-b border-[#ece5d8] overflow-hidden"
+                        className="relative block aspect-[4/3] w-full bg-[#faf7f1] border-b border-[#ece5d8] overflow-hidden"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={post.image}
+                          src={post.image || "/images/trips/everest.jpg"}
                           alt={post.title}
+                          onError={(e) => {
+                            if (e.currentTarget.getAttribute("data-fallback-applied") !== "true") {
+                              e.currentTarget.setAttribute("data-fallback-applied", "true");
+                              e.currentTarget.src = "/images/trips/everest.jpg";
+                            }
+                          }}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </Link>
 
-                      <div className="p-4 space-y-2">
+                      <div className="p-5 space-y-2.5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="inline-block rounded-[4px] bg-[#faf5e8] border border-[#e5d5b3] px-2 py-0.5 text-[10.5px] font-semibold text-[#b7791f]">
+                          <span className="inline-block rounded-[4px] bg-[#faf5e8] border border-[#e5d5b3] px-2.5 py-0.5 text-xs font-semibold text-[#b7791f]">
                             {post.category}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 tabular-nums">
-                            <Clock className="h-3 w-3 text-slate-400" />
+                          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 tabular-nums">
+                            <Clock className="h-3.5 w-3.5 text-slate-400" />
                             {post.readingTimeMin} min
                           </span>
                         </div>
 
-                        <h2 className="font-heading text-[14px] sm:text-[15px] font-semibold text-slate-900 leading-snug">
+                        <h2 className="font-heading text-[17px] sm:text-[18px] font-semibold text-slate-900 leading-snug">
                           <Link
                             href={`/blog/${post.slug}`}
                             className="hover:text-[#0f4c81] transition-colors"
@@ -323,7 +335,7 @@ export function BlogCatalogClient({ posts }: { posts: JournalPostDTO[] }) {
                           </Link>
                         </h2>
 
-                        <p className="text-[12.5px] text-slate-600 leading-relaxed line-clamp-3">
+                        <p className="text-[14px] text-slate-600 leading-relaxed line-clamp-3">
                           {post.excerpt}
                         </p>
 
@@ -332,7 +344,7 @@ export function BlogCatalogClient({ posts }: { posts: JournalPostDTO[] }) {
                             {post.tags.slice(0, 3).map((tag) => (
                               <span
                                 key={tag}
-                                className="rounded-[4px] bg-[#faf7f1] border border-[#ece5d8] px-1.5 py-0.5 text-[10px] font-medium text-slate-600"
+                                className="rounded-[4px] bg-[#faf7f1] border border-[#ece5d8] px-2 py-0.5 text-[11px] font-medium text-slate-600"
                               >
                                 #{tag}
                               </span>
@@ -342,16 +354,16 @@ export function BlogCatalogClient({ posts }: { posts: JournalPostDTO[] }) {
                       </div>
                     </div>
 
-                    <div className="border-t border-[#ece5d8] bg-[#fdfcf9] px-4 py-2.5 flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-medium text-slate-500 truncate">
+                    <div className="border-t border-[#ece5d8] bg-[#fdfcf9] px-5 py-3 flex items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-slate-500 truncate">
                         {post.authorName} · {formatDate(post.publishedAt)}
                       </span>
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0f4c81] hover:opacity-80 transition-opacity shrink-0"
+                        className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#0f4c81] hover:opacity-80 transition-opacity shrink-0"
                       >
                         <span>Read</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <ArrowRight className="h-4 w-4" />
                       </Link>
                     </div>
                   </article>
