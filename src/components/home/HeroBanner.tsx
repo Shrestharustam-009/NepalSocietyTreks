@@ -400,13 +400,13 @@ export function HeroBanner({
           {/* Left Featured Trek Spotlight (7 cols) */}
           <div className="lg:col-span-7 text-white">
             {/* Top Small Badge Pill */}
-            <div className="inline-flex items-center gap-1.5 bg-himalaya-900/80 backdrop-blur-md border border-sky-300/30 px-2.5 py-1 rounded-full text-[10.5px] font-bold text-sky-200 mb-3">
-              <MountainSnow className="w-3 h-3 text-amberpeak-500 shrink-0" />
+            <div className="inline-flex items-center gap-1.5 bg-himalaya-900/80 backdrop-blur-md border border-sky-300/30 px-3 py-1 rounded-full text-xs font-bold text-sky-200 mb-3.5">
+              <MountainSnow className="w-3.5 h-3.5 text-amberpeak-500 shrink-0" />
               <span>{activeSlide.badgeText}</span>
             </div>
 
             {/* Balanced Display Headline */}
-            <h1 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[38px] tracking-tight leading-[1.1] mb-2.5 drop-shadow-[0_4px_20px_rgba(6,22,43,0.45)]">
+            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[46px] tracking-tight leading-[1.08] mb-3 drop-shadow-[0_4px_20px_rgba(6,22,43,0.45)]">
               {activeSlide.headingPrefix}{" "}
               {activeSlide.headingAccent && (
                 <span className="text-sky-300">{activeSlide.headingAccent}</span>
@@ -414,59 +414,62 @@ export function HeroBanner({
             </h1>
 
             {/* Compact Inline Stats Line */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] sm:text-xs font-semibold text-sky-100 mb-2">
-              <span className="inline-flex items-center gap-1">
-                <Calendar className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[13px] sm:text-[14px] font-semibold text-sky-100 mb-3">
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="w-4 h-4 text-sky-300 shrink-0" />
                 <span>
                   {activeSlide.days} {activeSlide.days === 1 ? "Day" : "Days"}
                 </span>
               </span>
               <span className="text-white/35">·</span>
-              <span className="inline-flex items-center gap-1">
-                <Gauge className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+              <span className="inline-flex items-center gap-1.5">
+                <Gauge className="w-4 h-4 text-sky-300 shrink-0" />
                 <span>{activeSlide.difficulty}</span>
               </span>
               <span className="text-white/35">·</span>
-              <span className="inline-flex items-center gap-1 text-amberpeak-500">
-                <Tag className="w-3.5 h-3.5 shrink-0" />
+              <span className="inline-flex items-center gap-1.5 text-amberpeak-500">
+                <Tag className="w-4 h-4 shrink-0" />
                 <span>{activeSlide.priceLabel}</span>
               </span>
             </div>
 
-            {/* Concise 1-Line Route Summary */}
-            <p className="text-xs sm:text-[13px] text-sky-100/90 leading-relaxed max-w-md mb-4 line-clamp-2">
+            {/* Concise Route Summary */}
+            <p className="text-sm sm:text-[15.5px] text-sky-100/90 leading-relaxed max-w-lg mb-5 line-clamp-2">
               {activeSlide.summary}
             </p>
 
             {/* Two Clear CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 mb-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-4">
               <Link
                 href={routeHref}
-                className="inline-flex items-center justify-center gap-1.5 bg-himalaya-600 hover:bg-himalaya-500 text-white font-bold text-xs px-4.5 py-2 rounded-lg shadow-lg hover:shadow-himalaya-500/30 transition-all"
+                className="inline-flex items-center justify-center gap-2 bg-himalaya-600 hover:bg-himalaya-500 text-white font-bold text-sm px-5 py-2.5 rounded-lg shadow-lg hover:shadow-himalaya-500/30 transition-all"
               >
                 <span>Explore Route</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
 
               <Link
                 href="/destinations"
-                className="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-bold text-xs px-4.5 py-2 rounded-lg transition-all"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-bold text-sm px-5 py-2.5 rounded-lg transition-all"
               >
                 <span>Browse All Treks</span>
               </Link>
             </div>
 
             {/* Subtle Local Guide Accreditation Line */}
-            <div className="inline-flex flex-wrap items-center gap-1.5 text-[11px] text-sky-200/85 font-medium">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <div className="inline-flex flex-wrap items-center gap-2 text-xs sm:text-[13px] text-sky-200/85 font-medium">
+              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
               <span>TAAN &amp; NMA licensed · Kathmandu-based guides</span>
             </div>
           </div>
 
-          {/* Right Elevation & Region Callout Card (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col items-stretch lg:items-end justify-end">
-            <div className="w-full max-w-[275px] bg-himalaya-950/80 backdrop-blur-md border border-white/15 rounded-xl overflow-hidden shadow-2xl text-white">
-              <div className="relative h-28 overflow-hidden">
+          {/* Right Elevation & Region Callout Card (Desktop only) */}
+          <div
+            data-hero-elevation-card="true"
+            className="hidden lg:col-span-5 lg:flex flex-col items-end justify-end"
+          >
+            <div className="w-full max-w-[300px] bg-himalaya-950/80 backdrop-blur-md border border-white/15 rounded-xl overflow-hidden shadow-2xl text-white">
+              <div className="relative h-32 overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={activeSlide.cardImage}
@@ -474,20 +477,20 @@ export function HeroBanner({
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-himalaya-950 via-transparent to-black/20" />
-                <span className="absolute top-2 left-2 bg-himalaya-900/85 border border-white/15 text-sky-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                <span className="absolute top-2.5 left-2.5 bg-himalaya-900/85 border border-white/15 text-sky-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
                   {activeSlide.regionName}
                 </span>
                 <Link
                   href={regionHref}
                   aria-label={`Open ${activeSlide.regionName}`}
-                  className="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-himalaya-600 hover:bg-himalaya-500 text-white flex items-center justify-center shadow-md transition-colors"
+                  className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-himalaya-600 hover:bg-himalaya-500 text-white flex items-center justify-center shadow-md transition-colors"
                 >
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
 
-              <div className="p-3">
-                <div className="flex items-center justify-between text-[11px] mb-1">
+              <div className="p-3.5">
+                <div className="flex items-center justify-between text-xs mb-1.5">
                   <span className="text-sky-200/80 font-medium">
                     Elevation Profile
                   </span>
@@ -498,7 +501,7 @@ export function HeroBanner({
 
                 {/* Clean Elevation Sparkline SVG */}
                 <svg
-                  className="w-full h-7 overflow-visible my-0.5"
+                  className="w-full h-8 overflow-visible my-0.5"
                   viewBox="0 0 280 36"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -526,7 +529,7 @@ export function HeroBanner({
                   />
                 </svg>
 
-                <div className="flex items-center justify-between text-[10px] text-sky-100/80 font-semibold pt-1 border-t border-white/10">
+                <div className="flex items-center justify-between text-[11px] text-sky-100/80 font-semibold pt-1.5 border-t border-white/10">
                   <span>1,400 m (KTM)</span>
                   <span className="truncate ml-2">{activeSlide.subElevation}</span>
                 </div>
@@ -537,7 +540,7 @@ export function HeroBanner({
       </div>
 
       {/* Bottom Slide Indicators (01 / 04) */}
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 pb-5 w-full flex items-center justify-between gap-4 border-t border-white/10 pt-3">
+      <div className="relative z-10 max-w-6xl mx-auto pl-5 pr-20 sm:pl-8 sm:pr-24 lg:px-12 pb-5 w-full flex items-center justify-between gap-4 border-t border-white/10 pt-3">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
             {slides.map((s, idx) => (

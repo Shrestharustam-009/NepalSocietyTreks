@@ -102,18 +102,18 @@ export function RegionsSliderSection({
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* Section Heading Row */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="w-5 h-[2px] bg-himalaya-600" />
-              <span className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="w-6 h-[2px] bg-himalaya-600" />
+              <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
                 {config.regionsEyebrow || "Explore By Sanctuary"}
               </span>
             </div>
-            <h2 className="font-display font-extrabold text-xl sm:text-[23px] text-himalaya-900 tracking-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-[30px] text-himalaya-900 tracking-tight">
               {config.regionsTitle || "Trekking Regions in Nepal"}
             </h2>
-            <p className="text-slate-600 text-xs sm:text-[12.5px] mt-1 max-w-xl leading-relaxed">
+            <p className="text-slate-600 text-sm sm:text-[15px] mt-1.5 max-w-xl leading-relaxed">
               {config.regionsSubtitle ||
                 "Click any region card below to browse all treks in that sanctuary, read our in-depth regional guide, and explore region-specific details."}
             </p>
@@ -181,27 +181,27 @@ export function RegionsSliderSection({
                 <div className="absolute inset-0 bg-gradient-to-t from-himalaya-950 via-himalaya-950/35 to-black/15" />
 
                 {/* Top Pills */}
-                <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-                  <span className="bg-white/95 text-himalaya-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <span className="bg-white/95 text-himalaya-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-2xs">
                     {trekCountLabel}
                   </span>
-                  <span className="bg-himalaya-900/75 backdrop-blur-xs text-sky-200 text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/15">
+                  <span className="bg-himalaya-900/75 backdrop-blur-xs text-sky-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-white/15">
                     {maxAltLabel}
                   </span>
                 </div>
 
                 {/* Bottom Title, Blurb & Amber CTA */}
-                <div className="absolute bottom-0 inset-x-0 p-3.5 text-white">
-                  <h3 className="font-display font-extrabold text-[16.5px] tracking-tight mb-1 group-hover:text-sky-300 transition-colors">
+                <div className="absolute bottom-0 inset-x-0 p-4 text-white">
+                  <h3 className="font-display font-extrabold text-[18.5px] tracking-tight mb-1 group-hover:text-sky-300 transition-colors">
                     {region.name}
                   </h3>
-                  <p className="text-[11.5px] text-slate-200/90 leading-snug line-clamp-2 mb-2.5">
+                  <p className="text-[12.5px] text-slate-200/90 leading-snug line-clamp-2 mb-2.5">
                     {region.blurb ||
                       "Explore curated high-altitude trekking trails, mountain sanctuaries, and native cultural villages."}
                   </p>
-                  <div className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-amberpeak-500 group-hover:translate-x-1 transition-transform">
+                  <div className="inline-flex items-center gap-1.5 text-[11.5px] font-extrabold uppercase tracking-wider text-amberpeak-500 group-hover:translate-x-1 transition-transform">
                     <span>Explore {region.name}</span>
-                    <ArrowRight className="w-3 h-3" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </div>
               </Link>

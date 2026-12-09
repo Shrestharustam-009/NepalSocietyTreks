@@ -242,7 +242,7 @@ export default function Footer({
                   </>
                 )}
               </Link>
-              <p className="text-white/70 text-[13px] leading-relaxed max-w-[240px]">
+              <p className="text-white/75 text-sm leading-relaxed max-w-[260px]">
                 Kathmandu-based trekking and mountaineering outfitter leading
                 small-group and tailor-made journeys across Nepal.
               </p>
@@ -274,7 +274,7 @@ export default function Footer({
                   Kathmandu Office
                 </h4>
               </div>
-              <div className="space-y-1.5 text-white/75 text-[13px]">
+              <div className="space-y-1.5 text-white/80 text-sm">
                 <p className="leading-snug">{officeAddress}</p>
                 <p className="tabular-nums">
                   <a
@@ -314,7 +314,7 @@ export default function Footer({
               <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7dd3fc]">
                 Popular Treks
               </h4>
-              <ul className="space-y-1.5 text-white/75 text-[13px]">
+              <ul className="space-y-1.5 text-white/80 text-sm">
                 {popularTrips.length > 0 ? (
                   popularTrips.map((trip) => (
                     <li key={trip.slug}>
@@ -344,7 +344,7 @@ export default function Footer({
               <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7dd3fc]">
                 Explore
               </h4>
-              <ul className="space-y-1.5 text-white/75 text-[13px]">
+              <ul className="space-y-1.5 text-white/80 text-sm">
                 {[
                   { name: "All Destinations", href: "/destinations" },
                   { name: "Route Directory", href: "/treks" },
@@ -370,7 +370,7 @@ export default function Footer({
                 <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7dd3fc]">
                   Company
                 </h4>
-                <ul className="space-y-1.5 text-white/75 text-[13px]">
+                <ul className="space-y-1.5 text-white/80 text-sm">
                   {visibleCompanyLinks.map((item) => {
                     const href = item.isLegalDocs
                       ? "/company/legal-documents"

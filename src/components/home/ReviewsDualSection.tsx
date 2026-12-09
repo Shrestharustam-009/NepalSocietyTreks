@@ -149,58 +149,58 @@ export function ReviewsDualSection({
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* Header & Platform Rating Summary Badges */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="w-5 h-[2px] bg-himalaya-600" />
-              <span className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="w-6 h-[2px] bg-himalaya-600" />
+              <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
                 {config.reviewsEyebrow || "Verified Trekker Testimonials"}
               </span>
             </div>
-            <h2 className="font-display font-extrabold text-xl sm:text-[23px] text-himalaya-900 tracking-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-[30px] text-himalaya-900 tracking-tight">
               {config.reviewsTitle || "Loved by Trekkers Worldwide"}
             </h2>
           </div>
 
           {/* 3 Platform Rating Scorecards */}
           <div className="flex flex-wrap gap-2">
-            <div className="bg-blue-50/80 border border-blue-200/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-              <span className="font-display font-extrabold text-[11.5px] text-[#4285F4]">
+            <div className="bg-blue-50/80 border border-blue-200/80 px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+              <span className="font-display font-extrabold text-[13px] text-[#4285F4]">
                 Google
               </span>
-              <span className="text-[11px] font-extrabold text-slate-900 tabular-nums">
+              <span className="text-xs font-extrabold text-slate-900 tabular-nums">
                 {googleData.rating.toFixed(1)} / 5
               </span>
-              <span className="text-[10px] text-slate-500 tabular-nums">
+              <span className="text-[11px] text-slate-500 tabular-nums">
                 ({googleData.totalCount.toLocaleString("en-US")}+ Reviews)
               </span>
             </div>
 
-            <div className="bg-emerald-50/80 border border-emerald-200/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-              <span className="font-display font-extrabold text-[11.5px] text-[#00AA6C]">
+            <div className="bg-emerald-50/80 border border-emerald-200/80 px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+              <span className="font-display font-extrabold text-[13px] text-[#00AA6C]">
                 TripAdvisor
               </span>
-              <span className="text-[11px] font-extrabold text-slate-900">
+              <span className="text-xs font-extrabold text-slate-900">
                 5.0 / 5
               </span>
-              <span className="text-[10px] text-slate-500">(290+ Reviews)</span>
+              <span className="text-[11px] text-slate-500">(290+ Reviews)</span>
             </div>
 
-            <div className="bg-himalaya-50 border border-himalaya-100 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-              <span className="font-display font-extrabold text-[11.5px] text-himalaya-700">
+            <div className="bg-himalaya-50 border border-himalaya-100 px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+              <span className="font-display font-extrabold text-[13px] text-himalaya-700">
                 Verified Bookings
               </span>
-              <span className="text-[11px] font-extrabold text-slate-900">
+              <span className="text-xs font-extrabold text-slate-900">
                 99.6%
               </span>
-              <span className="text-[10px] text-slate-500">Recommend</span>
+              <span className="text-[11px] text-slate-500">Recommend</span>
             </div>
           </div>
         </div>
 
         {/* Platform Filter Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 mb-5">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 mb-6">
+          <div className="flex flex-wrap gap-2">
             {tabs.map((tab) => {
               const active = platform === tab.key;
               return (
@@ -208,7 +208,7 @@ export function ReviewsDualSection({
                   key={tab.key}
                   type="button"
                   onClick={() => setPlatform(tab.key)}
-                  className={`px-3 py-1 rounded-full text-[11px] transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs transition-colors cursor-pointer ${
                     active
                       ? "font-bold bg-himalaya-900 text-white"
                       : "font-semibold bg-slate-100 text-slate-700 hover:bg-himalaya-50"
@@ -225,50 +225,50 @@ export function ReviewsDualSection({
               href={reviewLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[11.5px] font-bold text-himalaya-600 hover:text-himalaya-800 transition-colors"
+              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-himalaya-600 hover:text-himalaya-800 transition-colors"
             >
               <span>Review us on Google</span>
-              <ExternalLink className="w-3 h-3" />
+              <ExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
         </div>
 
         {/* Reviews 3-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredList.map((rev) => (
             <article
               key={rev.id}
               data-google-reviews={rev.platform === "Google" ? "true" : undefined}
               data-admin-reviews={rev.platform === "Website" ? "true" : undefined}
-              className="bg-slate-50/75 hover:bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs hover:shadow-card transition-all flex flex-col justify-between"
+              className="bg-slate-50/75 hover:bg-white rounded-xl p-5 border border-slate-200/80 shadow-2xs hover:shadow-card transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-2.5">
+                <div className="flex items-center justify-between gap-2 mb-3">
                   <span
-                    className={`text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full border ${badgeStyle(
+                    className={`text-[11.5px] font-extrabold px-2.5 py-0.5 rounded-full border ${badgeStyle(
                       rev.platform
                     )}`}
                   >
                     {rev.platform} Review
                   </span>
-                  <span className="text-[11px] font-extrabold text-amberpeak-600 tabular-nums">
+                  <span className="text-xs font-extrabold text-amberpeak-600 tabular-nums">
                     ★★★★★ {rev.rating}
                   </span>
                 </div>
 
-                <p className="text-[12px] text-slate-700 leading-relaxed italic mb-3">
+                <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed italic mb-4">
                   &ldquo;{rev.quote}&rdquo;
                 </p>
               </div>
 
-              <div className="pt-2.5 border-t border-slate-200/70">
-                <div className="font-display font-bold text-[12.5px] text-himalaya-950">
+              <div className="pt-3 border-t border-slate-200/70">
+                <div className="font-display font-bold text-sm text-himalaya-950">
                   {rev.author}
                 </div>
-                <div className="text-[10.5px] text-slate-500 mt-0.5 truncate">
+                <div className="text-xs text-slate-500 mt-0.5 truncate">
                   {rev.country} • {rev.trek}
                 </div>
-                <div className="text-[10px] text-slate-400 mt-0.5">
+                <div className="text-[11px] text-slate-400 mt-0.5">
                   {rev.date}
                 </div>
               </div>

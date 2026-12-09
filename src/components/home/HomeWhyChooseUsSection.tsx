@@ -100,30 +100,30 @@ export function HomeWhyChooseUsSection({
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Left-Aligned Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="w-5 h-[2px] bg-slate-400" />
-              <span className="text-[11px] font-semibold text-himalaya-800 tracking-wide">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="w-6 h-[2px] bg-slate-400" />
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-himalaya-800">
                 {page?.eyebrow || "Discover the Difference"}
               </span>
             </div>
-            <h2 className="font-display font-extrabold text-xl sm:text-[23px] text-slate-950 tracking-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-[30px] text-slate-950 tracking-tight">
               {page?.title || "Why Trek With Us?"}
             </h2>
           </div>
 
           <Link
             href="/company/why-nepal-society-treks"
-            className="inline-flex items-center gap-1.5 self-start sm:self-end text-xs font-bold text-himalaya-600 hover:text-himalaya-800 transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 self-start sm:self-end text-sm font-bold text-himalaya-600 hover:text-himalaya-800 transition-colors shrink-0"
           >
             <span>Learn More About Our Standards</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
         {/* 3x2 Feature Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-5 pb-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 pb-3">
           {mergedHighlights.map((card, idx) => {
             const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
             const colorClass =
@@ -132,19 +132,19 @@ export function HomeWhyChooseUsSection({
               <article
                 key={`${card.title}-${idx}`}
                 data-why-card="true"
-                className="flex items-start gap-3"
+                className="flex items-start gap-3.5"
               >
                 <div
-                  className={`w-10 h-10 rounded-xl bg-white border border-slate-100 shadow-card flex items-center justify-center shrink-0 p-2 ${colorClass}`}
+                  className={`w-11 h-11 rounded-xl bg-white border border-slate-100 shadow-card flex items-center justify-center shrink-0 p-2 ${colorClass}`}
                 >
-                  <Icon className="w-4.5 h-4.5" />
+                  <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-[14px] text-slate-950 mb-0.5 leading-snug">
+                  <h3 className="font-display font-bold text-[16px] text-slate-950 mb-1 leading-snug">
                     {card.title}
                   </h3>
                   {card.description && (
-                    <p className="text-[12.5px] text-slate-600 leading-relaxed">
+                    <p className="text-[14px] text-slate-600 leading-relaxed">
                       {card.description}
                     </p>
                   )}

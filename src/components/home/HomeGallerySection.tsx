@@ -141,25 +141,25 @@ export function HomeGallerySection() {
       className="w-full py-10 sm:py-12 bg-slate-50 border-b border-slate-200/70"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="w-5 h-[2px] bg-himalaya-600" />
-              <span className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="w-6 h-[2px] bg-himalaya-600" />
+              <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
                 Expedition Field Archive
               </span>
             </div>
-            <h2 className="font-display font-extrabold text-xl sm:text-[23px] text-himalaya-900 tracking-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-[30px] text-himalaya-900 tracking-tight">
               Himalayan Expedition Gallery
             </h2>
-            <p className="text-xs sm:text-[12.5px] text-slate-600 mt-1 max-w-lg leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-slate-600 mt-1.5 max-w-lg leading-relaxed">
               Real trail moments captured by our Sherpa leaders and trekkers
               across high passes, glacial lakes, and ancient monasteries.
             </p>
           </div>
 
           {/* 5 Structured Category Filter Pills */}
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {GALLERY_TABS.map((tab) => {
               const active = activeCategory === tab.key;
               return (
@@ -170,7 +170,7 @@ export function HomeGallerySection() {
                     setActiveCategory(tab.key);
                     setLightboxIndex(null);
                   }}
-                  className={`px-3 py-1 rounded-full text-[11px] transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs transition-colors cursor-pointer ${
                     active
                       ? "font-bold bg-himalaya-600 text-white shadow-2xs"
                       : "font-semibold bg-white border border-slate-200 text-slate-700 hover:border-himalaya-600"
@@ -184,7 +184,7 @@ export function HomeGallerySection() {
         </div>
 
         {/* Structured 4-Column Photo Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {visiblePhotos.map((photo, idx) => (
             <button
               key={photo.id}
@@ -192,7 +192,7 @@ export function HomeGallerySection() {
               onClick={() => setLightboxIndex(idx)}
               className="text-left cursor-pointer bg-white rounded-xl border border-slate-200/85 overflow-hidden shadow-2xs hover:shadow-card-hover transition-all duration-300 group flex flex-col"
             >
-              <div className="relative h-32 sm:h-36 w-full overflow-hidden bg-slate-200">
+              <div className="relative h-36 sm:h-40 w-full overflow-hidden bg-slate-200">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={photo.image}
@@ -201,19 +201,19 @@ export function HomeGallerySection() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
-                <span className="absolute top-2 left-2 bg-himalaya-950/75 backdrop-blur-xs text-white text-[9.5px] font-bold px-2 py-0.5 rounded-full">
+                <span className="absolute top-2.5 left-2.5 bg-himalaya-950/75 backdrop-blur-xs text-white text-[10.5px] font-bold px-2.5 py-0.5 rounded-full">
                   {photo.category}
                 </span>
-                <span className="absolute bottom-2 right-2 w-6.5 h-6.5 rounded-full bg-white/90 text-himalaya-900 flex items-center justify-center shadow-sm">
-                  <Expand className="w-3 h-3" />
+                <span className="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-white/90 text-himalaya-900 flex items-center justify-center shadow-sm">
+                  <Expand className="w-3.5 h-3.5" />
                 </span>
               </div>
 
-              <div className="p-2.5 flex-1 flex flex-col justify-between w-full">
-                <h3 className="font-display font-bold text-[12px] text-himalaya-950 group-hover:text-himalaya-600 transition-colors line-clamp-1">
+              <div className="p-3 flex-1 flex flex-col justify-between w-full">
+                <h3 className="font-display font-bold text-[13.5px] text-himalaya-950 group-hover:text-himalaya-600 transition-colors line-clamp-1">
                   {photo.title}
                 </h3>
-                <div className="flex items-center justify-between gap-1.5 text-[10px] text-slate-500 mt-1.5 pt-1.5 border-t border-slate-100">
+                <div className="flex items-center justify-between gap-1.5 text-[11px] text-slate-500 mt-1.5 pt-1.5 border-t border-slate-100">
                   <span className="font-semibold text-himalaya-700 truncate">
                     {photo.location}
                   </span>
@@ -225,10 +225,10 @@ export function HomeGallerySection() {
         </div>
 
         {/* Bottom Slideshow Trigger Bar */}
-        <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white px-4 py-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
-          <div className="flex items-center gap-2.5 text-[11.5px] text-slate-600">
-            <span className="w-7.5 h-7.5 rounded-lg bg-himalaya-50 text-himalaya-600 flex items-center justify-center shrink-0">
-              <Camera className="w-3.5 h-3.5" />
+        <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white px-4.5 py-3 rounded-xl border border-slate-200/80 shadow-2xs">
+          <div className="flex items-center gap-2.5 text-[13px] text-slate-600">
+            <span className="w-8 h-8 rounded-lg bg-himalaya-50 text-himalaya-600 flex items-center justify-center shrink-0">
+              <Camera className="w-4 h-4" />
             </span>
             <span>
               Click any photograph to inspect full-resolution trail framing,
@@ -238,10 +238,10 @@ export function HomeGallerySection() {
           <button
             type="button"
             onClick={() => setLightboxIndex(0)}
-            className="inline-flex items-center gap-1.5 bg-himalaya-900 hover:bg-himalaya-600 text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full transition-colors shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 bg-himalaya-900 hover:bg-himalaya-600 text-white text-xs font-bold px-4 py-2 rounded-full transition-colors shrink-0 cursor-pointer"
           >
             <span>Launch Fullscreen Slideshow</span>
-            <Maximize2 className="w-3 h-3" />
+            <Maximize2 className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>

@@ -62,7 +62,7 @@ function TripShowcaseCard({
         {/* Card Top Image with Dark Location Pill (Left) & Amber Rank Pill (Right) */}
         <Link
           href={`/destinations/${trip.slug}`}
-          className="block relative h-36 sm:h-40 overflow-hidden bg-slate-100"
+          className="block relative h-44 sm:h-48 overflow-hidden bg-slate-100"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -74,66 +74,66 @@ function TripShowcaseCard({
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/20" />
 
           {locationLabel && (
-            <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 bg-slate-900/80 backdrop-blur-xs text-white text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full max-w-[58%]">
-              <MapPin className="w-3 h-3 text-amberpeak-500 shrink-0" />
+            <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-slate-900/80 backdrop-blur-xs text-white text-[11.5px] font-semibold px-2.5 py-1 rounded-full max-w-[58%]">
+              <MapPin className="w-3.5 h-3.5 text-amberpeak-500 shrink-0" />
               <span className="truncate">{locationLabel}</span>
             </span>
           )}
 
-          <span className="absolute top-2.5 right-2.5 bg-amberpeak-500 text-white text-[10.5px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+          <span className="absolute top-3 right-3 bg-amberpeak-500 text-white text-[11.5px] font-bold px-2.5 py-1 rounded-full shadow-xs">
             {rankBadge}
           </span>
         </Link>
 
         {/* Card Body: Title, Short Summary & 2x2 Spec Box */}
-        <div className="p-3.5 pb-2.5">
+        <div className="p-4 pb-3">
           <Link href={`/destinations/${trip.slug}`}>
-            <h3 className="font-display font-bold text-[15px] text-slate-950 group-hover:text-himalaya-600 transition-colors tracking-tight mb-1 line-clamp-1">
+            <h3 className="font-display font-bold text-[17.5px] sm:text-[18.5px] text-slate-950 group-hover:text-himalaya-600 transition-colors tracking-tight mb-1.5 line-clamp-1">
               {trip.name}
             </h3>
           </Link>
-          <p className="text-[12px] text-slate-500 leading-snug line-clamp-2 mb-2.5 min-h-[32px]">
+          <p className="text-[13.5px] text-slate-500 leading-snug line-clamp-2 mb-3 min-h-[38px]">
             {trip.tagline}
           </p>
 
           {/* 2x2 Light Gray Spec Grid */}
           <div className="grid grid-cols-2 border border-slate-200/80 rounded-xl bg-slate-50/75 divide-y divide-slate-200/70">
-            <div className="px-2.5 py-2 border-r border-slate-200/70">
-              <div className="flex items-center gap-1 text-[10px] font-medium text-slate-500">
-                <Clock className="w-3 h-3 text-slate-400 shrink-0" />
+            <div className="px-3 py-2.5 border-r border-slate-200/70">
+              <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-slate-500">
+                <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>Duration</span>
               </div>
-              <div className="font-display font-bold text-[11.5px] text-slate-900 mt-0.5 tabular-nums">
+              <div className="font-display font-bold text-[13px] text-slate-900 mt-0.5 tabular-nums">
                 {trip.days} {trip.days === 1 ? "day" : "days"}
               </div>
             </div>
 
-            <div className="px-2.5 py-2">
-              <div className="flex items-center gap-1 text-[10px] font-medium text-slate-500">
-                <Mountain className="w-3 h-3 text-slate-400 shrink-0" />
+            <div className="px-3 py-2.5">
+              <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-slate-500">
+                <Mountain className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>Max altitude</span>
               </div>
-              <div className="font-display font-bold text-[11.5px] text-slate-900 mt-0.5 tabular-nums">
+              <div className="font-display font-bold text-[13px] text-slate-900 mt-0.5 tabular-nums">
                 {trip.maxAltitude.toLocaleString("en-US")} m
               </div>
             </div>
 
-            <div className="px-2.5 py-2 border-r border-slate-200/70">
-              <div className="flex items-center gap-1 text-[10px] font-medium text-slate-500">
-                <Gauge className="w-3 h-3 text-slate-400 shrink-0" />
+            <div className="px-3 py-2.5 border-r border-slate-200/70">
+              <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-slate-500">
+                <Gauge className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>Difficulty</span>
               </div>
-              <div className="font-display font-bold text-[11.5px] text-slate-900 mt-0.5 truncate">
+              <div className="font-display font-bold text-[13px] text-slate-900 mt-0.5 truncate">
                 {trip.difficulty}
               </div>
             </div>
 
-            <div className="px-2.5 py-2">
-              <div className="flex items-center gap-1 text-[10px] font-medium text-slate-500">
-                <Calendar className="w-3 h-3 text-slate-400 shrink-0" />
+            <div className="px-3 py-2.5">
+              <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-slate-500">
+                <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>Best season</span>
               </div>
-              <div className="font-display font-bold text-[11.5px] text-slate-900 mt-0.5 truncate">
+              <div className="font-display font-bold text-[13px] text-slate-900 mt-0.5 truncate">
                 {bestSeasonLabel}
               </div>
             </div>
@@ -142,31 +142,31 @@ function TripShowcaseCard({
       </div>
 
       {/* Card Footer: Starting Price & Soft Pill 'View itinerary ->' */}
-      <div className="px-3.5 pb-3.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+      <div className="px-4 pb-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
         {trip.priceDisplayMode === "HIDDEN" ? (
           <div>
-            <div className="text-[10px] font-medium text-slate-400">
+            <div className="text-[11.5px] font-medium text-slate-400">
               Custom Quote
             </div>
-            <div className="font-display font-bold text-[14px] text-slate-950 mt-0.5">
+            <div className="font-display font-bold text-[16px] text-slate-950 mt-0.5">
               Price on Request
             </div>
           </div>
         ) : (
           <div className="min-w-0">
-            <div className="text-[10px] font-medium text-slate-400">
+            <div className="text-[11.5px] font-medium text-slate-400">
               {trip.priceDisplayMode === "STARTING_FROM"
                 ? "Starting from"
                 : "Starting from"}
             </div>
             <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
-              <span className="font-display font-extrabold text-[15px] sm:text-[16px] text-slate-950 tabular-nums">
+              <span className="font-display font-extrabold text-[18px] sm:text-[19px] text-slate-950 tabular-nums">
                 {formattedPrice}
               </span>
-              <span className="text-[10.5px] text-slate-400">/ person</span>
+              <span className="text-xs text-slate-400">/ person</span>
             </div>
             {secondaryPrice && (
-              <div className="text-[9.5px] text-slate-500 tabular-nums truncate">
+              <div className="text-[11px] text-slate-500 tabular-nums truncate">
                 {secondaryPrice}
               </div>
             )}
@@ -175,7 +175,7 @@ function TripShowcaseCard({
 
         <Link
           href={`/destinations/${trip.slug}`}
-          className="inline-flex items-center gap-1 bg-himalaya-50 hover:bg-himalaya-600 text-himalaya-700 hover:text-white border border-himalaya-100 hover:border-himalaya-600 font-bold text-[11.5px] px-3 py-1.5 rounded-lg transition-all shrink-0"
+          className="inline-flex items-center gap-1.5 bg-himalaya-50 hover:bg-himalaya-600 text-himalaya-700 hover:text-white border border-himalaya-100 hover:border-himalaya-600 font-bold text-[12.5px] sm:text-[13px] px-3.5 py-2 rounded-lg transition-all shrink-0"
         >
           <span>View itinerary</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -247,20 +247,20 @@ export function MostSellingTrips({
       className="w-full py-10 sm:py-12 bg-slate-50/80 border-b border-slate-200/70"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="w-5 h-[2px] bg-himalaya-600" />
-              <span className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="w-6 h-[2px] bg-himalaya-600" />
+              <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
                 {config.mostSellingEyebrow || "Popular Himalayan Journeys"}
               </span>
             </div>
-            <h2 className="font-display font-extrabold text-xl sm:text-[23px] text-himalaya-900 tracking-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-[30px] text-himalaya-900 tracking-tight">
               {config.mostSellingTitle || "Most Selling Trips"}
             </h2>
           </div>
 
-          <p className="text-xs sm:text-[12.5px] text-slate-600 max-w-sm leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-slate-600 max-w-md leading-relaxed">
             {config.mostSellingSubtitle ||
               "Handcrafted high-altitude treks led by native Sherpa guides with transparent pricing and acclimatization-first itineraries."}
           </p>

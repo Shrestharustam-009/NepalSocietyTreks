@@ -46,30 +46,30 @@ export function WelcomeAboutSection({
             </div>
 
             {/* Floating Leadership Badge Card */}
-            <div className="mt-3 sm:mt-0 sm:absolute sm:-bottom-4 sm:right-4 bg-himalaya-900 text-white p-3.5 rounded-xl shadow-floating max-w-[240px] border border-white/15">
-              <div className="flex items-center gap-2 mb-1">
+            <div className="mt-3 sm:mt-0 sm:absolute sm:-bottom-4 sm:right-4 bg-himalaya-900 text-white p-4 rounded-xl shadow-floating max-w-[270px] border border-white/15">
+              <div className="flex items-center gap-2.5 mb-1.5">
                 {expertAdviceAvatarUrl ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={expertAdviceAvatarUrl}
                     alt="Nepal Society Treks Lead Guide"
-                    className="w-8 h-8 rounded-full object-cover border-2 border-amberpeak-500 shrink-0"
+                    className="w-9 h-9 rounded-full object-cover border-2 border-amberpeak-500 shrink-0"
                   />
                 ) : (
-                  <span className="w-8 h-8 rounded-full bg-himalaya-800 border-2 border-amberpeak-500 flex items-center justify-center text-amberpeak-500 shrink-0">
+                  <span className="w-9 h-9 rounded-full bg-himalaya-800 border-2 border-amberpeak-500 flex items-center justify-center text-amberpeak-500 shrink-0">
                     <Mountain className="w-4 h-4" />
                   </span>
                 )}
                 <div>
-                  <div className="font-display font-bold text-xs leading-tight">
+                  <div className="font-display font-bold text-[13px] leading-tight">
                     Led by Native Sherpas
                   </div>
-                  <div className="text-[10px] text-sky-300 mt-0.5">
+                  <div className="text-[11px] text-sky-300 mt-0.5">
                     Kathmandu &amp; Solukhumbu Born
                   </div>
                 </div>
               </div>
-              <p className="text-[11px] text-slate-300 leading-relaxed">
+              <p className="text-xs text-slate-300 leading-relaxed">
                 &ldquo;We treat every trekker like family, pairing safe
                 acclimatization with genuine mountain hospitality.&rdquo;
               </p>
@@ -77,62 +77,62 @@ export function WelcomeAboutSection({
           </div>
 
           {/* Right Story & Stats (6 cols) */}
-          <div className="lg:col-span-6 space-y-3.5 lg:pl-2">
+          <div className="lg:col-span-6 space-y-4 lg:pl-2">
             <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="w-5 h-[2px] bg-himalaya-600" />
-                <span className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
+              <div className="flex items-center gap-2 mb-1.5">
+                <span className="w-6 h-[2px] bg-himalaya-600" />
+                <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
                   {config.aboutEyebrow || "About Nepal Society Treks"}
                 </span>
               </div>
-              <h2 className="font-display font-extrabold text-xl sm:text-[23px] text-himalaya-900 tracking-tight leading-snug">
+              <h2 className="font-display font-extrabold text-2xl sm:text-[30px] text-himalaya-900 tracking-tight leading-snug">
                 {config.aboutTitle ||
                   "Born in the Shadow of Everest, Trusted by Global Adventurers"}
               </h2>
             </div>
 
             {config.aboutLead && (
-              <p className="text-[13px] text-slate-600 leading-relaxed">
+              <p className="text-[14.5px] sm:text-[15px] text-slate-600 leading-relaxed">
                 {config.aboutLead}
               </p>
             )}
 
             {config.aboutBody && (
-              <p className="text-[13px] text-slate-600 leading-relaxed">
+              <p className="text-[14.5px] sm:text-[15px] text-slate-600 leading-relaxed">
                 {config.aboutBody}
               </p>
             )}
 
             {/* 3 Key Company Stat Pills */}
-            <div className="grid grid-cols-3 gap-2.5 pt-1">
+            <div className="grid grid-cols-3 gap-3 pt-1">
               {stats.map((stat, idx) => (
                 <div
                   key={idx}
-                  className="bg-himalaya-50 border border-himalaya-100 rounded-xl p-2.5"
+                  className="bg-himalaya-50 border border-himalaya-100 rounded-xl p-3"
                 >
-                  <div className="font-display font-extrabold text-base sm:text-xl text-himalaya-600 tabular-nums leading-none">
+                  <div className="font-display font-extrabold text-lg sm:text-2xl text-himalaya-600 tabular-nums leading-none">
                     {stat.value}
                   </div>
-                  <div className="text-[10.5px] font-semibold text-slate-600 mt-1 leading-snug">
+                  <div className="text-xs font-semibold text-slate-600 mt-1.5 leading-snug">
                     {stat.label}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="pt-1 flex flex-wrap items-center gap-3.5">
+            <div className="pt-1 flex flex-wrap items-center gap-4">
               <Link
                 href={config.aboutCtaHref || "/contact"}
-                className="inline-flex items-center gap-1.5 bg-himalaya-600 hover:bg-himalaya-700 text-white font-bold text-xs px-4.5 py-2 rounded-lg shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-himalaya-600 hover:bg-himalaya-700 text-white font-bold text-sm px-5 py-2.5 rounded-lg shadow-sm transition-colors"
               >
                 <span>
                   {config.aboutCtaLabel || "Meet Our Team & Plan a Trek"}
                 </span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
               <a
                 href="#why-choose-section"
-                className="text-xs font-bold text-himalaya-900 hover:text-himalaya-600 underline underline-offset-4 transition-colors"
+                className="text-sm font-bold text-himalaya-900 hover:text-himalaya-600 underline underline-offset-4 transition-colors"
               >
                 Our Safety &amp; Porter Standards
               </a>
