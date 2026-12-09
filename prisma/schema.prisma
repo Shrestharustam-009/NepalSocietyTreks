@@ -163,17 +163,19 @@ model TripCategory {
 }
 
 model DestinationRegion {
-  id          String   @id @default(cuid())
-  slug        String   @unique
-  name        String
-  countryId   String
-  countrySlug String
-  blurb       String   @default("") @db.Text
-  heroImage   String   @default("/images/trips/everest.jpg")
-  sortOrder   Int      @default(0)
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  countryId    String
+  countrySlug  String
+  blurb        String   @default("") @db.Text
+  guideTitle   String   @default("")
+  guideContent String   @default("") @db.Text
+  heroImage    String   @default("/images/trips/everest.jpg")
+  sortOrder    Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   country DestinationCountry @relation(fields: [countryId], references: [id], onDelete: Cascade)
 

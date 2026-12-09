@@ -2,124 +2,157 @@ import Link from "next/link";
 import {
   ArrowRight,
   Award,
-  CheckCircle2,
   Compass,
-  Globe2,
-  ShieldCheck,
-  Sparkles,
+  Landmark,
+  Sprout,
+  Tag,
+  Wallet,
 } from "lucide-react";
 import type { CompanyPageDTO, HomepageConfigDTO } from "@/lib/types";
 
-const PILLAR_ICONS = [
-  ShieldCheck,
-  Globe2,
-  Compass,
-  Sparkles,
-  Award,
-  CheckCircle2,
+const PILLAR_ICONS = [Award, Landmark, Sprout, Compass, Tag, Wallet];
+const PILLAR_ICON_COLORS = [
+  "text-himalaya-600",
+  "text-amberpeak-600",
+  "text-emerald-600",
+  "text-himalaya-800",
+  "text-himalaya-600",
+  "text-himalaya-800",
+];
+
+const DEFAULT_PILLARS = [
+  {
+    title: "20+ years of experience",
+    description:
+      "With thousands of trekkers joining our expeditions, we have a proven track record of delivering safe, life-changing journeys across the Himalayas.",
+  },
+  {
+    title: "Supporting local communities",
+    description:
+      "Nepal Society Treks is a native-owned trekking company in Nepal, reinvesting directly into mountain villages, schools, and porter families.",
+  },
+  {
+    title: "Responsible tourism",
+    description:
+      "Every time you hike with us, you help conserve fragile alpine ecosystems, enforce plastic-free trails, and protect wild Himalayan landscapes.",
+  },
+  {
+    title: "Run by experts",
+    description:
+      "We only hire and train NMA-certified local Sherpa and mountain guides equipped with wilderness medical training and pulse oximeters.",
+  },
+  {
+    title: "No hidden charges",
+    description:
+      "Complete transparency from day one—there are zero hidden surcharges beyond what is clearly itemized in your trip itinerary.",
+  },
+  {
+    title: "We cater to all budget types",
+    description:
+      "Our custom itineraries adapt seamlessly for solo backpackers, small groups, families, and luxury helicopter-assisted lodge treks.",
+  },
 ];
 
 export function HomeWhyChooseUsSection({
-  config,
+  config: _config,
   page,
 }: {
   config: HomepageConfigDTO;
   page: CompanyPageDTO | null;
 }) {
-  if (!page) {
-    return null;
-  }
+  const dbHighlights = page?.highlights ?? [];
+  const mergedHighlights = [
+    ...dbHighlights.map((h) => ({
+      title: h.title,
+      description: h.description,
+    })),
+    ...DEFAULT_PILLARS.slice(dbHighlights.length),
+  ].slice(0, 6);
 
   return (
     <section
+      id="why-choose-section"
       data-why-choose-us="true"
-      className="w-full bg-[#faf9f6] border-t border-stone-200/80 py-11 sm:py-14"
+      className="relative w-full py-10 lg:py-13 bg-white border-b border-slate-200/70 overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* Section Heading Row — uniform with RegionsSliderSection & BlogSliderSection */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="max-w-2xl space-y-1.5">
-            <p
-              className="text-xs font-semibold uppercase tracking-[0.18em]"
-              style={{ color: config.primaryColor }}
-            >
-              {page.eyebrow || "WHY CHOOSE US"}
-            </p>
+      {/* Subtle Pale-Blue Mountain Silhouette Art Along Bottom */}
+      <div className="pointer-events-none select-none absolute inset-x-0 bottom-0 z-0 opacity-90">
+        <svg
+          className="w-full h-20 sm:h-28"
+          viewBox="0 0 1440 220"
+          fill="none"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 220V165L140 95L260 155L440 72L650 165L870 88L1090 162L1280 94L1440 150V220H0Z"
+            fill="#EFF6FF"
+          />
+          <path
+            d="M0 220V185L210 128L410 185L640 118L880 185L1140 124L1440 178V220H0Z"
+            fill="#DBEAFE"
+            fillOpacity="0.65"
+          />
+        </svg>
+        <div className="h-2 bg-himalaya-600/80 w-full" />
+      </div>
 
-            <h2 className="font-heading text-[24px] sm:text-[30px] font-semibold text-slate-900 tracking-tight leading-snug">
-              {page.title}
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        {/* Left-Aligned Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <span className="w-5 h-[2px] bg-slate-400" />
+              <span className="text-[11px] font-semibold text-himalaya-800 tracking-wide">
+                {page?.eyebrow || "Discover the Difference"}
+              </span>
+            </div>
+            <h2 className="font-display font-extrabold text-xl sm:text-[23px] text-slate-950 tracking-tight">
+              {page?.title || "Why Trek With Us?"}
             </h2>
-
-            {page.subtitle && (
-              <p className="text-[14.5px] sm:text-[16px] text-slate-500 leading-relaxed max-w-2xl">
-                {page.subtitle}
-              </p>
-            )}
           </div>
 
           <Link
             href="/company/why-nepal-society-treks"
-            className="inline-flex items-center gap-1.5 self-start md:self-end shrink-0 rounded-[6px] border border-stone-300 bg-white px-4 py-2 text-[13.5px] font-medium text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors"
+            className="inline-flex items-center gap-1.5 self-start sm:self-end text-xs font-bold text-himalaya-600 hover:text-himalaya-800 transition-colors shrink-0"
           >
-            <span>Learn More</span>
-            <ArrowRight className="h-4 w-4" />
+            <span>Learn More About Our Standards</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* Highlights Cards Grid */}
-        {page.highlights.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {page.highlights.map((card, idx) => {
-              const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
-              return (
-                <article
-                  key={`${card.title}-${idx}`}
-                  data-why-card="true"
-                  className="rounded-[10px] border border-stone-200/90 bg-white hover:border-slate-300 hover:shadow-[0_6px_18px_rgba(15,23,42,0.06)] transition-all p-5 flex flex-col gap-3"
+        {/* 3x2 Feature Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-5 pb-3">
+          {mergedHighlights.map((card, idx) => {
+            const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
+            const colorClass =
+              PILLAR_ICON_COLORS[idx % PILLAR_ICON_COLORS.length];
+            return (
+              <article
+                key={`${card.title}-${idx}`}
+                data-why-card="true"
+                className="flex items-start gap-3"
+              >
+                <div
+                  className={`w-10 h-10 rounded-xl bg-white border border-slate-100 shadow-card flex items-center justify-center shrink-0 p-2 ${colorClass}`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-white border border-stone-200"
-                      style={{ color: config.primaryColor }}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    {card.subtitle && (
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#b7791f] text-right">
-                        {card.subtitle}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="font-heading text-[16.5px] font-semibold text-slate-900 leading-snug">
+                  <Icon className="w-4.5 h-4.5" />
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-[14px] text-slate-950 mb-0.5 leading-snug">
                     {card.title}
                   </h3>
-
                   {card.description && (
-                    <p className="text-[14px] text-slate-600 leading-relaxed">
+                    <p className="text-[12.5px] text-slate-600 leading-relaxed">
                       {card.description}
                     </p>
                   )}
-                </article>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="rounded-[8px] border border-stone-200/90 bg-[#faf9f6]/70 p-5 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[14.5px] text-slate-600">
-              Explore transparent pricing, certified mountain guides, and custom
-              Himalayan departures.
-            </p>
-            <Link
-              href="/company/why-nepal-society-treks"
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold hover:underline"
-              style={{ color: config.primaryColor }}
-            >
-              <span>Read Why Choose Us</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

@@ -9,6 +9,8 @@ import {
   ArrowLeftRight,
   ArrowUp,
   ArrowUpRight,
+  Backpack,
+  BookOpen,
   Calendar,
   Check,
   ChevronDown,
@@ -63,7 +65,8 @@ export type EditorTabKey =
   | "itinerary"
   | "includes"
   | "cost"
-  | "prep"
+  | "guide"
+  | "packing"
   | "faqs"
   | "reviews";
 
@@ -1108,6 +1111,7 @@ export default function AdminTripEditorClient({
 }) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<EditorTabKey>("overview");
+  const [bulkGearText, setBulkGearText] = useState("");
   const [categoryList, setCategoryList] =
     useState<CategoryOption[]>(categories);
   const [form, setForm] = useState<TripFormState>(() =>
@@ -1707,10 +1711,16 @@ export default function AdminTripEditorClient({
       icon: Calendar,
     },
     {
-      key: "prep",
-      label: "Extra Info & Prep",
-      badge: String(form.customSections.length + form.gearList.length),
-      icon: ShieldAlert,
+      key: "guide",
+      label: "Trekking Guide",
+      badge: String(knowBeforeYouGoItems.length),
+      icon: BookOpen,
+    },
+    {
+      key: "packing",
+      label: "Packing",
+      badge: String(form.gearList.length),
+      icon: Backpack,
     },
     {
       key: "faqs",
@@ -4048,36 +4058,72 @@ export default function AdminTripEditorClient({
         </div>
       )}
 
-      {/* TAB 6: EXTRA INFO & PREPARATION */}
-      {activeTab === "prep" && (
+      {/* TAB 6: TREKKING GUIDE & CUSTOM NOTES */}
+      {activeTab === "guide" && (
         <div className="space-y-6">
-          {/* KNOW BEFORE YOU GO EXPANDABLE GUIDES */}
+          {/* TREKKING ESSENTIALS & PREPARATION GUIDE */}
           <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <h2 className="font-heading font-bold text-xl text-[#1c1917]">
-                  Know Before You Go — Expandable Guides ({knowBeforeYouGoItems.length})
+                  Trekking Essentials &amp; Preparation Guide ({knowBeforeYouGoItems.length})
                 </h2>
                 <p className="text-xs text-[#57534d] mt-1">
-                  Appears as an interactive accordion with Expand all / Collapse all on the trip page. Formatting: start a line with &quot;## Heading&quot; for subheadings, leave blank lines between paragraphs, start lines with &quot;- &quot; for bullets, and wrap text in **bold** for emphasis.
+                  Renders as expandable guide cards on the public package page under the Trekking Guide tab. Formatting: start a line with &quot;## Heading&quot; for subheadings, leave blank lines between paragraphs, start lines with &quot;- &quot; for bullets, and wrap text in **bold** for emphasis.
                 </p>
               </div>
               {canWrite && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    addCustomSectionItem({
-                      title: "",
-                      content: "",
-                      style: "article",
-                      placement: "know_before_you_go",
-                    })
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#104b87] hover:bg-[#0a355f] px-3.5 py-2 text-xs font-semibold text-white cursor-pointer"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>Add Topic</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const existingTitles = new Set(
+                        knowBeforeYouGoItems.map((s) =>
+                          s.title.trim().toLowerCase()
+                        )
+                      );
+                      const additions = KNOW_BEFORE_YOU_GO_PRESETS.filter(
+                        (p) => !existingTitles.has(p.title.trim().toLowerCase())
+                      );
+                      if (additions.length === 0) return;
+                      setForm((prev) => ({
+                        ...prev,
+                        customSections: [
+                          ...prev.customSections,
+                          ...additions.map((preset, idx) => ({
+                            id: `guide-${Date.now()}-${idx}-${Math.random()
+                              .toString(36)
+                              .slice(2, 6)}`,
+                            title: preset.title,
+                            content: preset.content,
+                            style: "article" as TripCustomSectionStyle,
+                            placement:
+                              "know_before_you_go" as TripCustomSectionPlacement,
+                          })),
+                        ],
+                      }));
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-[#f8fafc] hover:border-[#104b87] hover:bg-sky-50 px-3.5 py-2 text-xs font-semibold text-[#104b87] cursor-pointer transition-colors"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-[#f05e25]" />
+                    <span>Load Full Trekking Guide ({KNOW_BEFORE_YOU_GO_PRESETS.length} Topics)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      addCustomSectionItem({
+                        title: "",
+                        content: "",
+                        style: "article",
+                        placement: "know_before_you_go",
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#104b87] hover:bg-[#0a355f] px-3.5 py-2 text-xs font-semibold text-white cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Add Topic</span>
+                  </button>
+                </div>
               )}
             </div>
 
@@ -4432,17 +4478,65 @@ export default function AdminTripEditorClient({
             )}
           </section>
 
+        </div>
+      )}
+
+      {/* TAB 7: PACKING LIST & ESSENTIAL GEAR */}
+      {activeTab === "packing" && (
+        <div className="space-y-6">
           <ChecklistBuilder
-            title="Packing & Gear Checklist"
-            description="Permits, emergency evacuation insurance rules, layering, footwear, and essential trek hardware."
+            title="Packing List & Essential Gear"
+            description="Displayed as a numbered 2-column gear checklist under the Packing section on the public package page."
             items={form.gearList}
             onChange={(next) => setForm((prev) => ({ ...prev, gearList: next }))}
-            placeholder="Add packing item, permit requirement, or safety advice..."
+            placeholder="e.g. Moisture-wicking thermal base layers..."
             disabled={!canWrite}
-            templateLabel="Load Standard Trek Checklist"
+            templateLabel={`Load Standard Packing List (${DEFAULT_GEAR_TEMPLATE.length} Items)`}
             templateItems={DEFAULT_GEAR_TEMPLATE}
             accentColor="orange"
           />
+
+          {canWrite && (
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
+              <div>
+                <h3 className="font-heading font-bold text-base text-[#1c1917]">
+                  Quick Bulk Add Packing Items
+                </h3>
+                <p className="text-xs text-[#57534d] mt-0.5">
+                  Paste multiple packing items (one item per line) to add them all at once.
+                </p>
+              </div>
+              <textarea
+                rows={4}
+                value={bulkGearText}
+                onChange={(e) => setBulkGearText(e.target.value)}
+                placeholder={"Moisture-wicking thermal base layers.\nFleece jacket or warm mid-layer.\nBroken-in waterproof trekking boots."}
+                className={`${INPUT_CLS} leading-relaxed`}
+              />
+              <div className="flex items-center justify-end">
+                <button
+                  type="button"
+                  disabled={!bulkGearText.trim()}
+                  onClick={() => {
+                    const lines = bulkGearText
+                      .split(/\r?\n/)
+                      .map((line) => line.replace(/^[-•*\d.)\s]+/, "").trim())
+                      .filter(Boolean);
+                    if (lines.length === 0) return;
+                    setForm((prev) => ({
+                      ...prev,
+                      gearList: [...prev.gearList, ...lines],
+                    }));
+                    setBulkGearText("");
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#104b87] hover:bg-[#0a355f] disabled:opacity-45 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Append Lines to Packing List</span>
+                </button>
+              </div>
+            </section>
+          )}
         </div>
       )}
 
@@ -4667,6 +4761,11 @@ export default function AdminTripEditorClient({
                       <span className="ml-2 text-xs font-semibold text-[#57534d]">
                         {rev.rating}/5
                       </span>
+                      {!rev.isPublished && (
+                        <span className="ml-2 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-amber-800">
+                          Pending Approval
+                        </span>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-4">

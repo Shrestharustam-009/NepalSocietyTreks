@@ -602,22 +602,22 @@ function BookingPanelInner({
         className="h-[2.5px] w-full rounded-t-[8px] bg-gradient-to-r from-[#0f4c81] via-[#c89b3c] to-[#0f4c81] opacity-90"
       />
       {/* Top Header */}
-      <div className="px-5 py-3.5 border-b border-[#ece5d8] flex items-center justify-between gap-3">
-        <h2 className="font-heading text-[17px] font-semibold tracking-tight text-slate-900">
+      <div className="px-4 py-3 border-b border-[#ece5d8] flex items-center justify-between gap-3">
+        <h2 className="font-heading text-[16px] font-semibold tracking-tight text-slate-900">
           Start Booking
         </h2>
-        <span className="rounded-[4px] bg-[#faf5e8] border border-[#e5d5b3] px-2.5 py-1 text-xs font-medium text-[#0f4c81] tabular-nums">
+        <span className="rounded-[4px] bg-[#faf5e8] border border-[#e5d5b3] px-2 py-0.5 text-[11.5px] font-medium text-[#0f4c81] tabular-nums">
           {trip.days} {trip.days === 1 ? "Day" : "Days"}
         </span>
       </div>
 
       {step === "quote" && (
-        <div className="p-5 space-y-4">
+        <div className="p-4 space-y-3.5">
           {/* Departure Date Calendar Picker */}
           <div ref={calendarContainerRef} className="relative">
             <label
               htmlFor="booking-departure-trigger"
-              className="block text-xs font-medium text-slate-500 mb-1.5"
+              className="block text-[11.5px] font-medium text-slate-500 mb-1.5"
             >
               Departure Date
             </label>
@@ -627,7 +627,7 @@ function BookingPanelInner({
               aria-expanded={calendarOpen}
               aria-haspopup="dialog"
               onClick={handleToggleCalendar}
-              className={`w-full rounded-[6px] border bg-white px-3.5 py-2.5 text-[14px] font-medium text-slate-900 flex items-center justify-between transition-colors cursor-pointer ${
+              className={`w-full rounded-[6px] border bg-white px-3 py-2 text-[13.5px] font-medium text-slate-900 flex items-center justify-between transition-colors cursor-pointer ${
                 calendarOpen
                   ? "border-[var(--brand-primary)] ring-2 ring-[var(--brand-primary)]/15"
                   : "border-stone-300 hover:border-[var(--brand-primary)]/60"
@@ -810,11 +810,11 @@ function BookingPanelInner({
                       Starting from
                     </p>
                   )}
-                  <p className="text-[17px] font-semibold text-slate-900 tabular-nums leading-tight">
+                  <p className="text-[16px] font-semibold text-slate-900 tabular-nums leading-tight">
                     {unitDisplayPrices[0]?.formatted}
                   </p>
                   {unitDisplayPrices.length > 1 && (
-                    <p className="mt-0.5 text-xs font-medium text-slate-600 tabular-nums leading-tight">
+                    <p className="mt-0.5 text-[11.5px] font-medium text-slate-600 tabular-nums leading-tight">
                       {unitDisplayPrices
                         .slice(1)
                         .map((p) => p.formatted)
@@ -823,11 +823,11 @@ function BookingPanelInner({
                   )}
                   <div className="mt-0.5 flex items-center justify-end gap-1.5">
                     {hasGroupDiscount && (
-                      <span className="rounded-[4px] bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[10.5px] font-semibold text-emerald-700">
+                      <span className="rounded-[4px] bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
                         Group rate
                       </span>
                     )}
-                    <p className="text-xs text-slate-500">Per person</p>
+                    <p className="text-[11.5px] text-slate-500">Per person</p>
                   </div>
                 </>
               )}
@@ -836,16 +836,16 @@ function BookingPanelInner({
 
           {/* Total Row */}
           {!isPriceHidden && (
-            <div className="border-t border-stone-200 pt-3.5 flex items-baseline justify-between gap-3">
-              <span className="text-[14px] font-medium text-slate-600">
+            <div className="border-t border-stone-200 pt-3 flex items-baseline justify-between gap-3">
+              <span className="text-[13px] font-medium text-slate-600">
                 {isStartingFrom ? "Starting from" : "Total"}
               </span>
               <div className="text-right">
-                <span className="block font-heading text-[20px] font-semibold text-[var(--brand-primary)] tabular-nums">
+                <span className="block font-heading text-[18px] font-semibold text-[var(--brand-primary)] tabular-nums">
                   {totalDisplayPrices[0]?.formatted}
                 </span>
                 {totalDisplayPrices.length > 1 && (
-                  <span className="block text-xs font-medium text-slate-600 tabular-nums">
+                  <span className="block text-[11.5px] font-medium text-slate-600 tabular-nums">
                     {totalDisplayPrices
                       .slice(1)
                       .map((p) => p.formatted)
@@ -872,7 +872,7 @@ function BookingPanelInner({
                 });
                 trackWhatsAppClick(`trip_enquiry_${trip.slug}`);
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-[6px] border border-[var(--brand-primary)] bg-white hover:bg-[var(--brand-primary)]/5 px-3 py-2.5 text-[13px] font-semibold text-[var(--brand-primary)] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-[6px] border border-[var(--brand-primary)] bg-white hover:bg-[var(--brand-primary)]/5 px-3 py-2 text-[12.5px] font-semibold text-[var(--brand-primary)] transition-colors cursor-pointer"
             >
               <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
               <span>Trip Enquiry</span>
@@ -892,7 +892,7 @@ function BookingPanelInner({
                 });
                 trackWhatsAppClick(`booking_now_${trip.slug}`);
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-[6px] bg-[var(--brand-primary)] hover:opacity-95 px-3 py-2.5 text-[13px] font-semibold text-white transition-opacity shadow-2xs cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-[6px] bg-[var(--brand-primary)] hover:opacity-95 px-3 py-2 text-[12.5px] font-semibold text-white transition-opacity shadow-2xs cursor-pointer"
             >
               <WhatsAppIcon className="h-4 w-4 shrink-0 text-white" />
               <span>Book Now</span>
@@ -908,9 +908,9 @@ function BookingPanelInner({
               setSubmitError("");
               setStep("inquiry");
             }}
-            className="w-full inline-flex items-center justify-center gap-1.5 rounded-[6px] border border-stone-300 bg-[#f8fafc] hover:border-[var(--brand-primary)]/40 hover:bg-white px-3 py-2.5 text-[13px] font-semibold text-slate-700 hover:text-[var(--brand-primary)] transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-[6px] border border-stone-300 bg-[#f8fafc] hover:border-[var(--brand-primary)]/40 hover:bg-white px-3 py-2 text-[12.5px] font-semibold text-slate-700 hover:text-[var(--brand-primary)] transition-colors cursor-pointer"
           >
-            <Mail className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
+            <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" />
             <span>Enquire via Email</span>
           </button>
         </div>

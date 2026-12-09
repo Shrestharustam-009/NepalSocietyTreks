@@ -20,31 +20,31 @@ const FOOTER_AFFILIATIONS = [
     id: "nepal-gov",
     name: "Government of Nepal",
     src: "/images/affiliations/nepal-gov.png",
-    imgClass: "h-12 sm:h-14 w-auto",
+    imgClass: "h-11 sm:h-12 w-auto",
   },
   {
     id: "ntb",
     name: "Nepal Tourism Board (NTB)",
     src: "/images/affiliations/ntb.png",
-    imgClass: "h-11 sm:h-12 w-auto",
+    imgClass: "h-10 sm:h-11 w-auto",
   },
   {
     id: "taan",
     name: "Trekking Agencies' Association of Nepal (TAAN)",
     src: "/images/affiliations/taan.png",
-    imgClass: "h-12 sm:h-14 w-auto",
+    imgClass: "h-11 sm:h-12 w-auto",
   },
   {
     id: "nma",
     name: "Nepal Mountaineering Association (NMA)",
     src: "/images/affiliations/nma.png",
-    imgClass: "h-12 sm:h-14 w-auto",
+    imgClass: "h-11 sm:h-12 w-auto",
   },
   {
     id: "keep",
     name: "Kathmandu Environmental Education Project (KEEP)",
     src: "/images/affiliations/keep.png",
-    imgClass: "h-11 sm:h-12 w-auto",
+    imgClass: "h-10 sm:h-11 w-auto",
   },
 ] as const;
 
@@ -150,20 +150,20 @@ export default function Footer({
 
         {/* Newsletter Strip */}
         <div className="relative z-10 border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6 sm:pt-5 sm:pb-7 flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-5 sm:pt-4 sm:pb-6 flex flex-col lg:flex-row items-center justify-between gap-4">
             <div className="text-center lg:text-left shrink-0">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#7dd3fc] mb-1">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7dd3fc] mb-1">
                 <Mail className="w-3.5 h-3.5" />
                 Seasonal Trail Notes
               </span>
-              <h3 className="font-heading text-[20px] sm:text-[24px] font-semibold text-white tracking-tight">
+              <h3 className="font-heading text-[18px] sm:text-[20px] font-semibold text-white tracking-tight">
                 Seasonal departures &amp; trail conditions
               </h3>
             </div>
 
             {subscribed ? (
-              <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] bg-white/5 border border-[#f05e25]/50 text-sm text-white">
-                <Check className="w-4 h-4 text-[#ff7a45]" />
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-[6px] bg-white/5 border border-[#f05e25]/50 text-[13px] text-white">
+                <Check className="w-3.5 h-3.5 text-[#ff7a45]" />
                 <span>Subscribed to seasonal trail updates.</span>
               </div>
             ) : (
@@ -176,7 +176,7 @@ export default function Footer({
                   placeholder="Your Name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full sm:w-44 px-3.5 py-2.5 rounded-[6px] bg-[#0c223b] border border-white/15 text-white placeholder-white/45 text-sm focus:outline-none focus:border-[#7dd3fc]"
+                  className="w-full sm:w-44 px-3 py-2 rounded-[6px] bg-[#0c223b] border border-white/15 text-white placeholder-white/45 text-[13px] focus:outline-none focus:border-[#7dd3fc]"
                 />
                 <input
                   type="email"
@@ -184,15 +184,15 @@ export default function Footer({
                   placeholder="Your Email Address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full sm:w-56 px-3.5 py-2.5 rounded-[6px] bg-[#0c223b] border border-white/15 text-white placeholder-white/45 text-sm focus:outline-none focus:border-[#7dd3fc]"
+                  className="w-full sm:w-52 px-3 py-2 rounded-[6px] bg-[#0c223b] border border-white/15 text-white placeholder-white/45 text-[13px] focus:outline-none focus:border-[#7dd3fc]"
                 />
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2.5 rounded-[6px] bg-[#f05e25] hover:bg-[#ff7a45] text-white font-semibold text-[13px] uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5 shrink-0 disabled:opacity-60"
+                  className="px-4 py-2 rounded-[6px] bg-[#f05e25] hover:bg-[#ff7a45] text-white font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5 shrink-0 disabled:opacity-60"
                 >
                   <span>{submitting ? "Saving..." : "Subscribe"}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
                 {errorMsg && (
                   <p className="text-xs text-rose-300 self-center">{errorMsg}</p>
@@ -203,17 +203,17 @@ export default function Footer({
         </div>
 
         {/* Main Footer Columns */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
           <div
             className={`grid grid-cols-2 ${
               hasCompanyColumn ? "lg:grid-cols-5" : "lg:grid-cols-4"
-            } gap-x-5 gap-y-7 lg:gap-x-0 lg:gap-y-0`}
+            } gap-x-5 gap-y-6 lg:gap-x-0 lg:gap-y-0`}
           >
             {/* Col 1: Brand & Social */}
-            <div className="col-span-2 md:col-span-1 lg:pr-6 space-y-3.5">
+            <div className="col-span-2 md:col-span-1 lg:pr-6 space-y-3">
               <Link
                 href="/"
-                className="inline-flex items-center gap-3"
+                className="inline-flex items-center gap-2.5"
                 aria-label={settings?.siteName || "Nepal Society Treks"}
               >
                 {homepageConfig?.brandLogoUrl &&
@@ -229,12 +229,12 @@ export default function Footer({
                       settings?.siteName ||
                       "Nepal Society Treks"
                     }
-                    className="h-10 w-auto object-contain"
+                    className="h-9 w-auto object-contain"
                   />
                 ) : (
                   <>
-                    <NepalSocietyLogoMark className="h-10 w-12 text-white shrink-0" />
-                    <span className="font-heading text-[18px] font-semibold tracking-tight text-white">
+                    <NepalSocietyLogoMark className="h-9 w-11 text-white shrink-0" />
+                    <span className="font-heading text-[16.5px] font-semibold tracking-tight text-white">
                       {homepageConfig?.brandShortName ||
                         settings?.siteName ||
                         "Nepal Society Treks"}
@@ -242,11 +242,11 @@ export default function Footer({
                   </>
                 )}
               </Link>
-              <p className="text-white/70 text-[14px] leading-relaxed max-w-[250px]">
+              <p className="text-white/70 text-[13px] leading-relaxed max-w-[240px]">
                 Kathmandu-based trekking and mountaineering outfitter leading
                 small-group and tailor-made journeys across Nepal.
               </p>
-              <div className="flex items-center gap-2 pt-0.5">
+              <div className="flex items-center gap-1.5 pt-0.5">
                 {[
                   { label: "Facebook", href: facebookUrl, abbr: "FB" },
                   { label: "Instagram", href: instagramUrl, abbr: "IG" },
@@ -258,7 +258,7 @@ export default function Footer({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="px-2.5 py-1.5 rounded-[4px] bg-white/5 hover:bg-[#f05e25] text-white/80 hover:text-white text-xs font-semibold tracking-wider transition-colors border border-white/10"
+                    className="px-2.5 py-1 rounded-[4px] bg-white/5 hover:bg-[#f05e25] text-white/80 hover:text-white text-[11px] font-semibold tracking-wider transition-colors border border-white/10"
                   >
                     {s.abbr}
                   </a>
@@ -267,14 +267,14 @@ export default function Footer({
             </div>
 
             {/* Col 2: Head Office */}
-            <div className="col-span-2 md:col-span-1 lg:border-l lg:border-white/10 lg:pl-6 space-y-3">
+            <div className="col-span-2 md:col-span-1 lg:border-l lg:border-white/10 lg:pl-6 space-y-2.5">
               <div className="flex items-center gap-1.5 text-[#7dd3fc]">
                 <MapPin className="w-3.5 h-3.5" />
-                <h4 className="text-xs font-semibold uppercase tracking-[0.16em]">
+                <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em]">
                   Kathmandu Office
                 </h4>
               </div>
-              <div className="space-y-2 text-white/75 text-[14px]">
+              <div className="space-y-1.5 text-white/75 text-[13px]">
                 <p className="leading-snug">{officeAddress}</p>
                 <p className="tabular-nums">
                   <a
@@ -291,7 +291,7 @@ export default function Footer({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 hover:text-[#7dd3fc] transition-colors"
                   >
-                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
+                    <WhatsAppIcon className="h-3.5 w-3.5 shrink-0 text-[#25D366]" />
                     <span>WhatsApp: {activeWhatsapp}</span>
                   </a>
                 </p>
@@ -304,17 +304,17 @@ export default function Footer({
                   </a>
                 </p>
               </div>
-              <p className="pt-0.5 text-[13px] text-white/55">
+              <p className="pt-0.5 text-xs text-white/55">
                 Sun–Fri · 9 AM – 6 PM NPT
               </p>
             </div>
 
             {/* Col 3: Popular Treks */}
-            <div className="lg:border-l lg:border-white/10 lg:pl-6 space-y-3">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7dd3fc]">
+            <div className="lg:border-l lg:border-white/10 lg:pl-6 space-y-2.5">
+              <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7dd3fc]">
                 Popular Treks
               </h4>
-              <ul className="space-y-2 text-white/75 text-[14px]">
+              <ul className="space-y-1.5 text-white/75 text-[13px]">
                 {popularTrips.length > 0 ? (
                   popularTrips.map((trip) => (
                     <li key={trip.slug}>
@@ -340,11 +340,11 @@ export default function Footer({
             </div>
 
             {/* Col 4: Navigation */}
-            <div className="lg:border-l lg:border-white/10 lg:pl-6 space-y-3">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7dd3fc]">
+            <div className="lg:border-l lg:border-white/10 lg:pl-6 space-y-2.5">
+              <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7dd3fc]">
                 Explore
               </h4>
-              <ul className="space-y-2 text-white/75 text-[14px]">
+              <ul className="space-y-1.5 text-white/75 text-[13px]">
                 {[
                   { name: "All Destinations", href: "/destinations" },
                   { name: "Route Directory", href: "/treks" },
@@ -366,11 +366,11 @@ export default function Footer({
 
             {/* Col 5: Company (Admin-Controlled Live Pages) */}
             {hasCompanyColumn && (
-              <div className="col-span-2 md:col-span-1 lg:border-l lg:border-white/10 lg:pl-6 space-y-3">
-                <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7dd3fc]">
+              <div className="col-span-2 md:col-span-1 lg:border-l lg:border-white/10 lg:pl-6 space-y-2.5">
+                <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7dd3fc]">
                   Company
                 </h4>
-                <ul className="space-y-2 text-white/75 text-[14px]">
+                <ul className="space-y-1.5 text-white/75 text-[13px]">
                   {visibleCompanyLinks.map((item) => {
                     const href = item.isLegalDocs
                       ? "/company/legal-documents"
@@ -397,11 +397,11 @@ export default function Footer({
           data-footer-affiliations="true"
           className="relative z-10 border-t border-white/10"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7 flex flex-col items-center gap-4 text-center">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#7dd3fc]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex flex-col items-center gap-3.5 text-center">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7dd3fc]">
               Associated With
             </h4>
-            <div className="flex flex-wrap items-center justify-center gap-7 sm:gap-11">
+            <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
               {FOOTER_AFFILIATIONS.map((org) => (
                 <div
                   key={org.id}
@@ -423,7 +423,7 @@ export default function Footer({
 
         {/* Bottom Legal & Licensing Strip */}
         <div className="relative z-10 border-t border-white/10 bg-[#05101d]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-20 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-[12.5px] text-white/60">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-20 sm:py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-[11.5px] text-white/60">
             <p>
               Licensed Nepal Operator · NMA · TAAN Member · Secure Direct Booking
             </p>

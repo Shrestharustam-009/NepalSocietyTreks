@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BlogSliderSection } from "@/components/home/BlogSliderSection";
 import { HeroBanner } from "@/components/home/HeroBanner";
 import { HomeFaqSection } from "@/components/home/HomeFaqSection";
+import { HomeGallerySection } from "@/components/home/HomeGallerySection";
 import { HomeWhyChooseUsSection } from "@/components/home/HomeWhyChooseUsSection";
 import { MostSellingTrips } from "@/components/home/MostSellingTrips";
 import { RegionsSliderSection } from "@/components/home/RegionsSliderSection";
@@ -55,14 +56,16 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col w-full relative">
-      {/* SECTION 1: CLEAN PHOTOGRAPHY-FIRST HERO & TRIP SEARCH BAR */}
+      {/* SECTION 1: FULL-BLEED FEATURED TREK SPOTLIGHT HERO & ELEVATION CALLOUT */}
       <HeroBanner
         config={homepageConfig}
         navTrips={navTrips}
+        featuredTrips={mostSellingTrips}
+        regions={taxonomy.regions}
         whatsappNumber={settings.bookingWhatsappNumber || settings.whatsappNumber}
       />
 
-      {/* SECTION 2: ADMIN-CONTROLLED MOST SELLING TRIPS */}
+      {/* SECTION 2: MOST SELLING TRIPS (3-CARD SLIDER WITH 2x2 SPEC GRID) */}
       {homepageConfig.mostSellingEnabled && (
         <MostSellingTrips
           config={homepageConfig}
@@ -71,12 +74,15 @@ export default async function HomePage() {
         />
       )}
 
-      {/* SECTION 3: WELCOME & ABOUT US */}
+      {/* SECTION 3: ABOUT US (EXPEDITION PHOTO, LEADERSHIP CARD & STATS) */}
       {homepageConfig.aboutEnabled && (
-        <WelcomeAboutSection config={homepageConfig} />
+        <WelcomeAboutSection
+          config={homepageConfig}
+          expertAdviceAvatarUrl={settings.expertAdviceAvatarUrl}
+        />
       )}
 
-      {/* SECTION 4: DYNAMIC DATABASE REGIONS SLIDER */}
+      {/* SECTION 4: TREKKING REGIONS (TALL IMAGE-DOMINANT REGION CARDS) */}
       {homepageConfig.regionsEnabled && (
         <RegionsSliderSection
           config={homepageConfig}
@@ -85,13 +91,13 @@ export default async function HomePage() {
         />
       )}
 
-      {/* SECTION 5: WHY TRAVEL WITH NEPAL SOCIETY TREKS (DIRECTLY BELOW REGIONS) */}
+      {/* SECTION 5: WHY CHOOSE US (3x2 ICON GRID & MOUNTAIN SILHOUETTE) */}
       <HomeWhyChooseUsSection config={homepageConfig} page={whyChooseUsPage} />
 
-      {/* SECTION 6: DATABASE BLOG POSTS SLIDER */}
+      {/* SECTION 6: BLOG (3-COLUMN EDITORIAL GUIDES) */}
       <BlogSliderSection config={homepageConfig} posts={blogPosts} />
 
-      {/* SECTION 7: DUAL REVIEWS ROW (ADMIN REVIEWS + GOOGLE REVIEWS) */}
+      {/* SECTION 7: MULTI-PLATFORM VERIFIED REVIEWS */}
       {homepageConfig.reviewsEnabled && googleReviews && (
         <ReviewsDualSection
           config={homepageConfig}
@@ -99,7 +105,10 @@ export default async function HomePage() {
         />
       )}
 
-      {/* SECTION 8: FREQUENTLY ASKED QUESTIONS (BELOW REVIEWS & ABOVE FOOTER) */}
+      {/* SECTION 8: EXPEDITION GALLERY & FULLSCREEN LIGHTBOX */}
+      <HomeGallerySection />
+
+      {/* SECTION 9: FREQUENTLY ASKED QUESTIONS */}
       <HomeFaqSection config={homepageConfig} faqs={siteFaqs} />
     </div>
   );

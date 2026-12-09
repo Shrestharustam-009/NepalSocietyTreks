@@ -16,6 +16,7 @@ const ALLOWED_FOLDERS = new Set([
   "certificates",
   "blog",
   "travel-info",
+  "regions",
 ]);
 const VIDEO_ALLOWED_FOLDERS = new Set(["hero", "videos"]);
 

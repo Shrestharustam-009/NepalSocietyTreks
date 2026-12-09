@@ -138,6 +138,8 @@ async function RegionLandingContent({
         trips={trips}
         siblingTitle={`Trekking Regions in ${region.country.name}`}
         siblings={siblings}
+        guideTitle={region.guideTitle}
+        guideContent={region.guideContent}
       />
     </>
   );

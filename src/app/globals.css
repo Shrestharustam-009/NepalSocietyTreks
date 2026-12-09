@@ -76,15 +76,32 @@
   --spacing-space-lg: 1.5rem;
   --spacing-space-xl: 2.5rem;
 
-  --radius-DEFAULT: 1rem;
-  --radius-lg: 2rem;
-  --radius-xl: 3rem;
+  --radius-DEFAULT: 0.5rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
   --radius-full: 9999px;
 
-  --font-heading: var(--font-heading), "Outfit", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: var(--font-heading), "Outfit", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: var(--font-heading), "Outfit", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-himalaya-950: #06162b;
+  --color-himalaya-900: #0b2545;
+  --color-himalaya-800: #13315c;
+  --color-himalaya-700: #1b4985;
+  --color-himalaya-600: #1d4ed8;
+  --color-himalaya-500: #2563eb;
+  --color-himalaya-100: #dbeafe;
+  --color-himalaya-50: #eff6ff;
+  --color-amberpeak-500: #f59e0b;
+  --color-amberpeak-600: #d97706;
+
+  --shadow-card: 0 10px 30px -5px rgba(11, 37, 69, 0.08);
+  --shadow-card-hover: 0 22px 44px -10px rgba(29, 78, 216, 0.2);
+  --shadow-floating: 0 18px 42px rgba(6, 22, 43, 0.24);
+
+  --font-heading: var(--font-heading), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-heading), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-heading), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -97,11 +114,11 @@
   body {
     overscroll-behavior: none;
     background-color: #ffffff;
-    color: #1c1917;
-    font-family: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #0f172a;
+    font-family: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading), "Outfit", "Plus Jakarta Sans", -apple-system, sans-serif;
+    font-family: var(--font-heading), "Plus Jakarta Sans", -apple-system, sans-serif;
     font-weight: 700;
     letter-spacing: -0.015em;
   }
@@ -211,8 +228,8 @@
 .font-headline-sm,
 .font-heading,
 .font-serif {
-  font-family: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, sans-serif;
-  letter-spacing: 0.02em;
+  font-family: var(--font-heading), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.015em;
 }
 
 .font-body-lg,
@@ -222,7 +239,29 @@
 .font-label-md,
 .font-label-sm,
 .font-body {
-  font-family: var(--font-sans), "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Hero high-contrast deep blue/navy gradient overlay */
+.hero-gradient {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 22, 43, 0.58) 0%,
+    rgba(11, 29, 58, 0.44) 48%,
+    rgba(6, 22, 43, 0.90) 100%
+  );
+}
+
+/* Regional Trail Guide editorial prose styling */
+.region-guide-prose h2 {
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.region-guide-prose h2:first-child {
+  margin-top: 0;
 }
 
 /* Animations */
@@ -272,6 +311,7 @@
   .animate-prayer-cord,
   .animate-hero-kenburns,
   .animate-cloud-slow,
+  .animate-cloud-mid,
   .animate-cloud-fast {
     animation: none !important;
     opacity: 1 !important;
@@ -390,6 +430,15 @@
 
 @keyframes heroCloudDriftSlow {
   0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroCloudDriftMid {
+  0% {
     transform: translate3d(0, 0, 0);
   }
   100% {
@@ -409,17 +458,29 @@
 .animate-hero-kenburns {
   transform-origin: center center;
   will-change: transform;
-  animation: heroKenBurns 28s ease-in-out infinite;
+  animation: heroKenBurns 32s ease-in-out infinite;
 }
 
 .animate-cloud-slow {
   will-change: transform;
-  animation: heroCloudDriftSlow 54s linear infinite;
+  animation: heroCloudDriftSlow 64s linear infinite;
+}
+
+.animate-cloud-mid {
+  will-change: transform;
+  animation: heroCloudDriftMid 48s linear infinite;
 }
 
 .animate-cloud-fast {
   will-change: transform;
-  animation: heroCloudDriftFast 30s linear infinite;
+  animation: heroCloudDriftFast 36s linear infinite;
+}
+
+[data-hero-banner][data-paused="true"] .animate-hero-kenburns,
+[data-hero-banner][data-paused="true"] .animate-cloud-slow,
+[data-hero-banner][data-paused="true"] .animate-cloud-mid,
+[data-hero-banner][data-paused="true"] .animate-cloud-fast {
+  animation-play-state: paused;
 }
 
 /* ────────── Himalayan Flight Design Utilities & Animations ────────── */
@@ -450,8 +511,8 @@
 .animate-scroll-line { animation: scroll-line 2.4s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
 
 .font-display {
-  font-family: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, sans-serif;
-  letter-spacing: 0.02em;
+  font-family: var(--font-heading), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.015em;
 }
 
 .scene-layer {

@@ -9,6 +9,8 @@ const regionPatchSchema = z.object({
   countryId: z.string().trim().min(1).optional(),
   slug: z.string().trim().max(96).optional(),
   blurb: z.string().trim().max(500).optional(),
+  guideTitle: z.string().trim().max(200).optional(),
+  guideContent: z.string().max(60000).optional(),
   heroImage: z.string().trim().min(1).max(300).optional(),
   sortOrder: z.coerce.number().int().min(0).max(9999).optional(),
   isActive: z.boolean().optional(),
@@ -90,6 +92,8 @@ export async function PATCH(
             ? { countryId: nextCountryId, countrySlug: nextCountrySlug }
             : {}),
           ...(d.blurb !== undefined ? { blurb: d.blurb } : {}),
+          ...(d.guideTitle !== undefined ? { guideTitle: d.guideTitle } : {}),
+          ...(d.guideContent !== undefined ? { guideContent: d.guideContent } : {}),
           ...(d.heroImage !== undefined ? { heroImage: d.heroImage } : {}),
           ...(d.sortOrder !== undefined ? { sortOrder: d.sortOrder } : {}),
           ...(d.isActive !== undefined ? { isActive: d.isActive } : {}),

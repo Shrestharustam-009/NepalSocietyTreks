@@ -202,7 +202,7 @@ export function renderBlogMarkdown(content: string): ReactNode {
           <h2
             key={`h2-${blockKey++}`}
             id={id}
-            className="scroll-mt-[120px] pt-4 font-heading text-[21px] sm:text-[25px] font-semibold text-slate-900 tracking-tight leading-snug"
+            className="scroll-mt-[120px] pt-4 font-heading text-[19px] sm:text-[22px] font-semibold text-slate-900 tracking-tight leading-snug"
           >
             {renderInlineNodes(rawHeading, `h2-${blockKey}`)}
           </h2>
@@ -212,7 +212,7 @@ export function renderBlogMarkdown(content: string): ReactNode {
           <h3
             key={`h3-${blockKey++}`}
             id={id}
-            className="scroll-mt-[120px] pt-2.5 font-heading text-[17px] sm:text-[19px] font-semibold text-[#0f4c81] leading-snug"
+            className="scroll-mt-[120px] pt-2 font-heading text-[16px] sm:text-[17.5px] font-semibold text-[#0f4c81] leading-snug"
           >
             {renderInlineNodes(rawHeading, `h3-${blockKey}`)}
           </h3>
@@ -233,16 +233,16 @@ export function renderBlogMarkdown(content: string): ReactNode {
       blocks.push(
         <figure
           key={`img-${blockKey++}`}
-          className="my-5 overflow-hidden rounded-[10px] border border-[#e6dfd3] bg-[#faf7f1]"
+          className="my-4 overflow-hidden rounded-[8px] border border-[#e6dfd3] bg-[#faf7f1]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={src}
             alt={alt}
-            className="w-full max-h-[540px] object-cover"
+            className="w-full max-h-[480px] object-cover"
           />
           {caption && (
-            <figcaption className="border-t border-[#e6dfd3] bg-white px-4 py-2.5 text-xs text-slate-500">
+            <figcaption className="border-t border-[#e6dfd3] bg-white px-4 py-2 text-xs text-slate-500">
               {caption}
             </figcaption>
           )}
@@ -263,7 +263,7 @@ export function renderBlogMarkdown(content: string): ReactNode {
       blocks.push(
         <blockquote
           key={`quote-${blockKey++}`}
-          className="my-3 rounded-r-[6px] border-l-[3px] border-[#b7791f] bg-[#faf7f1] px-5 py-3.5 text-[15px] sm:text-[16px] italic text-slate-700 leading-relaxed"
+          className="my-2.5 rounded-r-[6px] border-l-[3px] border-[#b7791f] bg-[#faf7f1] px-4 py-3 text-[14.5px] sm:text-[15.5px] italic text-slate-700 leading-relaxed"
         >
           {renderInlineNodes(quoteText, `q-${blockKey}`)}
         </blockquote>
@@ -281,11 +281,11 @@ export function renderBlogMarkdown(content: string): ReactNode {
       blocks.push(
         <ul
           key={`ul-${blockKey++}`}
-          className="space-y-2.5 rounded-[8px] border border-[#ece5d8] bg-[#faf7f1]/70 px-5 py-4 text-[15px] sm:text-[16px] text-slate-700"
+          className="space-y-2 rounded-[6px] border border-[#ece5d8] bg-[#faf7f1]/70 px-5 py-4 text-[14.5px] sm:text-[15.5px] text-slate-700"
         >
           {items.map((item, itemIdx) => (
             <li key={itemIdx} className="flex items-start gap-2.5 leading-relaxed">
-              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-[#b7791f] shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#b7791f] shrink-0" />
               <span>{renderInlineNodes(item, `ul-${blockKey}-${itemIdx}`)}</span>
             </li>
           ))}
@@ -304,11 +304,11 @@ export function renderBlogMarkdown(content: string): ReactNode {
       blocks.push(
         <ol
           key={`ol-${blockKey++}`}
-          className="space-y-2.5 rounded-[8px] border border-[#ece5d8] bg-[#faf7f1]/70 px-5 py-4 text-[15px] sm:text-[16px] text-slate-700"
+          className="space-y-2 rounded-[6px] border border-[#ece5d8] bg-[#faf7f1]/70 px-5 py-4 text-[14.5px] sm:text-[15.5px] text-slate-700"
         >
           {items.map((item, itemIdx) => (
             <li key={itemIdx} className="flex items-start gap-2.5 leading-relaxed">
-              <span className="mt-0.5 inline-flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full bg-[#eef5fb] border border-[#d6e4f0] text-xs font-semibold text-[#0f4c81] tabular-nums">
+              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#eef5fb] border border-[#d6e4f0] text-[11px] font-semibold text-[#0f4c81] tabular-nums">
                 {itemIdx + 1}
               </span>
               <span>{renderInlineNodes(item, `ol-${blockKey}-${itemIdx}`)}</span>
@@ -342,7 +342,7 @@ export function renderBlogMarkdown(content: string): ReactNode {
       blocks.push(
         <p
           key={`p-${blockKey++}`}
-          className="text-[15.5px] sm:text-[16.5px] text-slate-700 leading-[1.78]"
+          className="text-[14.5px] sm:text-[15.5px] text-slate-700 leading-[1.76]"
         >
           {renderInlineNodes(paragraph, `p-${blockKey}`)}
         </p>

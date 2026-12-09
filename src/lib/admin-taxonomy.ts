@@ -33,6 +33,8 @@ export interface AdminRegionWithCounts {
   countrySlug: string;
   countryName: string;
   blurb: string;
+  guideTitle: string;
+  guideContent: string;
   heroImage: string;
   sortOrder: number;
   isActive: boolean;
@@ -112,6 +114,8 @@ export async function getAdminTaxonomyWithCounts(): Promise<{
       countrySlug: r.countrySlug,
       countryName: r.country.name,
       blurb: r.blurb,
+      guideTitle: r.guideTitle,
+      guideContent: r.guideContent,
       heroImage: r.heroImage,
       sortOrder: r.sortOrder,
       isActive: r.isActive,

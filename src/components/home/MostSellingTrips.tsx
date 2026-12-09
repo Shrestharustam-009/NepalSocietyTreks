@@ -4,12 +4,13 @@ import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Calendar,
   ChevronLeft,
   ChevronRight,
   Clock,
+  Gauge,
   MapPin,
   Mountain,
-  Star,
 } from "lucide-react";
 import { formatRs, resolveDisplayPrices } from "@/lib/booking";
 import { formatSeasonRange } from "@/lib/weather-locations";
@@ -21,20 +22,24 @@ import type {
 
 function TripShowcaseCard({
   trip,
-  config,
+  rankIndex,
 }: {
   trip: TripDTO;
-  config: HomepageConfigDTO;
+  rankIndex: number;
 }) {
-  const badgeText = trip.badge;
-
-  const reviewCount = trip.reviews.length;
-  const avgRating =
-    reviewCount > 0
-      ? (
-          trip.reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount
-        ).toFixed(1)
-      : null;
+  const rankBadge = trip.badge || `#${rankIndex + 1} Popular`;
+  const rawArea = (trip.area || "").trim();
+  const rawCountry = (trip.country || "").trim();
+  const countryFormatted = rawCountry
+    ? rawCountry.charAt(0).toUpperCase() + rawCountry.slice(1)
+    : "";
+  const locationLabel =
+    rawArea &&
+    countryFormatted &&
+    rawArea.toLowerCase().includes(rawCountry.toLowerCase())
+      ? rawArea
+      : [rawArea, countryFormatted].filter(Boolean).join(", ");
+  const bestSeasonLabel = formatSeasonRange(trip.seasonMonths) || "Mar–May, Sep–Nov";
 
   const displayPrices = resolveDisplayPrices({
     priceNpr: trip.price,
@@ -52,129 +57,131 @@ function TripShowcaseCard({
       : null;
 
   return (
-    <Link
-      href={`/destinations/${trip.slug}`}
-      className="group flex h-full flex-col rounded-[8px] border border-stone-200/90 bg-white overflow-hidden transition-all duration-200 hover:border-stone-300 hover:shadow-[0_6px_18px_rgba(15,23,42,0.06)]"
-    >
-      {/* Photographic Card Header */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={trip.image}
-          alt={trip.name}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/15 to-transparent" />
+    <div className="w-[78vw] sm:w-[calc(50%-9px)] lg:w-[calc(33.333%-12px)] shrink-0 snap-start bg-white rounded-2xl border border-slate-200/85 shadow-card hover:shadow-card-hover transition-all duration-300 overflow-hidden flex flex-col justify-between group">
+      <div>
+        {/* Card Top Image with Dark Location Pill (Left) & Amber Rank Pill (Right) */}
+        <Link
+          href={`/destinations/${trip.slug}`}
+          className="block relative h-36 sm:h-40 overflow-hidden bg-slate-100"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={trip.image}
+            alt={trip.name}
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/20" />
 
-        {/* Optional Admin Badge (only shown when explicitly set) */}
-        {badgeText && (
-          <span
-            className="absolute top-3 left-3 rounded-[4px] px-2.5 py-1 text-[11.5px] font-semibold text-white shadow-xs"
-            style={{ backgroundColor: config.primaryColor }}
-          >
-            {badgeText}
-          </span>
-        )}
-
-        {/* Top Right Duration Tag */}
-        <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-[4px] bg-white/95 px-2.5 py-1 text-xs font-medium text-slate-800 shadow-2xs">
-          <Clock className="h-3.5 w-3.5 text-slate-500" />
-          <span>
-            {trip.days} {trip.days === 1 ? "Day" : "Days"}
-          </span>
-        </span>
-
-        {/* Bottom Location Line */}
-        <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2 text-white">
-          <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white/95 truncate">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-white/85" />
-            <span className="truncate">{trip.area}</span>
-          </span>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-white/90 shrink-0">
-            {trip.country}
-          </span>
-        </div>
-      </div>
-
-      {/* Card Body */}
-      <div className="flex flex-1 flex-col p-5 space-y-2.5">
-        {/* Metadata Line */}
-        <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
-          <span className="inline-flex items-center gap-1.5 truncate">
-            <span>{trip.difficulty}</span>
-            <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1 tabular-nums">
-              <Mountain className="h-3.5 w-3.5 text-slate-400" />
-              {trip.maxAltitude.toLocaleString("en-US")}m
-            </span>
-          </span>
-
-          {avgRating ? (
-            <span className="inline-flex items-center gap-1 font-semibold text-slate-700 shrink-0">
-              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-              <span>{avgRating}</span>
-              <span className="text-slate-400 font-normal">({reviewCount})</span>
-            </span>
-          ) : (
-            <span className="truncate text-slate-500 shrink-0">
-              {formatSeasonRange(trip.seasonMonths)}
+          {locationLabel && (
+            <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 bg-slate-900/80 backdrop-blur-xs text-white text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full max-w-[58%]">
+              <MapPin className="w-3 h-3 text-amberpeak-500 shrink-0" />
+              <span className="truncate">{locationLabel}</span>
             </span>
           )}
-        </div>
 
-        {/* Title & Tagline */}
-        <div className="space-y-1.5">
-          <h3 className="font-heading text-[17px] sm:text-[18px] font-semibold text-slate-900 leading-snug line-clamp-1 group-hover:text-[var(--brand-primary)] transition-colors">
-            {trip.name}
-          </h3>
-          <p className="text-[14px] text-slate-600 leading-relaxed line-clamp-2">
+          <span className="absolute top-2.5 right-2.5 bg-amberpeak-500 text-white text-[10.5px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+            {rankBadge}
+          </span>
+        </Link>
+
+        {/* Card Body: Title, Short Summary & 2x2 Spec Box */}
+        <div className="p-3.5 pb-2.5">
+          <Link href={`/destinations/${trip.slug}`}>
+            <h3 className="font-display font-bold text-[15px] text-slate-950 group-hover:text-himalaya-600 transition-colors tracking-tight mb-1 line-clamp-1">
+              {trip.name}
+            </h3>
+          </Link>
+          <p className="text-[12px] text-slate-500 leading-snug line-clamp-2 mb-2.5 min-h-[32px]">
             {trip.tagline}
           </p>
-        </div>
 
-        {/* Pricing & Action Footer */}
-        <div className="mt-auto pt-3.5 border-t border-stone-100 flex items-end justify-between gap-2">
-          {trip.priceDisplayMode === "HIDDEN" ? (
-            <div>
-              <span className="block text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                Custom Quote
-              </span>
-              <span className="font-heading text-[15.5px] font-semibold text-slate-900">
-                Price on Request
-              </span>
-            </div>
-          ) : (
-            <div>
-              <span className="block text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                {trip.priceDisplayMode === "STARTING_FROM"
-                  ? "Starting from"
-                  : "From"}
-              </span>
-              <div className="flex items-baseline gap-1.5">
-                <span className="font-heading text-[18px] font-semibold text-slate-900 tabular-nums">
-                  {formattedPrice}
-                </span>
-                <span className="text-xs text-slate-500">/ person</span>
+          {/* 2x2 Light Gray Spec Grid */}
+          <div className="grid grid-cols-2 border border-slate-200/80 rounded-xl bg-slate-50/75 divide-y divide-slate-200/70">
+            <div className="px-2.5 py-2 border-r border-slate-200/70">
+              <div className="flex items-center gap-1 text-[10px] font-medium text-slate-500">
+                <Clock className="w-3 h-3 text-slate-400 shrink-0" />
+                <span>Duration</span>
               </div>
-              {secondaryPrice && (
-                <span className="block text-[11.5px] text-slate-500 tabular-nums">
-                  {secondaryPrice}
-                </span>
-              )}
+              <div className="font-display font-bold text-[11.5px] text-slate-900 mt-0.5 tabular-nums">
+                {trip.days} {trip.days === 1 ? "day" : "days"}
+              </div>
             </div>
-          )}
 
-          <span
-            className="inline-flex items-center gap-1 text-[13.5px] font-semibold transition-all group-hover:gap-1.5 shrink-0"
-            style={{ color: config.primaryColor }}
-          >
-            <span>View Trip</span>
-            <ArrowRight className="h-4 w-4" />
-          </span>
+            <div className="px-2.5 py-2">
+              <div className="flex items-center gap-1 text-[10px] font-medium text-slate-500">
+                <Mountain className="w-3 h-3 text-slate-400 shrink-0" />
+                <span>Max altitude</span>
+              </div>
+              <div className="font-display font-bold text-[11.5px] text-slate-900 mt-0.5 tabular-nums">
+                {trip.maxAltitude.toLocaleString("en-US")} m
+              </div>
+            </div>
+
+            <div className="px-2.5 py-2 border-r border-slate-200/70">
+              <div className="flex items-center gap-1 text-[10px] font-medium text-slate-500">
+                <Gauge className="w-3 h-3 text-slate-400 shrink-0" />
+                <span>Difficulty</span>
+              </div>
+              <div className="font-display font-bold text-[11.5px] text-slate-900 mt-0.5 truncate">
+                {trip.difficulty}
+              </div>
+            </div>
+
+            <div className="px-2.5 py-2">
+              <div className="flex items-center gap-1 text-[10px] font-medium text-slate-500">
+                <Calendar className="w-3 h-3 text-slate-400 shrink-0" />
+                <span>Best season</span>
+              </div>
+              <div className="font-display font-bold text-[11.5px] text-slate-900 mt-0.5 truncate">
+                {bestSeasonLabel}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </Link>
+
+      {/* Card Footer: Starting Price & Soft Pill 'View itinerary ->' */}
+      <div className="px-3.5 pb-3.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+        {trip.priceDisplayMode === "HIDDEN" ? (
+          <div>
+            <div className="text-[10px] font-medium text-slate-400">
+              Custom Quote
+            </div>
+            <div className="font-display font-bold text-[14px] text-slate-950 mt-0.5">
+              Price on Request
+            </div>
+          </div>
+        ) : (
+          <div className="min-w-0">
+            <div className="text-[10px] font-medium text-slate-400">
+              {trip.priceDisplayMode === "STARTING_FROM"
+                ? "Starting from"
+                : "Starting from"}
+            </div>
+            <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
+              <span className="font-display font-extrabold text-[15px] sm:text-[16px] text-slate-950 tabular-nums">
+                {formattedPrice}
+              </span>
+              <span className="text-[10.5px] text-slate-400">/ person</span>
+            </div>
+            {secondaryPrice && (
+              <div className="text-[9.5px] text-slate-500 tabular-nums truncate">
+                {secondaryPrice}
+              </div>
+            )}
+          </div>
+        )}
+
+        <Link
+          href={`/destinations/${trip.slug}`}
+          className="inline-flex items-center gap-1 bg-himalaya-50 hover:bg-himalaya-600 text-himalaya-700 hover:text-white border border-himalaya-100 hover:border-himalaya-600 font-bold text-[11.5px] px-3 py-1.5 rounded-lg transition-all shrink-0"
+        >
+          <span>View itinerary</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+      </div>
+    </div>
   );
 }
 
@@ -188,7 +195,6 @@ export function MostSellingTrips({
   taxonomy: DestinationTaxonomyDTO;
 }) {
   const [activeCategory, setActiveCategory] = useState<string>("all");
-  const [activeSlide, setActiveSlide] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
 
   const categoryNameMap = useMemo(() => {
@@ -221,88 +227,56 @@ export function MostSellingTrips({
     return null;
   }
 
-  const isSlider = visibleTrips.length > 3;
-  const maxStep = Math.max(visibleTrips.length - 3, 1);
-
   const handleCategoryChange = (slug: string) => {
     setActiveCategory(slug);
-    setActiveSlide(0);
     if (trackRef.current) {
       trackRef.current.scrollTo({ left: 0, behavior: "smooth" });
     }
   };
 
-  const getStepPx = (el: HTMLDivElement) => {
-    const cardWidth =
-      el.clientWidth >= 1024
-        ? (el.clientWidth - 40) / 3
-        : el.clientWidth >= 640
-          ? (el.clientWidth - 20) / 2
-          : el.clientWidth;
-    return cardWidth + 20;
-  };
-
-  const scrollTrack = (direction: -1 | 1) => {
+  const slideTrips = (direction: -1 | 1) => {
     const el = trackRef.current;
     if (!el) return;
-    el.scrollBy({ left: direction * getStepPx(el), behavior: "smooth" });
-  };
-
-  const scrollToSlide = (idx: number) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollTo({ left: idx * getStepPx(el), behavior: "smooth" });
-    setActiveSlide(idx);
-  };
-
-  const handleTrackScroll = () => {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = Math.round(el.scrollLeft / Math.max(getStepPx(el), 1));
-    setActiveSlide(Math.min(Math.max(step, 0), maxStep));
+    const step = Math.max(340, el.clientWidth * 0.92);
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
   };
 
   return (
-    <section className="w-full bg-white py-11 sm:py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Centered Editorial Heading */}
-        <div className="mx-auto max-w-2xl text-center space-y-2">
-          {config.mostSellingEyebrow && (
-            <p
-              className="text-xs font-semibold uppercase tracking-[0.18em]"
-              style={{ color: config.primaryColor }}
-            >
-              {config.mostSellingEyebrow}
-            </p>
-          )}
+    <section
+      id="best-selling-section"
+      className="w-full py-10 sm:py-12 bg-slate-50/80 border-b border-slate-200/70"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <span className="w-5 h-[2px] bg-himalaya-600" />
+              <span className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
+                {config.mostSellingEyebrow || "Popular Himalayan Journeys"}
+              </span>
+            </div>
+            <h2 className="font-display font-extrabold text-xl sm:text-[23px] text-himalaya-900 tracking-tight">
+              {config.mostSellingTitle || "Most Selling Trips"}
+            </h2>
+          </div>
 
-          <h2 className="font-heading text-[24px] sm:text-[30px] font-semibold text-slate-900 tracking-tight leading-snug">
-            {config.mostSellingTitle}
-          </h2>
-
-          {config.mostSellingSubtitle && (
-            <p className="text-[14.5px] sm:text-[16px] text-slate-500 leading-relaxed max-w-xl mx-auto">
-              {config.mostSellingSubtitle}
-            </p>
-          )}
+          <p className="text-xs sm:text-[12.5px] text-slate-600 max-w-sm leading-relaxed">
+            {config.mostSellingSubtitle ||
+              "Handcrafted high-altitude treks led by native Sherpa guides with transparent pricing and acclimatization-first itineraries."}
+          </p>
         </div>
 
-        {/* Optional Quick Category Filter Tabs */}
+        {/* Optional Admin Quick Category Filter Pills */}
         {config.mostSellingShowFilters && filterTabs.length > 1 && (
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 mb-5">
             <button
               type="button"
               onClick={() => handleCategoryChange("all")}
-              className={`whitespace-nowrap rounded-[6px] px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
                 activeCategory === "all"
-                  ? "text-white"
-                  : "bg-white border border-stone-200 text-slate-600 hover:border-stone-300 hover:text-slate-900"
+                  ? "bg-himalaya-600 text-white shadow-2xs"
+                  : "bg-white border border-slate-200 text-slate-700 hover:border-himalaya-600"
               }`}
-              style={
-                activeCategory === "all"
-                  ? { backgroundColor: config.primaryColor }
-                  : undefined
-              }
             >
               All ({trips.length})
             </button>
@@ -313,14 +287,11 @@ export function MostSellingTrips({
                   key={tab.slug}
                   type="button"
                   onClick={() => handleCategoryChange(tab.slug)}
-                  className={`whitespace-nowrap rounded-[6px] px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
                     active
-                      ? "text-white"
-                      : "bg-white border border-stone-200 text-slate-600 hover:border-stone-300 hover:text-slate-900"
+                      ? "bg-himalaya-600 text-white font-bold shadow-2xs"
+                      : "bg-white border border-slate-200 text-slate-700 hover:border-himalaya-600"
                   }`}
-                  style={
-                    active ? { backgroundColor: config.primaryColor } : undefined
-                  }
                 >
                   {tab.label}
                 </button>
@@ -329,86 +300,38 @@ export function MostSellingTrips({
           </div>
         )}
 
-        {/* 3-Card Showcase Row OR Horizontal Slider when > 3 packages */}
-        <div className="mt-6 sm:mt-8">
-          {isSlider ? (
-            <div className="space-y-5">
-              <div
-                ref={trackRef}
-                onScroll={handleTrackScroll}
-                className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar pb-2 -mx-1 px-1"
+        {/* 3-Card Carousel Wrapper with Overlaid Circular Edge Arrows */}
+        <div className="relative">
+          {visibleTrips.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => slideTrips(-1)}
+                aria-label="Previous Trips"
+                className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-himalaya-900 border border-slate-200 shadow-md hover:bg-himalaya-600 hover:text-white hover:border-himalaya-600 transition-all absolute -left-2 sm:-left-4 top-[44%] -translate-y-1/2 z-20 cursor-pointer"
               >
-                {visibleTrips.map((trip) => (
-                  <div
-                    key={trip.id}
-                    className="w-[86%] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-13.33px)] shrink-0 snap-start"
-                  >
-                    <TripShowcaseCard trip={trip} config={config} />
-                  </div>
-                ))}
-              </div>
+                <ChevronLeft className="w-4 h-4" />
+              </button>
 
-              {/* Slider Prev/Next Controls + Pagination Dots */}
-              <div className="flex items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => scrollTrack(-1)}
-                  aria-label="Previous popular trips"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-
-                <div className="flex items-center gap-2">
-                  {Array.from({ length: maxStep + 1 }).map((_, idx) => {
-                    const isActive = activeSlide === idx;
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        aria-label={`Slide ${idx + 1}`}
-                        onClick={() => scrollToSlide(idx)}
-                        className={`h-2 rounded-full transition-all cursor-pointer ${
-                          isActive ? "w-7" : "w-2 bg-stone-300 hover:bg-stone-400"
-                        }`}
-                        style={
-                          isActive
-                            ? { backgroundColor: config.accentColor }
-                            : undefined
-                        }
-                      />
-                    );
-                  })}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => scrollTrack(1)}
-                  aria-label="Next popular trips"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="grid gap-5 lg:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleTrips.map((trip) => (
-                <TripShowcaseCard key={trip.id} trip={trip} config={config} />
-              ))}
-            </div>
+              <button
+                type="button"
+                onClick={() => slideTrips(1)}
+                aria-label="Next Trips"
+                className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-himalaya-900 border border-slate-200 shadow-md hover:bg-himalaya-600 hover:text-white hover:border-himalaya-600 transition-all absolute -right-2 sm:-right-4 top-[44%] -translate-y-1/2 z-20 cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </>
           )}
-        </div>
 
-        {/* Clean Centered CTA Footer */}
-        <div className="mt-8 flex flex-col items-center gap-3">
-          <Link
-            href={config.mostSellingCtaHref || "/destinations"}
-            className="inline-flex items-center gap-2 rounded-[6px] border border-stone-300 bg-white px-5 py-2.5 text-[14px] font-medium text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors"
+          <div
+            ref={trackRef}
+            className="flex gap-4.5 overflow-x-auto no-scrollbar snap-x snap-mandatory py-1.5 px-1 scroll-smooth"
           >
-            <span>{config.mostSellingCtaLabel}</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+            {visibleTrips.map((trip, idx) => (
+              <TripShowcaseCard key={trip.id} trip={trip} rankIndex={idx} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

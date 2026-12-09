@@ -242,7 +242,7 @@ export function DestinationsCatalogClient({
   return (
     <div className="min-h-screen bg-[#f8fafc] text-[#1c1917]">
       {/* Hero Banner */}
-      <section className="relative overflow-hidden bg-[#071526] py-12 sm:py-16">
+      <section className="relative overflow-hidden bg-[#071526] py-10 sm:py-13">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           key={heroImg}
@@ -258,8 +258,8 @@ export function DestinationsCatalogClient({
           }}
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 space-y-3.5">
-          <nav className="font-heading text-xs uppercase tracking-[0.16em] font-semibold flex items-center gap-2 text-white/75">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 space-y-3">
+          <nav className="font-heading text-[11px] uppercase tracking-[0.16em] font-semibold flex items-center gap-2 text-white/75">
             <Link href="/" className="hover:text-[#7dd3fc] transition-colors">
               Home
             </Link>
@@ -268,11 +268,11 @@ export function DestinationsCatalogClient({
           </nav>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <h1 className="font-heading font-bold text-[28px] sm:text-[36px] lg:text-[42px] text-white tracking-tight leading-tight">
+            <div className="space-y-1.5">
+              <h1 className="font-heading font-bold text-[26px] sm:text-[32px] lg:text-[36px] text-white tracking-tight leading-tight">
                 {title}
               </h1>
-              <p className="font-sans text-sm sm:text-[15.5px] text-white/85">
+              <p className="font-sans text-[13.5px] sm:text-[14.5px] text-white/85">
                 Displaying{" "}
                 <strong className="text-white font-semibold tabular-nums">
                   {results.length}
@@ -284,9 +284,9 @@ export function DestinationsCatalogClient({
             <button
               type="button"
               onClick={() => setShowAtlasIndex((v) => !v)}
-              className="self-start md:self-end inline-flex items-center gap-2 rounded-[6px] border border-white/25 bg-white/10 px-4 py-2 font-heading font-semibold text-[13px] text-white backdrop-blur-md hover:bg-[var(--brand-primary)] hover:border-[var(--brand-primary)] transition-all cursor-pointer shadow-xs"
+              className="self-start md:self-end inline-flex items-center gap-2 rounded-[6px] border border-white/25 bg-white/10 px-3.5 py-1.5 font-heading font-semibold text-xs text-white backdrop-blur-md hover:bg-[var(--brand-primary)] hover:border-[var(--brand-primary)] transition-all cursor-pointer shadow-xs"
             >
-              <Compass className="h-4 w-4 text-[#7dd3fc]" />
+              <Compass className="h-3.5 w-3.5 text-[#7dd3fc]" />
               <span>
                 {showAtlasIndex
                   ? "Hide Regional Directory"
@@ -641,8 +641,8 @@ export function DestinationsCatalogClient({
       </section>
 
       {/* Trips Grid */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-9 sm:py-12">
-        <div className="grid gap-5 lg:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div className="grid gap-4 lg:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {results.map((t, i) => (
             <TripCard key={t.slug} trip={t} index={i} />
           ))}

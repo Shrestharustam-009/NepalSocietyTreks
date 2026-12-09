@@ -2,17 +2,65 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ChevronDown, Search } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Gauge,
+  MountainSnow,
+  ShieldCheck,
+  Tag,
+} from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import type { HomepageConfigDTO, NavTripDTO } from "@/lib/types";
+import { formatRs, resolveDisplayPrices } from "@/lib/booking";
+import type {
+  DestinationRegionDTO,
+  HomepageConfigDTO,
+  NavTripDTO,
+  TripDTO,
+} from "@/lib/types";
 
 function formatWhatsappHref(rawNumber: string): string {
   const digits = rawNumber.replace(/[^\d]/g, "");
   return digits ? `https://wa.me/${digits}` : "/contact";
 }
 
+function splitHeadline(name: string): { prefix: string; accent: string } {
+  const cleaned = name.trim().toUpperCase();
+  const parts = cleaned.split(/\s+/);
+  if (parts.length <= 1) {
+    return { prefix: cleaned, accent: "" };
+  }
+  return {
+    prefix: parts[0],
+    accent: parts.slice(1).join(" "),
+  };
+}
+
 function UpperMistTile({ idPrefix }: { idPrefix: string }) {
+  return (
+    <svg
+      viewBox="0 0 1200 340"
+      preserveAspectRatio="none"
+      className="h-full w-1/2 shrink-0"
+      aria-hidden="true"
+    >
+      <g>
+        <ellipse cx="160" cy="150" rx="220" ry="52" fill={`url(#${idPrefix}-warm-wisp)`} />
+        <ellipse cx="290" cy="128" rx="180" ry="44" fill={`url(#${idPrefix}-warm-wisp)`} />
+        <ellipse cx="570" cy="108" rx="260" ry="56" fill={`url(#${idPrefix}-warm-wisp)`} />
+        <ellipse cx="730" cy="132" rx="200" ry="42" fill={`url(#${idPrefix}-cool-wisp)`} />
+        <ellipse cx="980" cy="158" rx="240" ry="50" fill={`url(#${idPrefix}-warm-wisp)`} />
+        <ellipse cx="430" cy="210" rx="210" ry="38" fill={`url(#${idPrefix}-cool-wisp)`} />
+        <ellipse cx="880" cy="220" rx="220" ry="40" fill={`url(#${idPrefix}-cool-wisp)`} />
+      </g>
+    </svg>
+  );
+}
+
+function MidRidgeCloudTile({ idPrefix }: { idPrefix: string }) {
   return (
     <svg
       viewBox="0 0 1200 320"
@@ -21,41 +69,11 @@ function UpperMistTile({ idPrefix }: { idPrefix: string }) {
       aria-hidden="true"
     >
       <g>
-        <ellipse
-          cx="220"
-          cy="145"
-          rx="230"
-          ry="44"
-          fill={`url(#${idPrefix}-warm-wisp)`}
-        />
-        <ellipse
-          cx="620"
-          cy="110"
-          rx="260"
-          ry="52"
-          fill={`url(#${idPrefix}-warm-wisp)`}
-        />
-        <ellipse
-          cx="980"
-          cy="165"
-          rx="210"
-          ry="40"
-          fill={`url(#${idPrefix}-warm-wisp)`}
-        />
-        <ellipse
-          cx="430"
-          cy="215"
-          rx="185"
-          ry="34"
-          fill={`url(#${idPrefix}-cool-wisp)`}
-        />
-        <ellipse
-          cx="860"
-          cy="225"
-          rx="200"
-          ry="36"
-          fill={`url(#${idPrefix}-cool-wisp)`}
-        />
+        <ellipse cx="180" cy="185" rx="250" ry="48" fill={`url(#${idPrefix}-cool-wisp)`} />
+        <ellipse cx="460" cy="150" rx="270" ry="52" fill={`url(#${idPrefix}-warm-wisp)`} />
+        <ellipse cx="620" cy="195" rx="220" ry="42" fill={`url(#${idPrefix}-cool-wisp)`} />
+        <ellipse cx="910" cy="165" rx="280" ry="54" fill={`url(#${idPrefix}-warm-wisp)`} />
+        <ellipse cx="1090" cy="205" rx="190" ry="40" fill={`url(#${idPrefix}-cool-wisp)`} />
       </g>
     </svg>
   );
@@ -70,120 +88,166 @@ function LowerCloudSeaTile({ idPrefix }: { idPrefix: string }) {
       aria-hidden="true"
     >
       <g>
-        <ellipse
-          cx="150"
-          cy="235"
-          rx="190"
-          ry="58"
-          fill={`url(#${idPrefix}-valley-cloud)`}
-        />
-        <ellipse
-          cx="340"
-          cy="210"
-          rx="220"
-          ry="64"
-          fill={`url(#${idPrefix}-valley-warm)`}
-        />
-        <ellipse
-          cx="580"
-          cy="245"
-          rx="240"
-          ry="62"
-          fill={`url(#${idPrefix}-valley-cloud)`}
-        />
-        <ellipse
-          cx="810"
-          cy="205"
-          rx="210"
-          ry="56"
-          fill={`url(#${idPrefix}-valley-warm)`}
-        />
-        <ellipse
-          cx="1030"
-          cy="238"
-          rx="215"
-          ry="60"
-          fill={`url(#${idPrefix}-valley-cloud)`}
-        />
-        <ellipse
-          cx="230"
-          cy="275"
-          rx="260"
-          ry="48"
-          fill={`url(#${idPrefix}-valley-warm)`}
-        />
-        <ellipse
-          cx="710"
-          cy="276"
-          rx="270"
-          ry="50"
-          fill={`url(#${idPrefix}-valley-cloud)`}
-        />
-        <ellipse
-          cx="1110"
-          cy="274"
-          rx="180"
-          ry="44"
-          fill={`url(#${idPrefix}-valley-warm)`}
-        />
+        <ellipse cx="150" cy="235" rx="190" ry="58" fill={`url(#${idPrefix}-valley-cloud)`} />
+        <ellipse cx="340" cy="210" rx="220" ry="64" fill={`url(#${idPrefix}-valley-warm)`} />
+        <ellipse cx="580" cy="245" rx="240" ry="62" fill={`url(#${idPrefix}-valley-cloud)`} />
+        <ellipse cx="810" cy="205" rx="210" ry="56" fill={`url(#${idPrefix}-valley-warm)`} />
+        <ellipse cx="1030" cy="238" rx="215" ry="60" fill={`url(#${idPrefix}-valley-cloud)`} />
+        <ellipse cx="230" cy="275" rx="260" ry="48" fill={`url(#${idPrefix}-valley-warm)`} />
+        <ellipse cx="710" cy="276" rx="270" ry="50" fill={`url(#${idPrefix}-valley-cloud)`} />
+        <ellipse cx="1110" cy="274" rx="180" ry="44" fill={`url(#${idPrefix}-valley-warm)`} />
       </g>
     </svg>
   );
 }
 
+interface HeroSlide {
+  slug: string;
+  regionSlug: string;
+  regionName: string;
+  badgeText: string;
+  headingPrefix: string;
+  headingAccent: string;
+  days: number;
+  difficulty: string;
+  priceLabel: string;
+  summary: string;
+  maxAltitude: number;
+  subElevation: string;
+  backdropImage: string;
+  cardImage: string;
+}
+
 export function HeroBanner({
   config,
   navTrips,
+  featuredTrips = [],
+  regions = [],
   whatsappNumber,
 }: {
   config: HomepageConfigDTO;
   navTrips: NavTripDTO[];
+  featuredTrips?: TripDTO[];
+  regions?: DestinationRegionDTO[];
   whatsappNumber: string;
 }) {
-  const router = useRouter();
   const rawId = useId();
   const idPrefix = rawId.replace(/[^a-zA-Z0-9_-]/g, "") || "hero";
-
   const heroSectionRef = useRef<HTMLElement>(null);
-  const bgParallaxRef = useRef<HTMLDivElement>(null);
-  const upperCloudRef = useRef<HTMLDivElement>(null);
-  const lowerCloudRef = useRef<HTMLDivElement>(null);
-  const rectRef = useRef<DOMRect | null>(null);
-  const pointerRafRef = useRef(0);
-  const pointerLatestRef = useRef({ x: 0, y: 0 });
 
   const [heroInView, setHeroInView] = useState(true);
-  const [query, setQuery] = useState("");
-  const [duration, setDuration] = useState("");
-  const [price, setPrice] = useState("");
-  const [focused, setFocused] = useState(false);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
 
-  const suggestions = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    return navTrips
-      .filter((t) =>
-        `${t.name} ${t.area} ${t.country}`.toLowerCase().includes(q)
-      )
-      .slice(0, 6);
-  }, [query, navTrips]);
+  const regionNameMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const r of regions) {
+      map.set(r.slug, r.name);
+    }
+    return map;
+  }, [regions]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const params = new URLSearchParams();
-    if (query.trim()) params.set("q", query.trim());
-    if (duration) params.set("duration", duration);
-    if (price) params.set("price", price);
-    const qs = params.toString();
-    router.push(qs ? `/destinations?${qs}` : "/destinations");
-  };
+  const slides: HeroSlide[] = useMemo(() => {
+    const primaryHeroImg =
+      config.heroBackgroundImage?.trim() || "/images/hero-everest-sunrise.jpg";
+
+    if (featuredTrips.length > 0) {
+      return featuredTrips.slice(0, 4).map((trip, idx) => {
+        const regName =
+          (trip.region && regionNameMap.get(trip.region)) ||
+          trip.area ||
+          "Himalayan Region";
+        const { prefix, accent } = splitHeadline(trip.name);
+
+        let priceLabel = "Price on Request";
+        if (trip.priceDisplayMode !== "HIDDEN") {
+          const resolved = resolveDisplayPrices({
+            priceNpr: trip.price,
+            priceUsd: trip.priceUsd,
+            priceEur: trip.priceEur,
+            mode: trip.priceCurrencyDisplay,
+          });
+          const primary = resolved[0]?.formatted ?? formatRs(trip.price);
+          priceLabel = `From ${primary}`;
+        }
+
+        const altFormatted = trip.maxAltitude.toLocaleString("en-US");
+        return {
+          slug: trip.slug,
+          regionSlug: trip.region || "",
+          regionName: regName,
+          badgeText: `${trip.badge || regName} · ${altFormatted} m`,
+          headingPrefix: prefix,
+          headingAccent: accent,
+          days: trip.days,
+          difficulty: trip.difficulty,
+          priceLabel,
+          summary:
+            trip.tagline ||
+            "Handcrafted high-altitude trek guided by certified native Nepali leaders with acclimatization-first pacing.",
+          maxAltitude: trip.maxAltitude,
+          subElevation: `${trip.area || regName}: ${altFormatted} m`,
+          backdropImage: idx === 0 ? primaryHeroImg : trip.image || primaryHeroImg,
+          cardImage: trip.image || primaryHeroImg,
+        };
+      });
+    }
+
+    if (navTrips.length > 0) {
+      return navTrips.slice(0, 4).map((trip, idx) => {
+        const regName =
+          (trip.region && regionNameMap.get(trip.region)) ||
+          trip.area ||
+          "Himalayan Region";
+        const { prefix, accent } = splitHeadline(trip.name);
+        const altFormatted = trip.maxAltitude.toLocaleString("en-US");
+        return {
+          slug: trip.slug,
+          regionSlug: trip.region || "",
+          regionName: regName,
+          badgeText: `${regName} · ${altFormatted} m`,
+          headingPrefix: prefix,
+          headingAccent: accent,
+          days: trip.days,
+          difficulty: "Challenging",
+          priceLabel: `From ${formatRs(trip.price)}`,
+          summary:
+            "Authentic Himalayan journey curated and guided by our Kathmandu-based Nepal Society Treks mountain team.",
+          maxAltitude: trip.maxAltitude,
+          subElevation: `${trip.area || regName}: ${altFormatted} m`,
+          backdropImage: idx === 0 ? primaryHeroImg : trip.image || primaryHeroImg,
+          cardImage: trip.image || primaryHeroImg,
+        };
+      });
+    }
+
+    return [
+      {
+        slug: "",
+        regionSlug: "everest",
+        regionName: "Everest Region",
+        badgeText: "Sagarmatha Classic · 5,545 m",
+        headingPrefix: "EVEREST",
+        headingAccent: "BASE CAMP TREK",
+        days: 14,
+        difficulty: "Challenging",
+        priceLabel: "Custom Quote",
+        summary:
+          "Sherpa villages, Namche Bazaar, and Tengboche monastery up to Kala Patthar sunrise.",
+        maxAltitude: 5545,
+        subElevation: "Kala Patthar: 5,545 m",
+        backdropImage: primaryHeroImg,
+        cardImage: primaryHeroImg,
+      },
+    ];
+  }, [featuredTrips, navTrips, regionNameMap, config.heroBackgroundImage]);
+
+  const safeIndex = activeSlideIndex % slides.length;
+  const activeSlide = slides[safeIndex];
 
   const hasVideo =
     config.heroMediaType === "video" && Boolean(config.heroBackgroundVideo);
   const cloudsActive = config.heroCloudAnimation && !hasVideo;
-  const heroHeight = config.headerTransparentOnHero
-    ? "100svh"
-    : `min(82vh, ${config.heroMinHeightPx}px)`;
 
   useEffect(() => {
     const el = heroSectionRef.current;
@@ -191,79 +255,39 @@ export function HeroBanner({
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        if (entry) {
-          setHeroInView(entry.isIntersecting);
-        }
+        if (entry) setHeroInView(entry.isIntersecting);
       },
       { threshold: 0.02 }
     );
     observer.observe(el);
-    return () => {
-      observer.disconnect();
-      if (pointerRafRef.current !== 0) {
-        window.cancelAnimationFrame(pointerRafRef.current);
-      }
-    };
+    return () => observer.disconnect();
   }, []);
 
-  const handleMouseEnter = () => {
-    if (heroSectionRef.current) {
-      rectRef.current = heroSectionRef.current.getBoundingClientRect();
-    }
-  };
-
-  const handlePointerMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (!cloudsActive || !heroInView) return;
+  useEffect(() => {
+    if (slides.length <= 1 || paused || !heroInView) return;
     if (
-      typeof window === "undefined" ||
-      window.innerWidth < 1024 ||
+      typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches
     ) {
       return;
     }
+    const timer = window.setInterval(() => {
+      setActiveSlideIndex((prev) => (prev + 1) % slides.length);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [slides.length, paused, heroInView]);
 
-    pointerLatestRef.current = { x: e.clientX, y: e.clientY };
-    if (pointerRafRef.current !== 0) return;
-
-    pointerRafRef.current = window.requestAnimationFrame(() => {
-      pointerRafRef.current = 0;
-      const rect =
-        rectRef.current ?? heroSectionRef.current?.getBoundingClientRect();
-      if (!rect || rect.width <= 0 || rect.height <= 0) return;
-      rectRef.current = rect;
-
-      const nx = (pointerLatestRef.current.x - rect.left) / rect.width - 0.5;
-      const ny = (pointerLatestRef.current.y - rect.top) / rect.height - 0.5;
-
-      if (bgParallaxRef.current) {
-        bgParallaxRef.current.style.transform = `translate3d(${(-nx * 12).toFixed(2)}px, ${(-ny * 8).toFixed(2)}px, 0)`;
-      }
-      if (upperCloudRef.current) {
-        upperCloudRef.current.style.transform = `translate3d(${(nx * 28).toFixed(2)}px, ${(ny * 14).toFixed(2)}px, 0)`;
-      }
-      if (lowerCloudRef.current) {
-        lowerCloudRef.current.style.transform = `translate3d(${(nx * 48).toFixed(2)}px, ${(ny * 20).toFixed(2)}px, 0)`;
-      }
-    });
+  const stepSlide = (delta: number) => {
+    setActiveSlideIndex((prev) => (prev + delta + slides.length) % slides.length);
   };
 
-  const handlePointerLeave = () => {
-    rectRef.current = null;
-    if (pointerRafRef.current !== 0) {
-      window.cancelAnimationFrame(pointerRafRef.current);
-      pointerRafRef.current = 0;
-    }
-    if (!cloudsActive) return;
-    if (bgParallaxRef.current) {
-      bgParallaxRef.current.style.transform = "translate3d(0px, 0px, 0px)";
-    }
-    if (upperCloudRef.current) {
-      upperCloudRef.current.style.transform = "translate3d(0px, 0px, 0px)";
-    }
-    if (lowerCloudRef.current) {
-      lowerCloudRef.current.style.transform = "translate3d(0px, 0px, 0px)";
-    }
-  };
+  const regionHref = activeSlide.regionSlug
+    ? `/destinations/region/${encodeURIComponent(activeSlide.regionSlug)}`
+    : "/destinations";
+
+  const routeHref = activeSlide.slug
+    ? `/destinations/${encodeURIComponent(activeSlide.slug)}`
+    : "/destinations";
 
   return (
     <section
@@ -271,19 +295,21 @@ export function HeroBanner({
       data-hero-banner="true"
       data-hero-clouds={cloudsActive ? "true" : "false"}
       data-paused={heroInView ? "false" : "true"}
-      onMouseEnter={handleMouseEnter}
-      onMouseMove={handlePointerMove}
-      onMouseLeave={handlePointerLeave}
-      className="relative w-full overflow-visible bg-slate-900 flex flex-col justify-end"
-      style={{ minHeight: heroHeight }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className={`relative w-full flex flex-col justify-between bg-himalaya-950 overflow-hidden ${
+        config.headerTransparentOnHero
+          ? "min-h-[100svh] pt-24 sm:pt-28"
+          : "min-h-[calc(100svh-88px)] pt-8 sm:pt-10"
+      }`}
     >
-      {/* Full-bleed Mountain Photography, Video & 3D Cloud Depth Layers */}
+      {/* Full-bleed Mountain Photography / Video + Smooth Drifting Clouds */}
       <div className="absolute inset-0 overflow-hidden">
         {hasVideo ? (
           <video
             key={config.heroBackgroundVideo}
             src={config.heroBackgroundVideo!}
-            poster={config.heroBackgroundImage}
+            poster={activeSlide.backdropImage}
             autoPlay
             muted
             loop
@@ -292,260 +318,267 @@ export function HeroBanner({
             className="h-full w-full object-cover object-center"
           />
         ) : (
-          <div
-            ref={bgParallaxRef}
-            className="absolute inset-0 transition-transform duration-700 ease-out"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={config.heroBackgroundImage}
-              alt={config.heroBackgroundAlt}
-              className={`h-full w-full object-cover object-center ${
-                cloudsActive ? "animate-hero-kenburns" : ""
-              }`}
-            />
-          </div>
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            key={activeSlide.backdropImage}
+            src={activeSlide.backdropImage}
+            alt={config.heroBackgroundAlt || `${activeSlide.headingPrefix} ${activeSlide.headingAccent}`}
+            className={`h-full w-full object-cover object-[center_35%] transition-opacity duration-500 ${
+              cloudsActive ? "animate-hero-kenburns" : ""
+            }`}
+          />
         )}
 
-        {/* Shared SVG Cloud Gradients (Single DOM Defs Instance) */}
+        {/* Shared SVG Cloud Gradients */}
         {cloudsActive && (
           <svg width="0" height="0" className="absolute" aria-hidden="true">
             <defs>
               <radialGradient id={`${idPrefix}-warm-wisp`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#ffedd5" stopOpacity="0.65" />
-                <stop offset="55%" stopColor="#fed7aa" stopOpacity="0.28" />
+                <stop offset="0%" stopColor="#fff1df" stopOpacity="0.65" />
+                <stop offset="52%" stopColor="#fed7aa" stopOpacity="0.28" />
                 <stop offset="100%" stopColor="#fed7aa" stopOpacity="0" />
               </radialGradient>
               <radialGradient id={`${idPrefix}-cool-wisp`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#f8fafc" stopOpacity="0.5" />
-                <stop offset="60%" stopColor="#cbd5e1" stopOpacity="0.2" />
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.52" />
+                <stop offset="58%" stopColor="#dbeafe" stopOpacity="0.22" />
                 <stop offset="100%" stopColor="#cbd5e1" stopOpacity="0" />
               </radialGradient>
               <radialGradient id={`${idPrefix}-valley-warm`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#fff7ed" stopOpacity="0.68" />
-                <stop offset="52%" stopColor="#fde68a" stopOpacity="0.24" />
+                <stop offset="0%" stopColor="#fff7ed" stopOpacity="0.55" />
+                <stop offset="52%" stopColor="#fde68a" stopOpacity="0.2" />
                 <stop offset="100%" stopColor="#fff7ed" stopOpacity="0" />
               </radialGradient>
               <radialGradient id={`${idPrefix}-valley-cloud`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.62" />
-                <stop offset="58%" stopColor="#e2e8f0" stopOpacity="0.26" />
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.52" />
+                <stop offset="58%" stopColor="#e2e8f0" stopOpacity="0.22" />
                 <stop offset="100%" stopColor="#e2e8f0" stopOpacity="0" />
               </radialGradient>
             </defs>
           </svg>
         )}
 
-        {/* Layer 2: Upper Sunlit High-Ridge Mist Drift (Slower 3D Depth) */}
+        {/* Smooth 3-Layer Drifting Mountain Clouds */}
         {cloudsActive && (
-          <div
-            ref={upperCloudRef}
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute inset-x-0 top-[6%] h-[48%] overflow-hidden transition-transform duration-700 ease-out"
-          >
-            <div className="flex h-full w-[200%] animate-cloud-slow opacity-40">
-              <UpperMistTile idPrefix={idPrefix} />
-              <UpperMistTile idPrefix={idPrefix} />
+          <>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute inset-x-0 top-[2%] h-[42%] overflow-hidden blur-[12px]"
+            >
+              <div className="flex h-full w-[200%] animate-cloud-slow opacity-45">
+                <UpperMistTile idPrefix={idPrefix} />
+                <UpperMistTile idPrefix={idPrefix} />
+              </div>
             </div>
-          </div>
-        )}
-
-        {/* Layer 3: Lower Valley Volumetric Cloud Sea (Faster Foreground 3D Parallax) */}
-        {cloudsActive && (
-          <div
-            ref={lowerCloudRef}
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-[44%] overflow-hidden transition-transform duration-700 ease-out"
-          >
-            <div className="flex h-full w-[200%] animate-cloud-fast opacity-55">
-              <LowerCloudSeaTile idPrefix={idPrefix} />
-              <LowerCloudSeaTile idPrefix={idPrefix} />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute inset-x-0 top-[26%] h-[40%] overflow-hidden blur-[16px]"
+            >
+              <div className="flex h-full w-[200%] animate-cloud-mid opacity-35">
+                <MidRidgeCloudTile idPrefix={idPrefix} />
+                <MidRidgeCloudTile idPrefix={idPrefix} />
+              </div>
             </div>
-          </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-[32%] overflow-hidden blur-[14px]"
+            >
+              <div className="flex h-full w-[200%] animate-cloud-fast opacity-40">
+                <LowerCloudSeaTile idPrefix={idPrefix} />
+                <LowerCloudSeaTile idPrefix={idPrefix} />
+              </div>
+            </div>
+          </>
         )}
 
-        {/* Admin-controlled Contrast Overlay */}
-        <div
-          className="absolute inset-0 bg-slate-950 transition-opacity"
-          style={{ opacity: config.heroOverlayOpacity / 100 }}
-        />
-
-        {/* Top Protective Gradient for Transparent Header Legibility */}
-        {config.headerTransparentOnHero && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-52 bg-gradient-to-b from-slate-950/60 via-slate-950/22 to-transparent"
-          />
-        )}
-
-        {/* Bottom Scrim for Search Bar Readability */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950/45 via-slate-950/12 to-transparent"
-        />
+        {/* Deep Blue Atmospheric Gradient Overlay */}
+        <div className="absolute inset-0 hero-gradient" />
       </div>
 
-      {/* Content Container */}
-      <div
-        className={`relative z-20 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8 flex flex-col items-center ${
-          config.headerTransparentOnHero ? "pt-36 sm:pt-44" : "pt-20"
-        }`}
-      >
-        {/* Optional Admin-Controlled Headline Overlay */}
-        {config.heroShowHeadline && (
-          <div className="text-center max-w-3xl mb-8 sm:mb-10 space-y-3">
-            {config.heroEyebrow && (
-              <p className="inline-block rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-white">
-                {config.heroEyebrow}
-              </p>
-            )}
-            {config.heroHeadline && (
-              <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.08] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
-                {config.heroHeadline}
-              </h1>
-            )}
-            {config.heroSubtitle && (
-              <p className="text-sm sm:text-base text-white/90 max-w-2xl mx-auto leading-relaxed drop-shadow">
-                {config.heroSubtitle}
-              </p>
-            )}
-          </div>
-        )}
+      {/* Main Hero Content Grid */}
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-6 sm:py-8 w-full my-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+          {/* Left Featured Trek Spotlight (7 cols) */}
+          <div className="lg:col-span-7 text-white">
+            {/* Top Small Badge Pill */}
+            <div className="inline-flex items-center gap-1.5 bg-himalaya-900/80 backdrop-blur-md border border-sky-300/30 px-2.5 py-1 rounded-full text-[10.5px] font-bold text-sky-200 mb-3">
+              <MountainSnow className="w-3 h-3 text-amberpeak-500 shrink-0" />
+              <span>{activeSlide.badgeText}</span>
+            </div>
 
-        {/* Centered Floating Search & Filter Bar */}
-        {config.heroShowSearchBar && (
-          <form
-            onSubmit={handleSubmit}
-            className="relative w-full max-w-5xl rounded-2xl md:rounded-xl bg-white p-2.5 sm:p-2 shadow-[0_14px_34px_rgba(7,21,38,0.22)] border border-white/85 grid grid-cols-1 md:grid-cols-12 items-center gap-2 md:gap-0"
-          >
-            {/* Trip Search Input + Live Suggestions */}
-            <div className="relative md:col-span-4">
-              <input
-                type="text"
-                value={query}
-                onFocus={() => setFocused(true)}
-                onBlur={() => setTimeout(() => setFocused(false), 180)}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={config.heroSearchPlaceholder}
-                aria-label={config.heroSearchPlaceholder}
-                className="w-full rounded-xl md:rounded-none md:rounded-l-xl bg-transparent px-4 py-3.5 text-[15px] font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none"
-              />
-
-              {focused && suggestions.length > 0 && (
-                <div className="absolute left-0 right-0 top-full mt-2 z-50 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl">
-                  <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Matching Trips
-                  </div>
-                  {suggestions.map((trip) => (
-                    <Link
-                      key={trip.slug}
-                      href={`/destinations/${trip.slug}`}
-                      className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 hover:bg-slate-50 transition-colors"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={trip.image}
-                          alt={trip.name}
-                          className="h-11 w-16 rounded-lg object-cover shrink-0"
-                        />
-                        <div className="min-w-0">
-                          <div className="text-[13.5px] font-bold text-slate-900 truncate">
-                            {trip.name}
-                          </div>
-                          <div className="text-xs text-slate-500 truncate">
-                            {trip.area} · {trip.days}{" "}
-                            {trip.days === 1 ? "Day" : "Days"}
-                          </div>
-                        </div>
-                      </div>
-                      <span
-                        className="text-xs font-bold shrink-0"
-                        style={{ color: config.accentColor }}
-                      >
-                        View →
-                      </span>
-                    </Link>
-                  ))}
-                </div>
+            {/* Balanced Display Headline */}
+            <h1 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[38px] tracking-tight leading-[1.1] mb-2.5 drop-shadow-[0_4px_20px_rgba(6,22,43,0.45)]">
+              {activeSlide.headingPrefix}{" "}
+              {activeSlide.headingAccent && (
+                <span className="text-sky-300">{activeSlide.headingAccent}</span>
               )}
+            </h1>
+
+            {/* Compact Inline Stats Line */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] sm:text-xs font-semibold text-sky-100 mb-2">
+              <span className="inline-flex items-center gap-1">
+                <Calendar className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                <span>
+                  {activeSlide.days} {activeSlide.days === 1 ? "Day" : "Days"}
+                </span>
+              </span>
+              <span className="text-white/35">·</span>
+              <span className="inline-flex items-center gap-1">
+                <Gauge className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                <span>{activeSlide.difficulty}</span>
+              </span>
+              <span className="text-white/35">·</span>
+              <span className="inline-flex items-center gap-1 text-amberpeak-500">
+                <Tag className="w-3.5 h-3.5 shrink-0" />
+                <span>{activeSlide.priceLabel}</span>
+              </span>
             </div>
 
-            {/* Duration Dropdown */}
-            <div className="relative md:col-span-3 md:border-l md:border-slate-200">
-              <select
-                value={duration}
-                onChange={(e) => setDuration(e.target.value)}
-                aria-label={config.heroDurationLabel}
-                style={{
-                  appearance: "none",
-                  WebkitAppearance: "none",
-                  MozAppearance: "none",
-                  backgroundImage: "none",
-                }}
-                className="w-full appearance-none bg-transparent px-4 py-3.5 pr-9 text-[15px] font-medium text-slate-700 whitespace-nowrap focus:outline-none cursor-pointer"
+            {/* Concise 1-Line Route Summary */}
+            <p className="text-xs sm:text-[13px] text-sky-100/90 leading-relaxed max-w-md mb-4 line-clamp-2">
+              {activeSlide.summary}
+            </p>
+
+            {/* Two Clear CTAs */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 mb-4">
+              <Link
+                href={routeHref}
+                className="inline-flex items-center justify-center gap-1.5 bg-himalaya-600 hover:bg-himalaya-500 text-white font-bold text-xs px-4.5 py-2 rounded-lg shadow-lg hover:shadow-himalaya-500/30 transition-all"
               >
-                <option value="">{config.heroDurationLabel}</option>
-                <option value="1-5">1 – 5 Days (Short)</option>
-                <option value="6-10">6 – 10 Days (Classic)</option>
-                <option value="11-16">11 – 16 Days (High Passes)</option>
-                <option value="17+">17+ Days (Expeditions)</option>
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-            </div>
+                <span>Explore Route</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
 
-            {/* Price Range Dropdown */}
-            <div className="relative md:col-span-3 md:border-l md:border-slate-200">
-              <select
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-                aria-label={config.heroPriceLabel}
-                style={{
-                  appearance: "none",
-                  WebkitAppearance: "none",
-                  MozAppearance: "none",
-                  backgroundImage: "none",
-                }}
-                className="w-full appearance-none bg-transparent px-4 py-3.5 pr-9 text-[15px] font-medium text-slate-700 whitespace-nowrap focus:outline-none cursor-pointer"
+              <Link
+                href="/destinations"
+                className="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-bold text-xs px-4.5 py-2 rounded-lg transition-all"
               >
-                <option value="">{config.heroPriceLabel}</option>
-                <option value="under-50k">Under Rs. 50,000</option>
-                <option value="50k-150k">Rs. 50k – 150k</option>
-                <option value="150k-300k">Rs. 150k – 300k</option>
-                <option value="300k+">Rs. 300,000+</option>
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <span>Browse All Treks</span>
+              </Link>
             </div>
 
-            {/* Accent Search Button */}
-            <div className="md:col-span-2 md:pl-2">
+            {/* Subtle Local Guide Accreditation Line */}
+            <div className="inline-flex flex-wrap items-center gap-1.5 text-[11px] text-sky-200/85 font-medium">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <span>TAAN &amp; NMA licensed · Kathmandu-based guides</span>
+            </div>
+          </div>
+
+          {/* Right Elevation & Region Callout Card (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col items-stretch lg:items-end justify-end">
+            <div className="w-full max-w-[275px] bg-himalaya-950/80 backdrop-blur-md border border-white/15 rounded-xl overflow-hidden shadow-2xl text-white">
+              <div className="relative h-28 overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={activeSlide.cardImage}
+                  alt={activeSlide.regionName}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-himalaya-950 via-transparent to-black/20" />
+                <span className="absolute top-2 left-2 bg-himalaya-900/85 border border-white/15 text-sky-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  {activeSlide.regionName}
+                </span>
+                <Link
+                  href={regionHref}
+                  aria-label={`Open ${activeSlide.regionName}`}
+                  className="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-himalaya-600 hover:bg-himalaya-500 text-white flex items-center justify-center shadow-md transition-colors"
+                >
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              <div className="p-3">
+                <div className="flex items-center justify-between text-[11px] mb-1">
+                  <span className="text-sky-200/80 font-medium">
+                    Elevation Profile
+                  </span>
+                  <span className="font-extrabold text-amberpeak-500 tabular-nums">
+                    {activeSlide.maxAltitude.toLocaleString("en-US")} m peak
+                  </span>
+                </div>
+
+                {/* Clean Elevation Sparkline SVG */}
+                <svg
+                  className="w-full h-7 overflow-visible my-0.5"
+                  viewBox="0 0 280 36"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 30 L58 24 L112 27 L176 7 L232 22 L276 26"
+                    stroke="#38BDF8"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M4 30 L58 24 L112 27 L176 7 L232 22 L276 26 L276 34 L4 34 Z"
+                    fill="#2563EB"
+                    fillOpacity="0.18"
+                  />
+                  <circle
+                    cx="176"
+                    cy="7"
+                    r="4"
+                    fill="#F59E0B"
+                    stroke="#06162B"
+                    strokeWidth="1.5"
+                  />
+                </svg>
+
+                <div className="flex items-center justify-between text-[10px] text-sky-100/80 font-semibold pt-1 border-t border-white/10">
+                  <span>1,400 m (KTM)</span>
+                  <span className="truncate ml-2">{activeSlide.subElevation}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Slide Indicators (01 / 04) */}
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 pb-5 w-full flex items-center justify-between gap-4 border-t border-white/10 pt-3">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            {slides.map((s, idx) => (
               <button
-                type="submit"
-                className="w-full rounded-lg px-5 py-3.5 text-[13px] font-bold uppercase tracking-wider text-white shadow-sm hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
-                style={{ backgroundColor: config.accentColor }}
-              >
-                <Search className="h-4 w-4" />
-                <span>{config.heroSearchButtonLabel}</span>
-              </button>
-            </div>
-          </form>
-        )}
+                key={`${s.slug || idx}-${idx}`}
+                type="button"
+                onClick={() => setActiveSlideIndex(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  idx === safeIndex
+                    ? "w-7 bg-amberpeak-500"
+                    : "w-2 bg-white/35 hover:bg-white/60"
+                }`}
+              />
+            ))}
+          </div>
+          <span className="text-xs font-display font-bold tracking-wider text-sky-200 tabular-nums">
+            {String(safeIndex + 1).padStart(2, "0")} /{" "}
+            {String(slides.length).padStart(2, "0")}
+          </span>
+        </div>
 
-        {/* Quiet Scroll-Down Cue for Full-Viewport Framing */}
-        {config.headerTransparentOnHero && (
-          <button
-            type="button"
-            onClick={() => {
-              window.scrollTo({
-                top: Math.max(window.innerHeight - 96, 480),
-                behavior: "smooth",
-              });
-            }}
-            aria-label="Scroll to explore trips"
-            className="mt-5 inline-flex flex-col items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-white transition-colors cursor-pointer"
-          >
-            <span>Scroll to explore</span>
-            <ChevronDown className="h-4 w-4 anim-scroll-cue" />
-          </button>
+        {slides.length > 1 && (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => stepSlide(-1)}
+              aria-label="Previous Featured Trek"
+              className="w-8 h-8 rounded-full bg-white/10 hover:bg-himalaya-600 text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => stepSlide(1)}
+              aria-label="Next Featured Trek"
+              className="w-8 h-8 rounded-full bg-white/10 hover:bg-himalaya-600 text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
         )}
       </div>
 

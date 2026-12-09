@@ -47,16 +47,16 @@ export function CompanyPageView({
             </span>
           </nav>
 
-          <div className="space-y-1.5 max-w-3xl">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#b7791f]">
-              <EndlessKnotEmblem className="h-4 w-4" />
+          <div className="space-y-1 max-w-3xl">
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#b7791f]">
+              <EndlessKnotEmblem className="h-3.5 w-3.5" />
               <span>{page.eyebrow || "Company"}</span>
             </p>
-            <h1 className="font-heading text-[26px] sm:text-[34px] font-semibold text-slate-900 tracking-tight leading-tight">
+            <h1 className="font-heading text-[23px] sm:text-[28px] font-semibold text-slate-900 tracking-tight leading-snug">
               {page.title}
             </h1>
             {page.subtitle && (
-              <p className="text-[14.5px] sm:text-[15.5px] text-slate-600 leading-relaxed max-w-2xl">
+              <p className="text-[13.5px] sm:text-[14px] text-slate-600 leading-relaxed max-w-2xl">
                 {page.subtitle}
               </p>
             )}
@@ -65,12 +65,12 @@ export function CompanyPageView({
       </div>
 
       {/* Main Content + Right Company Sidebar */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_272px] gap-7 items-start">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-6 items-start">
           {/* Left Main Content */}
-          <div className="space-y-6 min-w-0">
+          <div className="space-y-5 min-w-0">
             {page.heroImage && (
-              <div className="rounded-[10px] border border-[#e6dfd3] bg-[#faf7f1] overflow-hidden shadow-2xs aspect-[16/9] max-h-[420px] w-full">
+              <div className="rounded-[8px] border border-[#e6dfd3] bg-[#faf7f1] overflow-hidden shadow-2xs aspect-[16/8] max-h-[330px] w-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={page.heroImage}
@@ -81,25 +81,25 @@ export function CompanyPageView({
             )}
 
             {page.content.trim() && (
-              <section className="rounded-[10px] border border-[#e6dfd3] bg-white shadow-2xs overflow-hidden">
+              <section className="rounded-[8px] border border-[#e6dfd3] bg-white shadow-2xs overflow-hidden">
                 <NewariHeritageBorder />
-                <div className="p-6 sm:p-8 space-y-4">
+                <div className="p-5 sm:p-7 space-y-3.5">
                   {renderBlogMarkdown(page.content)}
                 </div>
               </section>
             )}
 
             {page.highlights.length > 0 && (
-              <section className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {page.highlights.map((card, idx) => (
                   <article
                     key={`${card.title}-${idx}`}
                     data-company-highlight="true"
-                    className="rounded-[10px] border border-[#e6dfd3] bg-white shadow-2xs overflow-hidden flex flex-col"
+                    className="rounded-[8px] border border-[#e6dfd3] bg-white shadow-2xs overflow-hidden flex flex-col"
                   >
                     <NewariHeritageBorder />
                     {card.imageUrl && (
-                      <div className="aspect-[4/3] w-full bg-[#faf7f1] border-b border-[#ece5d8] overflow-hidden">
+                      <div className="aspect-[16/10] w-full bg-[#faf7f1] border-b border-[#ece5d8] overflow-hidden">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={card.imageUrl}
@@ -108,17 +108,17 @@ export function CompanyPageView({
                         />
                       </div>
                     )}
-                    <div className="p-5 space-y-2 flex-1">
+                    <div className="p-4 space-y-1.5 flex-1">
                       {card.subtitle && (
-                        <span className="inline-block rounded-[4px] bg-[#faf5e8] border border-[#e5d5b3] px-2.5 py-0.5 text-xs font-semibold text-[#b7791f]">
+                        <span className="inline-block rounded-[4px] bg-[#faf5e8] border border-[#e5d5b3] px-2 py-0.5 text-[11px] font-semibold text-[#b7791f]">
                           {card.subtitle}
                         </span>
                       )}
-                      <h2 className="font-heading text-[16.5px] sm:text-[18px] font-semibold text-slate-900 leading-snug">
+                      <h2 className="font-heading text-[15.5px] sm:text-[16.5px] font-semibold text-slate-900 leading-snug">
                         {card.title}
                       </h2>
                       {card.description && (
-                        <p className="text-[14.5px] text-slate-600 leading-relaxed">
+                        <p className="text-[13.5px] text-slate-600 leading-relaxed">
                           {card.description}
                         </p>
                       )}
@@ -130,25 +130,25 @@ export function CompanyPageView({
           </div>
 
           {/* Right Sticky Company Sub-Navigation Sidebar */}
-          <aside className="space-y-5 lg:sticky lg:top-6">
+          <aside className="space-y-4 lg:sticky lg:top-6">
             {navItems.length > 0 && (
               <nav
                 aria-label="Company sections"
-                className="rounded-[10px] border border-[#e6dfd3] bg-white overflow-hidden shadow-2xs"
+                className="rounded-[8px] border border-[#e6dfd3] bg-white overflow-hidden shadow-2xs"
               >
                 <NewariHeritageBorder />
-                <div className="p-4 space-y-2.5">
-                  <p className="px-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#b7791f]">
+                <div className="p-3.5 space-y-2">
+                  <p className="px-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#b7791f]">
                     Company Directory
                   </p>
-                  <div className="space-y-1">
+                  <div className="space-y-0.5">
                     {navItems.map((item) => {
                       const active = item.slug === page.slug;
                       return (
                         <Link
                           key={item.slug}
                           href={`/company/${encodeURIComponent(item.slug)}`}
-                          className={`flex items-center justify-between gap-2 rounded-[6px] px-3 py-2 text-[14px] transition-colors ${
+                          className={`flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-2 text-[13px] transition-colors ${
                             active
                               ? "bg-[#eef5fb] border border-[#d6e4f0] text-[#0f4c81] font-semibold"
                               : "text-slate-700 hover:bg-[#faf7f1] hover:text-[#0f4c81] font-medium"
@@ -156,7 +156,7 @@ export function CompanyPageView({
                         >
                           <span className="truncate">{item.navLabel}</span>
                           <ChevronRight
-                            className={`h-4 w-4 shrink-0 ${
+                            className={`h-3.5 w-3.5 shrink-0 ${
                               active ? "text-[#0f4c81]" : "text-slate-400"
                             }`}
                           />
@@ -168,29 +168,29 @@ export function CompanyPageView({
               </nav>
             )}
 
-            <div className="rounded-[10px] border border-[#d6e4f0] bg-white p-5 shadow-2xs space-y-3">
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#0f4c81]">
-                <Compass className="h-4 w-4 text-[#b7791f]" />
+            <div className="rounded-[8px] border border-[#d6e4f0] bg-white p-4 shadow-2xs space-y-2.5">
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#0f4c81]">
+                <Compass className="h-3.5 w-3.5 text-[#b7791f]" />
                 <span>Need Assistance?</span>
               </p>
-              <p className="text-[14px] text-slate-600 leading-relaxed">
+              <p className="text-[13px] text-slate-600 leading-relaxed">
                 Questions about custom Himalayan itineraries, permits, or
                 payments? Reach our Kathmandu team directly.
               </p>
               <div className="flex flex-col gap-2 pt-0.5">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-[6px] bg-[#0f4c81] px-4 py-2 text-[13.5px] font-semibold text-white hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-[6px] bg-[#0f4c81] px-3.5 py-2 text-[12.5px] font-semibold text-white hover:opacity-90 transition-opacity"
                 >
-                  <Phone className="h-4 w-4" />
+                  <Phone className="h-3.5 w-3.5" />
                   <span>Contact Our Team</span>
                 </Link>
                 <Link
                   href="/destinations"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-[6px] border border-[#e6dfd3] bg-[#faf7f1] px-4 py-2 text-[13.5px] font-semibold text-slate-700 hover:border-[#0f4c81]/40 transition-colors"
+                  className="inline-flex items-center justify-center gap-1 rounded-[6px] border border-[#e6dfd3] bg-[#faf7f1] px-3.5 py-2 text-[12.5px] font-semibold text-slate-700 hover:border-[#0f4c81]/40 transition-colors"
                 >
                   <span>Browse Treks</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>

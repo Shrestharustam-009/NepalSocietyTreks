@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -24,17 +24,17 @@ import {
 } from "@/lib/seo";
 import { Suspense } from "react";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const outfit = Outfit({
+const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -114,9 +114,9 @@ export default async function RootLayout({
       lang={settings.defaultLanguage}
       data-scroll-behavior="smooth"
       style={brandVars}
-      className={`${plusJakarta.variable} ${outfit.variable} scroll-smooth`}
+      className={`${inter.variable} ${plusJakarta.variable} scroll-smooth`}
     >
-      <body className="bg-white font-sans text-[#1c1917] antialiased selection:bg-[var(--brand-primary)]/15 selection:text-[var(--brand-primary)] min-h-screen flex flex-col">
+      <body className="bg-white font-sans text-[#0F172A] antialiased selection:bg-[#1D4ED8] selection:text-white min-h-screen flex flex-col">
         <JsonLd data={buildOrganizationJsonLd(settings)} />
         <JsonLd data={buildWebSiteJsonLd(settings)} />
         <Suspense fallback={null}>

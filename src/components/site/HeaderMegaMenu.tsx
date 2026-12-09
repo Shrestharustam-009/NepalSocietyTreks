@@ -159,12 +159,12 @@ export default function HeaderMegaMenu({
   return (
     <div
       data-mega-menu={activeMenu}
-      className="overflow-hidden rounded-[14px] border border-[#e6e2d8] bg-white shadow-[0_20px_46px_rgba(15,23,42,0.14)] grid grid-cols-[204px_minmax(0,1fr)_236px] min-h-[272px]"
+      className="overflow-hidden rounded-[14px] border border-[#e6e2d8] bg-white shadow-[0_20px_46px_rgba(15,23,42,0.14)] grid grid-cols-[224px_minmax(0,1fr)_272px] min-h-[312px]"
     >
       {/* Left Navigation Rail */}
-      <div className="bg-[#faf9f6] border-r border-[#ece8df] p-3 flex flex-col justify-between">
+      <div className="bg-[#faf9f6] border-r border-[#ece8df] p-3.5 flex flex-col justify-between">
         <div>
-          <p className="px-2.5 pb-1.5 text-[10.5px] font-medium text-slate-500">
+          <p className="px-2.5 pb-2 text-[11px] font-medium text-slate-500">
             {isRegions ? "Nepal regions" : "Activities"}
           </p>
           <div className="space-y-0.5">
@@ -179,7 +179,7 @@ export default function HeaderMegaMenu({
                   onFocus={() => handleTabHover(tab.id)}
                   data-mega-tab={tab.id}
                   data-active={isSelected ? "true" : "false"}
-                  className={`flex items-center justify-between gap-2 rounded-[8px] px-2.5 ${railItemPad} text-[11.5px] transition-all duration-150 ${
+                  className={`flex items-center justify-between gap-2 rounded-[8px] px-3 ${railItemPad} text-[12.5px] transition-all duration-150 ${
                     isSelected
                       ? "bg-white border border-[#e5e0d5] shadow-[0_1px_2px_rgba(15,23,42,0.05)] text-slate-900 font-semibold"
                       : "border border-transparent text-slate-700 hover:bg-white/60 hover:text-slate-900 font-medium"
@@ -196,7 +196,7 @@ export default function HeaderMegaMenu({
                     <span className="truncate">{tab.label}</span>
                   </span>
                   <span
-                    className={`text-[10.5px] tabular-nums shrink-0 ${
+                    className={`text-[11px] tabular-nums shrink-0 ${
                       isSelected ? "text-slate-700 font-medium" : "text-slate-400"
                     }`}
                   >
@@ -209,9 +209,9 @@ export default function HeaderMegaMenu({
         </div>
 
         {/* Bottom Cross-Links ("Also explore") */}
-        <div className="mt-2.5 pt-2.5 border-t border-[#e8e4db] px-2.5 space-y-1">
-          <p className="text-[10px] font-medium text-slate-400">Also explore</p>
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-medium text-slate-700">
+        <div className="mt-3 pt-2.5 border-t border-[#e8e4db] px-2.5 space-y-1">
+          <p className="text-[10.5px] font-medium text-slate-400">Also explore</p>
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px] font-medium text-slate-700">
             {otherCountries.map((country) => (
               <span
                 key={country.slug}
@@ -241,30 +241,30 @@ export default function HeaderMegaMenu({
       </div>
 
       {/* Center Routes List */}
-      <div className="bg-white px-5 py-4 flex flex-col justify-between min-w-0">
+      <div className="bg-white px-6 py-5 flex flex-col justify-between min-w-0">
         <div>
-          <div className="flex items-start justify-between gap-3 border-b border-[#f0ede6] pb-2.5">
+          <div className="flex items-start justify-between gap-3 border-b border-[#f0ede6] pb-3">
             <div className="min-w-0">
-              <h3 className="font-heading text-[14.5px] font-bold text-slate-900 tracking-tight leading-snug truncate">
+              <h3 className="font-heading text-[16px] font-bold text-slate-900 tracking-tight leading-snug truncate">
                 {activeTab.label}
               </h3>
-              <p className="mt-0.5 text-[11px] text-slate-500 line-clamp-1">
+              <p className="mt-0.5 text-[12px] text-slate-500 line-clamp-1">
                 {activeTab.subtitle}
               </p>
             </div>
             <Link
               href={activeTab.href}
               onClick={onClose}
-              className="inline-flex items-center gap-1 text-[11.5px] font-semibold whitespace-nowrap shrink-0 hover:opacity-80 transition-opacity pt-0.5"
+              className="inline-flex items-center gap-1 text-[12.5px] font-semibold whitespace-nowrap shrink-0 hover:opacity-80 transition-opacity pt-0.5"
               style={{ color: primaryColor }}
             >
               <span>{activeTab.exploreLabel}</span>
-              <ArrowRight className="h-3 w-3" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
           {displayTrips.length > 0 ? (
-            <div className="grid grid-cols-2 gap-x-5 gap-y-0.5 pt-3">
+            <div className="grid grid-cols-2 gap-x-7 gap-y-1 pt-3.5">
               {displayTrips.map((trip) => {
                 const isPreviewed = previewTrip?.slug === trip.slug;
                 return (
@@ -274,14 +274,14 @@ export default function HeaderMegaMenu({
                     onClick={onClose}
                     onMouseEnter={() => setHoveredTripSlug(trip.slug)}
                     onFocus={() => setHoveredTripSlug(trip.slug)}
-                    className={`group flex items-center justify-between gap-2.5 rounded-[6px] px-2 py-1.5 transition-colors ${
+                    className={`group flex items-center justify-between gap-3 rounded-[8px] px-2.5 py-2 transition-colors ${
                       isPreviewed ? "bg-[#faf8f4]" : "hover:bg-[#faf8f4]"
                     }`}
                   >
-                    <span className="truncate text-[12px] font-medium text-slate-800 group-hover:text-[var(--brand-primary)] transition-colors">
+                    <span className="truncate text-[13px] font-medium text-slate-800 group-hover:text-[var(--brand-primary)] transition-colors">
                       {trip.name}
                     </span>
-                    <span className="text-[10.5px] text-slate-400 tabular-nums shrink-0">
+                    <span className="text-[11px] text-slate-400 tabular-nums shrink-0">
                       {trip.days}d
                       {trip.maxAltitude > 0
                         ? ` · ${trip.maxAltitude.toLocaleString()}m`
@@ -292,7 +292,7 @@ export default function HeaderMegaMenu({
               })}
             </div>
           ) : (
-            <div className="py-8 text-center text-[12px] text-slate-500">
+            <div className="py-8 text-center text-[12.5px] text-slate-500">
               No published trips matched yet.{" "}
               <Link
                 href={activeTab.href}
@@ -307,26 +307,26 @@ export default function HeaderMegaMenu({
         </div>
 
         {/* Center Bottom Strip */}
-        <div className="mt-3 pt-2.5 border-t border-[#f0ede6] flex items-center justify-between gap-3">
-          <span className="text-[11px] text-slate-500 truncate">
+        <div className="mt-4 pt-3 border-t border-[#f0ede6] flex items-center justify-between gap-3">
+          <span className="text-[11.5px] text-slate-500 truncate">
             Private &amp; small-group departures from Kathmandu
           </span>
           <Link
             href={isRegions ? "/destinations/country/nepal" : "/destinations"}
             onClick={onClose}
-            className="inline-flex items-center gap-1 text-[11.5px] font-semibold whitespace-nowrap shrink-0 hover:opacity-80 transition-opacity"
+            className="inline-flex items-center gap-1 text-[12px] font-semibold whitespace-nowrap shrink-0 hover:opacity-80 transition-opacity"
             style={{ color: primaryColor }}
           >
             <span>
               {isRegions ? "Compare all Nepal routes" : "Explore all packages"}
             </span>
-            <ArrowRight className="h-3 w-3" />
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
 
       {/* Right Featured Preview Card */}
-      <div className="bg-[#faf9f6] border-l border-[#ece8df] p-3 flex flex-col">
+      <div className="bg-[#faf9f6] border-l border-[#ece8df] p-3.5 flex flex-col">
         {previewTrip ? (
           <Link
             href={`/destinations/${previewTrip.slug}`}
@@ -334,7 +334,7 @@ export default function HeaderMegaMenu({
             data-mega-preview={previewTrip.slug}
             className="group rounded-[10px] border border-[#e8e4db] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.04)] overflow-hidden flex flex-col h-full hover:border-[#d5cfc2] transition-colors"
           >
-            <div className="h-[124px] w-full shrink-0 overflow-hidden bg-[#f3efe7]">
+            <div className="h-[144px] w-full shrink-0 overflow-hidden bg-[#f3efe7]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={previewTrip.image || activeTab.fallbackImage}

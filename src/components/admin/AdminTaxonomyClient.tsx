@@ -1,26 +1,47 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   ArrowUpRight,
+  Bold,
+  BookOpen,
   Check,
+  Columns2,
   Edit3,
   Eye,
   EyeOff,
   Globe2,
+  Heading2,
+  Heading3,
+  ImagePlus,
+  Italic,
   Layers,
+  Link2,
+  List,
+  ListOrdered,
   Loader2,
   Lock,
   MapPin,
+  Minus,
+  PenLine,
   Plus,
+  Quote,
+  Save,
+  Sparkles,
   Trash2,
+  Upload,
   X,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth/client";
 import { HERO_IMAGE_PRESETS, slugifyClient } from "@/lib/admin-presets";
+import {
+  countWords,
+  estimateReadingTimeMin,
+  renderBlogMarkdown,
+} from "@/lib/blog-markdown";
 import type {
   AdminCategoryWithCounts,
   AdminCountryWithCounts,
@@ -29,12 +50,15 @@ import type {
 import AdminShell, { type AdminIdentityDTO } from "./AdminShell";
 
 export type TabKey = "countries" | "categories" | "regions";
+type GuideComposerMode = "write" | "split" | "preview";
 
 interface TaxonomyFormState {
   id: string | null;
   name: string;
   slug: string;
   blurb: string;
+  guideTitle: string;
+  guideContent: string;
   heroImage: string;
   sortOrder: string;
   isActive: boolean;
@@ -48,12 +72,64 @@ function makeEmptyForm(defaultCountryId: string): TaxonomyFormState {
     name: "",
     slug: "",
     blurb: "",
+    guideTitle: "",
+    guideContent: "",
     heroImage: "/images/trips/everest.jpg",
     sortOrder: "0",
     isActive: true,
     groupByRegion: false,
     countryId: defaultCountryId,
   };
+}
+
+function buildRegionGuideTemplate(regionName: string): string {
+  const label = regionName.trim() || "this Region";
+  return `# ${label}: Complete Travel & Trekking Guide
+
+Discover the dramatic trails, mountain villages, and high-altitude landscapes of ${label} with **Nepal Society Treks**.
+
+## 1. Geography and Overview
+
+Write an engaging introduction to ${label}, highlighting its location, altitude range, rivers, glaciers, and local mountain heritage.
+
+## 2. Major Highlights & Attractions
+
+### Iconic Viewpoints & Valleys
+
+Describe the signature viewpoints, glacial lakes, suspension bridges, and alpine passes trekkers experience along the trail.
+
+### Local Culture & Monasteries
+
+Share insights into the indigenous communities, historic monasteries, teahouse hospitality, and mountain traditions.
+
+## 3. Best Time to Visit
+
+### Spring (March–May)
+
+- Stable morning skies and blooming rhododendron forests
+- Comfortable daytime trekking temperatures
+
+### Autumn (September–November)
+
+- Crystal-clear post-monsoon mountain visibility
+- Vibrant local festivals and dry trail conditions
+
+## 4. Permits, Acclimatization & Trail Logistics
+
+- Required national park or conservation area permits arranged in Kathmandu
+- Gradual altitude gain with scheduled acclimatization days
+- Licensed native guides, pulse-oximeter safety checks, and teahouse stays
+
+## 5. Frequently Asked Questions
+
+### 1. Do I need prior trekking experience for ${label}?
+
+Moderate fitness and gradual acclimatization make many trails in ${label} achievable for well-prepared trekkers, while high-pass circuits reward prior multi-day hiking experience.
+
+### 2. Can my itinerary in ${label} be customized?
+
+Yes. Every departure with **Nepal Society Treks** can be tailored to your walking pace, dates, lodge comfort, and private group preferences.
+`;
 }
 
 export default function AdminTaxonomyClient({
@@ -89,6 +165,15 @@ export default function AdminTaxonomyClient({
     type: "ok" | "err";
     text: string;
   } | null>(null);
+  const [guideComposerMode, setGuideComposerMode] =
+    useState<GuideComposerMode>("split");
+  const [uploadingHero, setUploadingHero] = useState(false);
+  const [uploadingGuideImage, setUploadingGuideImage] = useState(false);
+
+  const guideTextareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const heroUploadRef = useRef<HTMLInputElement | null>(null);
+  const guideImageUploadRef = useRef<HTMLInputElement | null>(null);
+  const guideEditorSectionRef = useRef<HTMLElement | null>(null);
 
   // Country password-verified delete modal state
   const [deleteCountryTarget, setDeleteCountryTarget] =
@@ -133,6 +218,8 @@ export default function AdminTaxonomyClient({
       name: c.name,
       slug: c.slug,
       blurb: c.blurb,
+      guideTitle: "",
+      guideContent: "",
       heroImage: c.heroImage,
       sortOrder: String(c.sortOrder),
       isActive: c.isActive,
@@ -150,6 +237,8 @@ export default function AdminTaxonomyClient({
       name: cat.name,
       slug: cat.slug,
       blurb: cat.blurb,
+      guideTitle: "",
+      guideContent: "",
       heroImage: cat.heroImage,
       sortOrder: String(cat.sortOrder),
       isActive: cat.isActive,
@@ -160,13 +249,15 @@ export default function AdminTaxonomyClient({
     setStatusMsg(null);
   }
 
-  function startEditRegion(r: AdminRegionWithCounts) {
+  function startEditRegion(r: AdminRegionWithCounts, scrollToGuide = false) {
     setTab("regions");
     setForm({
       id: r.id,
       name: r.name,
       slug: r.slug,
       blurb: r.blurb,
+      guideTitle: r.guideTitle || "",
+      guideContent: r.guideContent || "",
       heroImage: r.heroImage,
       sortOrder: String(r.sortOrder),
       isActive: r.isActive,
@@ -175,6 +266,129 @@ export default function AdminTaxonomyClient({
     });
     setSlugTouched(true);
     setStatusMsg(null);
+    if (scrollToGuide) {
+      setTimeout(() => {
+        guideEditorSectionRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }, 60);
+    }
+  }
+
+  function insertGuideMarkdown(
+    before: string,
+    after = "",
+    placeholder = "text",
+    lineStart = false
+  ) {
+    const ta = guideTextareaRef.current;
+    const current = form.guideContent;
+    if (!ta) {
+      setForm((prev) => ({
+        ...prev,
+        guideContent: `${prev.guideContent}${prev.guideContent ? "\n" : ""}${before}${placeholder}${after}`,
+      }));
+      return;
+    }
+
+    const start = ta.selectionStart ?? current.length;
+    const end = ta.selectionEnd ?? current.length;
+    const selected = current.slice(start, end) || placeholder;
+
+    let prefixPad = "";
+    if (lineStart && start > 0 && current[start - 1] !== "\n") {
+      prefixPad = "\n\n";
+    }
+
+    const insertion = `${prefixPad}${before}${selected}${after}`;
+    const nextValue =
+      current.slice(0, start) + insertion + current.slice(end);
+    setForm((prev) => ({ ...prev, guideContent: nextValue }));
+
+    requestAnimationFrame(() => {
+      ta.focus();
+      const cursorPos = start + prefixPad.length + before.length;
+      ta.setSelectionRange(cursorPos, cursorPos + selected.length);
+    });
+  }
+
+  async function uploadAdminImage(file: File, folder: string): Promise<string> {
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("folder", folder);
+    const res = await authFetch("/api/admin/upload", {
+      method: "POST",
+      body: fd,
+    });
+    const json = (await res.json()) as {
+      ok?: boolean;
+      url?: string;
+      error?: string;
+    };
+    if (!res.ok || !json.ok || !json.url) {
+      throw new Error(json.error || "Image upload failed");
+    }
+    return json.url;
+  }
+
+  async function handleHeroUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !canWrite) return;
+    setUploadingHero(true);
+    setStatusMsg(null);
+    try {
+      const url = await uploadAdminImage(
+        file,
+        tab === "regions" ? "regions" : "trips"
+      );
+      setForm((prev) => ({ ...prev, heroImage: url }));
+      setStatusMsg({
+        type: "ok",
+        text: "Banner image uploaded. Click Save to publish changes.",
+      });
+    } catch (err) {
+      setStatusMsg({
+        type: "err",
+        text: err instanceof Error ? err.message : "Unable to upload image.",
+      });
+    } finally {
+      setUploadingHero(false);
+    }
+  }
+
+  async function handleGuideImageUpload(
+    e: React.ChangeEvent<HTMLInputElement>
+  ) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !canWrite) return;
+    setUploadingGuideImage(true);
+    setStatusMsg(null);
+    try {
+      const url = await uploadAdminImage(file, "regions");
+      const caption =
+        file.name
+          .replace(/\.[^.]+$/, "")
+          .replace(/[-_]+/g, " ")
+          .trim() || `${form.name || "Region"} trail view`;
+      insertGuideMarkdown(`![${caption}](${url})\n\n`, "", "", true);
+      setStatusMsg({
+        type: "ok",
+        text: "Image uploaded and inserted into the Regional Trail Guide.",
+      });
+    } catch (err) {
+      setStatusMsg({
+        type: "err",
+        text:
+          err instanceof Error
+            ? err.message
+            : "Unable to upload guide image.",
+      });
+    } finally {
+      setUploadingGuideImage(false);
+    }
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -207,6 +421,8 @@ export default function AdminTaxonomyClient({
       payload.groupByRegion = form.groupByRegion;
     } else if (tab === "regions") {
       payload.countryId = form.countryId;
+      payload.guideTitle = form.guideTitle.trim();
+      payload.guideContent = form.guideContent;
     }
 
     try {
@@ -224,12 +440,14 @@ export default function AdminTaxonomyClient({
       }
 
       await reloadTaxonomy();
-      resetForm();
+      if (!(tab === "regions" && isEdit)) {
+        resetForm();
+      }
       setStatusMsg({
         type: "ok",
         text: isEdit
-          ? "Updated cleanly and refreshed live site menu."
-          : "Created and published to the live site menu.",
+          ? "Updated cleanly and refreshed live site."
+          : "Created and published to the live site.",
       });
     } catch {
       setStatusMsg({ type: "err", text: "Network error saving entry." });
@@ -583,9 +801,31 @@ export default function AdminTaxonomyClient({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                  Banner Image Path / URL
-                </label>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
+                    Banner Image Path / URL
+                  </label>
+                  <button
+                    type="button"
+                    disabled={uploadingHero}
+                    onClick={() => heroUploadRef.current?.click()}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-[#104b87] cursor-pointer disabled:opacity-60"
+                  >
+                    {uploadingHero ? (
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                    ) : (
+                      <Upload className="h-3 w-3" />
+                    )}
+                    <span>{uploadingHero ? "Uploading..." : "Upload Image"}</span>
+                  </button>
+                  <input
+                    ref={heroUploadRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={handleHeroUpload}
+                    className="hidden"
+                  />
+                </div>
                 <input
                   type="text"
                   required
@@ -885,80 +1125,415 @@ export default function AdminTaxonomyClient({
                   ))}
 
                 {tab === "regions" &&
-                  regions.map((reg) => (
-                    <tr key={reg.id} className="hover:bg-slate-50/70">
-                      <td className="py-3.5 pr-3">
-                        <div className="flex items-center gap-3">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={reg.heroImage}
-                            alt={reg.name}
-                            className="h-10 w-14 rounded-[8px] object-cover border border-slate-200 shrink-0"
-                          />
-                          <p className="font-semibold text-[#1c1917]">
-                            {reg.name}
-                          </p>
-                        </div>
-                      </td>
-                      <td className="py-3.5 pr-3 font-mono text-xs text-[#104b87]">
-                        {reg.slug}
-                      </td>
-                      <td className="py-3.5 pr-3 text-sm text-[#57534d]">
-                        {reg.countryName}
-                      </td>
-                      <td className="py-3.5 pr-3 font-medium text-[#57534d] tabular-nums">
-                        {reg.sortOrder}
-                      </td>
-                      <td className="py-3.5 pr-3 text-xs font-medium text-[#57534d] tabular-nums whitespace-nowrap">
-                        {reg.tripCount} trips
-                      </td>
-                      <td className="py-3.5 pr-3">
-                        <button
-                          type="button"
-                          disabled={!canWrite || busyId === reg.id}
-                          onClick={() =>
-                            handleToggleActive("regions", reg.id, reg.isActive)
-                          }
-                          className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer disabled:opacity-60 ${
-                            reg.isActive
-                              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                              : "border-slate-200 bg-slate-100 text-slate-500"
-                          }`}
-                        >
-                          {reg.isActive ? "ACTIVE" : "HIDDEN"}
-                        </button>
-                      </td>
-                      <td className="py-3.5 text-right whitespace-nowrap">
-                        {canWrite && (
-                          <div className="inline-flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => startEditRegion(reg)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1c1917] hover:border-[#104b87] hover:text-[#104b87] cursor-pointer"
-                            >
-                              <Edit3 className="h-3.5 w-3.5" />
-                              <span>Edit</span>
-                            </button>
-                            <button
-                              type="button"
-                              disabled={busyId === reg.id}
-                              onClick={() =>
-                                handleDelete("regions", reg.id, reg.name)
-                              }
-                              className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-white px-2.5 py-1.5 text-xs text-rose-600 hover:bg-rose-50 cursor-pointer disabled:opacity-50"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </button>
+                  regions.map((reg) => {
+                    const guideWords = countWords(reg.guideContent || "");
+                    return (
+                      <tr key={reg.id} className="hover:bg-slate-50/70">
+                        <td className="py-3.5 pr-3">
+                          <div className="flex items-center gap-3">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={reg.heroImage}
+                              alt={reg.name}
+                              className="h-10 w-14 rounded-[8px] object-cover border border-slate-200 shrink-0"
+                            />
+                            <div>
+                              <p className="font-semibold text-[#1c1917]">
+                                {reg.name}
+                              </p>
+                              <span
+                                className={`inline-flex items-center gap-1 text-[11px] font-medium ${
+                                  guideWords > 0
+                                    ? "text-[#104b87]"
+                                    : "text-slate-400"
+                                }`}
+                              >
+                                <BookOpen className="h-3 w-3" />
+                                <span>
+                                  {guideWords > 0
+                                    ? `Trail Guide · ${guideWords.toLocaleString()} words`
+                                    : "No trail guide yet"}
+                                </span>
+                              </span>
+                            </div>
                           </div>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
+                        </td>
+                        <td className="py-3.5 pr-3 font-mono text-xs text-[#104b87]">
+                          {reg.slug}
+                        </td>
+                        <td className="py-3.5 pr-3 text-sm text-[#57534d]">
+                          {reg.countryName}
+                        </td>
+                        <td className="py-3.5 pr-3 font-medium text-[#57534d] tabular-nums">
+                          {reg.sortOrder}
+                        </td>
+                        <td className="py-3.5 pr-3 text-xs font-medium text-[#57534d] tabular-nums whitespace-nowrap">
+                          {reg.tripCount} trips
+                        </td>
+                        <td className="py-3.5 pr-3">
+                          <button
+                            type="button"
+                            disabled={!canWrite || busyId === reg.id}
+                            onClick={() =>
+                              handleToggleActive("regions", reg.id, reg.isActive)
+                            }
+                            className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer disabled:opacity-60 ${
+                              reg.isActive
+                                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                                : "border-slate-200 bg-slate-100 text-slate-500"
+                            }`}
+                          >
+                            {reg.isActive ? "ACTIVE" : "HIDDEN"}
+                          </button>
+                        </td>
+                        <td className="py-3.5 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1.5">
+                            <Link
+                              href={`/destinations/region/${encodeURIComponent(
+                                reg.slug
+                              )}`}
+                              target="_blank"
+                              aria-label={`View ${reg.name} live page`}
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-600 hover:border-[#104b87] hover:text-[#104b87]"
+                            >
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </Link>
+                            {canWrite && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => startEditRegion(reg, true)}
+                                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1c1917] hover:border-[#104b87] hover:text-[#104b87] cursor-pointer"
+                                >
+                                  <Edit3 className="h-3.5 w-3.5" />
+                                  <span>Edit &amp; Guide</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={busyId === reg.id}
+                                  onClick={() =>
+                                    handleDelete("regions", reg.id, reg.name)
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-white px-2.5 py-1.5 text-xs text-rose-600 hover:bg-rose-50 cursor-pointer disabled:opacity-50"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
               </tbody>
             </table>
           </div>
         </section>
       </div>
+
+      {/* Full-Width Blog-Style Regional Trail Guide Editor (Regions Tab) */}
+      {tab === "regions" && canWrite && (
+        <section
+          ref={guideEditorSectionRef}
+          data-region-guide-editor="true"
+          className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="space-y-0.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#104b87]">
+                  <BookOpen className="h-3.5 w-3.5" />
+                  <span>Regional Trail Guide</span>
+                </span>
+                <span className="text-xs font-semibold text-slate-500">
+                  {form.id
+                    ? `Editing: ${form.name || "Selected Region"}`
+                    : form.name
+                    ? `New Region Draft: ${form.name}`
+                    : "Select a region above (Edit & Guide) or create a new region"}
+                </span>
+              </div>
+              <h2 className="font-heading font-bold text-xl text-[#1c1917]">
+                Blog-Style Region Page Article &amp; Images
+              </h2>
+              <p className="text-xs text-[#57534d]">
+                Displays directly below the trip cards and above the footer on the region page. Supports headings, bullet lists, FAQs, links, and uploaded images.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {form.slug && form.id && (
+                <Link
+                  href={`/destinations/region/${encodeURIComponent(form.slug)}`}
+                  target="_blank"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-[#104b87] hover:text-[#104b87]"
+                >
+                  <span>View Live Page</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              )}
+
+              {/* Write / Split / Preview Switcher */}
+              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs">
+                {(
+                  [
+                    { key: "write", label: "Write", Icon: PenLine },
+                    { key: "split", label: "Split", Icon: Columns2 },
+                    { key: "preview", label: "Preview", Icon: Eye },
+                  ] as const
+                ).map(({ key, label, Icon }) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setGuideComposerMode(key)}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold transition-colors cursor-pointer ${
+                      guideComposerMode === key
+                        ? "bg-white text-[#104b87] shadow-2xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    <span>{label}</span>
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                disabled={saving || !form.name.trim()}
+                onClick={(e) => {
+                  void handleSubmit(e as unknown as React.FormEvent);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#f05e25] hover:bg-[#d94e18] px-4 py-2 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer shadow-xs transition-colors"
+              >
+                <Save className="h-3.5 w-3.5" />
+                <span>{saving ? "Saving..." : "Save Region & Guide"}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Guide Section Title */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            <div className="md:col-span-8">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                Guide Card Heading (Optional)
+              </label>
+              <input
+                type="text"
+                placeholder={
+                  form.name
+                    ? `Complete ${form.name} Overview`
+                    : "e.g. Complete Everest Region Overview"
+                }
+                value={form.guideTitle}
+                onChange={(e) =>
+                  setForm((prev) => ({ ...prev, guideTitle: e.target.value }))
+                }
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#104b87] focus:outline-none focus:ring-2 focus:ring-[#104b87]/15"
+              />
+            </div>
+
+            <div className="md:col-span-4 flex items-center justify-between md:justify-end gap-2">
+              {!form.guideContent.trim() && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setForm((prev) => ({
+                      ...prev,
+                      guideTitle:
+                        prev.guideTitle ||
+                        `Complete ${prev.name || "Region"} Overview`,
+                      guideContent: buildRegionGuideTemplate(prev.name),
+                    }))
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-[#104b87] hover:bg-blue-100 cursor-pointer transition-colors"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Insert Starter Guide</span>
+                </button>
+              )}
+              <span className="text-xs font-mono text-slate-500 tabular-nums">
+                {countWords(form.guideContent).toLocaleString()} words ·{" "}
+                {estimateReadingTimeMin(form.guideContent)} min read
+              </span>
+            </div>
+          </div>
+
+          {/* Blog-Style Formatting & Image Upload Toolbar */}
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-[#f8fafc] p-2">
+            <button
+              type="button"
+              title="Section Heading (H2)"
+              onClick={() =>
+                insertGuideMarkdown("## ", "", "Section Heading", true)
+              }
+              className="inline-flex items-center gap-1 rounded-lg border border-transparent hover:border-slate-200 hover:bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 cursor-pointer"
+            >
+              <Heading2 className="h-3.5 w-3.5" />
+              <span>H2</span>
+            </button>
+            <button
+              type="button"
+              title="Subheading / FAQ Question (H3)"
+              onClick={() =>
+                insertGuideMarkdown("### ", "", "Subheading or Question", true)
+              }
+              className="inline-flex items-center gap-1 rounded-lg border border-transparent hover:border-slate-200 hover:bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 cursor-pointer"
+            >
+              <Heading3 className="h-3.5 w-3.5" />
+              <span>H3</span>
+            </button>
+            <button
+              type="button"
+              title="Bold"
+              onClick={() => insertGuideMarkdown("**", "**", "bold text")}
+              className="rounded-lg border border-transparent hover:border-slate-200 hover:bg-white p-1.5 text-slate-700 cursor-pointer"
+            >
+              <Bold className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              title="Italic"
+              onClick={() => insertGuideMarkdown("*", "*", "italic text")}
+              className="rounded-lg border border-transparent hover:border-slate-200 hover:bg-white p-1.5 text-slate-700 cursor-pointer"
+            >
+              <Italic className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              title="Bulleted List"
+              onClick={() => insertGuideMarkdown("- ", "", "List item", true)}
+              className="rounded-lg border border-transparent hover:border-slate-200 hover:bg-white p-1.5 text-slate-700 cursor-pointer"
+            >
+              <List className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              title="Numbered List"
+              onClick={() => insertGuideMarkdown("1. ", "", "First item", true)}
+              className="rounded-lg border border-transparent hover:border-slate-200 hover:bg-white p-1.5 text-slate-700 cursor-pointer"
+            >
+              <ListOrdered className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              title="Blockquote"
+              onClick={() =>
+                insertGuideMarkdown("> ", "", "Highlighted trail note", true)
+              }
+              className="rounded-lg border border-transparent hover:border-slate-200 hover:bg-white p-1.5 text-slate-700 cursor-pointer"
+            >
+              <Quote className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              title="Insert Link"
+              onClick={() =>
+                insertGuideMarkdown("[", "](/destinations)", "link label")
+              }
+              className="rounded-lg border border-transparent hover:border-slate-200 hover:bg-white p-1.5 text-slate-700 cursor-pointer"
+            >
+              <Link2 className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              title="Horizontal Divider"
+              onClick={() => insertGuideMarkdown("---\n\n", "", "", true)}
+              className="rounded-lg border border-transparent hover:border-slate-200 hover:bg-white p-1.5 text-slate-700 cursor-pointer"
+            >
+              <Minus className="h-3.5 w-3.5" />
+            </button>
+
+            <span className="mx-1 h-4 w-px bg-slate-300" />
+
+            <button
+              type="button"
+              disabled={uploadingGuideImage}
+              onClick={() => guideImageUploadRef.current?.click()}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 text-xs font-semibold text-[#104b87] cursor-pointer disabled:opacity-60 transition-colors"
+            >
+              {uploadingGuideImage ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <ImagePlus className="h-3.5 w-3.5" />
+              )}
+              <span>
+                {uploadingGuideImage
+                  ? "Uploading Image..."
+                  : "Upload & Insert Image"}
+              </span>
+            </button>
+            <input
+              ref={guideImageUploadRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={handleGuideImageUpload}
+              className="hidden"
+            />
+          </div>
+
+          {/* Composer & Live Preview Panes */}
+          <div
+            className={
+              guideComposerMode === "split"
+                ? "grid grid-cols-1 lg:grid-cols-2 gap-5"
+                : "block"
+            }
+          >
+            {(guideComposerMode === "write" ||
+              guideComposerMode === "split") && (
+              <div>
+                <textarea
+                  ref={guideTextareaRef}
+                  rows={18}
+                  placeholder={`Write the full regional travel & trekking guide here...\n\nUse ## for numbered section headings, ### for subheadings & FAQ questions, - for bullet lists, and click "Upload & Insert Image" to embed photos directly in the article.`}
+                  value={form.guideContent}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      guideContent: e.target.value,
+                    }))
+                  }
+                  className="w-full min-h-[380px] rounded-xl border border-slate-300 bg-white p-4 font-mono text-[13px] leading-relaxed text-[#1c1917] placeholder:text-slate-400 focus:border-[#104b87] focus:outline-none focus:ring-2 focus:ring-[#104b87]/15"
+                />
+              </div>
+            )}
+
+            {(guideComposerMode === "preview" ||
+              guideComposerMode === "split") && (
+              <div className="min-h-[380px] max-h-[540px] overflow-y-auto rounded-xl border border-slate-200 bg-[#f8fafc] p-5 sm:p-6">
+                {form.guideContent.trim() ? (
+                  <div className="rounded-xl border border-stone-200/90 bg-white p-5 sm:p-6 shadow-2xs">
+                    <div className="mb-4 pb-3 border-b border-stone-200/80">
+                      <p className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#104b87]">
+                        <BookOpen className="h-3 w-3" />
+                        <span>Regional Trail Guide</span>
+                      </p>
+                      <h3 className="font-heading font-bold text-xl text-slate-900 mt-1">
+                        {form.guideTitle.trim() ||
+                          `Complete ${form.name || "Region"} Overview`}
+                      </h3>
+                    </div>
+                    <div className="region-guide-prose space-y-3.5">
+                      {renderBlogMarkdown(form.guideContent)}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex h-full min-h-[320px] flex-col items-center justify-center text-center text-slate-400 space-y-2">
+                    <BookOpen className="h-8 w-8 opacity-50" />
+                    <p className="text-sm font-medium text-slate-500">
+                      Live Regional Trail Guide Preview
+                    </p>
+                    <p className="text-xs max-w-xs">
+                      Start writing on the left or click &ldquo;Insert Starter Guide&rdquo; to preview headings, bullet lists, and uploaded images.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Password-Protected Country Cascade Delete Modal */}
       {deleteCountryTarget && (

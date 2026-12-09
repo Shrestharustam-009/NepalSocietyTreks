@@ -18,7 +18,6 @@ import { NepalSocietyLogoMark } from "@/components/brand/NepalSocietyLogo";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { DEFAULT_HEADER_NAV_ITEMS } from "@/lib/homepage-defaults";
 import HeaderMegaMenu from "./HeaderMegaMenu";
-import HeaderPrayerFlags from "./HeaderPrayerFlags";
 import LanguageSwitcher from "./LanguageSwitcher";
 import type {
   CompanyNavItemDTO,
@@ -654,8 +653,8 @@ export default function CleanHeader({
             }}
             className={`group cursor-pointer whitespace-nowrap ${
               isUtility
-                ? "text-[12.5px] xl:text-[13px] font-medium"
-                : "text-[12px] xl:text-[12.5px] font-semibold uppercase tracking-[0.05em]"
+                ? "text-[12px] xl:text-[12.5px] font-medium"
+                : "text-[11.5px] xl:text-[12px] font-semibold uppercase tracking-[0.05em]"
             }`}
           >
             <AnimatedNavWrapper
@@ -742,8 +741,8 @@ export default function CleanHeader({
             }}
             className={`group cursor-pointer whitespace-nowrap ${
               isUtility
-                ? "text-[12.5px] xl:text-[13px] font-medium"
-                : "text-[12px] xl:text-[12.5px] font-semibold uppercase tracking-[0.05em]"
+                ? "text-[12px] xl:text-[12.5px] font-medium"
+                : "text-[11.5px] xl:text-[12px] font-semibold uppercase tracking-[0.05em]"
             }`}
           >
             <AnimatedNavWrapper
@@ -832,8 +831,8 @@ export default function CleanHeader({
             }}
             className={`group cursor-pointer whitespace-nowrap ${
               isUtility
-                ? "text-[12.5px] xl:text-[13px] font-medium"
-                : "text-[12px] xl:text-[12.5px] font-semibold uppercase tracking-[0.05em]"
+                ? "text-[12px] xl:text-[12.5px] font-medium"
+                : "text-[11.5px] xl:text-[12px] font-semibold uppercase tracking-[0.05em]"
             }`}
           >
             <AnimatedNavWrapper
@@ -882,8 +881,8 @@ export default function CleanHeader({
         onMouseEnter={handleRegularLinkEnter}
         className={`group whitespace-nowrap ${
           isUtility
-            ? "text-[12.5px] xl:text-[13px] font-medium"
-            : "text-[12px] xl:text-[12.5px] font-semibold uppercase tracking-[0.05em]"
+            ? "text-[12px] xl:text-[12.5px] font-medium"
+            : "text-[11.5px] xl:text-[12px] font-semibold uppercase tracking-[0.05em]"
         }`}
       >
         <AnimatedNavWrapper
@@ -923,14 +922,6 @@ export default function CleanHeader({
           : ""
       }`}
     >
-      {/* Animated Himalayan Prayer Flags Garland */}
-      {homepageConfig.headerShowPrayerFlags && (
-        <HeaderPrayerFlags
-          isTransparent={isTransparent}
-          isScrolled={isScrolled}
-        />
-      )}
-
       {/* Optional Admin Announcement Strip */}
       {homepageConfig.showTopBar && homepageConfig.topBarText && (
         <div
@@ -970,11 +961,11 @@ export default function CleanHeader({
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Upper Tier: Brand, Premium Trekking Animation, WhatsApp & CTA */}
-          <div className="flex items-center justify-between gap-2 sm:gap-4 py-2.5">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 py-2">
             {/* Brand Logo */}
             <Link
               href="/"
-              className="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink group"
+              className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink group"
               onClick={closeAllMenus}
             >
               {homepageConfig.brandLogoUrl &&
@@ -986,12 +977,12 @@ export default function CleanHeader({
                 <img
                   src={homepageConfig.brandLogoUrl}
                   alt={homepageConfig.brandShortName}
-                  className="h-9 sm:h-11 w-auto max-w-[180px] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="h-9 sm:h-10 w-auto max-w-[170px] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                 />
               ) : (
-                <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
                   <NepalSocietyLogoMark
-                    className={`h-7 w-9 sm:h-10 sm:w-12 shrink-0 transition-all duration-200 group-hover:scale-105 ${
+                    className={`h-7 w-9 sm:h-9 sm:w-11 shrink-0 transition-all duration-200 group-hover:scale-105 ${
                       isTransparent
                         ? "text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
                         : "text-[#0c1e30]"
@@ -1000,7 +991,7 @@ export default function CleanHeader({
                   <div className="leading-none min-w-0">
                     <span
                       translate="no"
-                      className={`notranslate block font-heading text-[13.5px] sm:text-[18.5px] font-bold tracking-tight truncate transition-colors ${
+                      className={`notranslate block font-heading text-[13.5px] sm:text-[17.5px] font-bold tracking-tight truncate transition-colors ${
                         isTransparent
                           ? "text-white drop-shadow-sm"
                           : "text-slate-900"
@@ -1009,7 +1000,7 @@ export default function CleanHeader({
                       {homepageConfig.brandShortName}
                     </span>
                     <span
-                      className={`block text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] mt-0.5 truncate transition-colors ${
+                      className={`block text-[8px] sm:text-[9.5px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] mt-0.5 truncate transition-colors ${
                         isTransparent ? "text-white/75" : "text-slate-500"
                       }`}
                     >
@@ -1033,46 +1024,12 @@ export default function CleanHeader({
               />
             )}
 
-            {/* Right: WhatsApp + Outlined CTA + Mobile Trigger */}
-            <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden sm:flex items-center gap-2.5 group"
-              >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs transition-transform duration-300 group-hover:scale-110">
-                  <WhatsAppIcon className="h-5 w-5" />
-                </span>
-                <div className="leading-tight">
-                  <span
-                    className={`block text-[11px] font-semibold ${
-                      isTransparent ? "text-sky-200" : ""
-                    }`}
-                    style={
-                      isTransparent
-                        ? undefined
-                        : { color: homepageConfig.accentColor }
-                    }
-                  >
-                    Whatsapp
-                  </span>
-                  <span
-                    className={`block text-[13px] font-semibold tabular-nums ${
-                      isTransparent
-                        ? "text-white drop-shadow-xs"
-                        : "text-slate-900"
-                    }`}
-                  >
-                    {activeWhatsappNumber}
-                  </span>
-                </div>
-              </a>
-
+            {/* Right: Outlined CTA, Language Switcher & Mobile Trigger */}
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
               {isTransparent ? (
                 <Link
                   href={homepageConfig.headerCtaHref || "/contact"}
-                  className="group hidden sm:inline-flex items-center gap-1.5 rounded-[6px] border border-white/75 bg-slate-950/25 px-4 py-2 text-[13px] font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-slate-900"
+                  className="group hidden sm:inline-flex items-center gap-1.5 rounded-[6px] border border-white/75 bg-slate-950/25 px-3.5 py-1.5 text-[12px] font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-slate-900"
                 >
                   <Send className="h-3.5 w-3.5 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   <span>{homepageConfig.headerCtaLabel}</span>
@@ -1080,7 +1037,7 @@ export default function CleanHeader({
               ) : (
                 <Link
                   href={homepageConfig.headerCtaHref || "/contact"}
-                  className="group hidden sm:inline-flex items-center gap-1.5 rounded-[6px] border-[1.5px] px-4 py-2 text-[13px] font-semibold transition-all duration-250 hover:shadow-md hover:-translate-y-0.5"
+                  className="group hidden sm:inline-flex items-center gap-1.5 rounded-[6px] border-[1.5px] px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-250 hover:shadow-md hover:-translate-y-0.5"
                   style={{
                     borderColor: homepageConfig.accentColor,
                     color: homepageConfig.accentColor,
@@ -1177,7 +1134,7 @@ export default function CleanHeader({
             <div
               onMouseEnter={cancelScheduledClose}
               onMouseLeave={scheduleMenuClose}
-              className="mx-auto max-w-[940px] px-4 pt-2 pointer-events-auto"
+              className="mx-auto max-w-[1180px] px-4 pt-2 pointer-events-auto"
             >
               <HeaderMegaMenu
                 key={activeMenu}

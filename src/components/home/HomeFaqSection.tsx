@@ -1,41 +1,90 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, HelpCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { HomepageConfigDTO, SiteFaqDTO } from "@/lib/types";
 
+interface FaqRow {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+const DEFAULT_FAQS: FaqRow[] = [
+  {
+    id: "default-1",
+    question:
+      "What types of trekking and tour packages does Nepal Society Treks offer?",
+    answer:
+      "We offer classic teahouse treks (Everest Base Camp, Annapurna Base Camp, Annapurna Circuit, Langtang), restricted-area adventures (Manaslu Circuit, Upper Mustang, Kanchenjunga), peak climbing, helicopter tours, and cultural journeys across Nepal, Tibet, and Bhutan.",
+  },
+  {
+    id: "default-2",
+    question: "Can I customize a trekking or tour itinerary?",
+    answer:
+      "Yes! Every itinerary can be tailored to your walking pace, extra acclimatization days, preferred departure dates, private group size, or hotel and lodge comfort level.",
+  },
+  {
+    id: "default-3",
+    question: "Do I require prior trekking experience to book a trip in Nepal?",
+    answer:
+      "Prior multi-day hiking experience is helpful for high-pass or strenuous treks like Everest Base Camp, Manaslu Circuit, or Three High Passes, while moderate treks like Poon Hill, Langtang, or Annapurna Base Camp suit fit first-time Himalayan trekkers.",
+  },
+  {
+    id: "default-4",
+    question: "What services are included when booking a trip with us?",
+    answer:
+      "Standard packages include trekking permits and conservation fees, domestic flights or ground transfers as listed, teahouse accommodation, daily trail meals, a licensed native guide and porter support, pulse oximeter monitoring, and Kathmandu airport transfers.",
+  },
+  {
+    id: "default-5",
+    question: "What is the best time of year for trekking in Nepal?",
+    answer:
+      "Spring (March–May) and Autumn (September–November) offer the clearest mountain views and mild trail temperatures. Rain-shadow regions like Upper Mustang and Dolpo are also excellent during summer months.",
+  },
+  {
+    id: "default-6",
+    question: "How do your guides manage altitude sickness (AMS) on high treks?",
+    answer:
+      "We build acclimatization days into every high-altitude itinerary, monitor oxygen saturation and resting heart rate daily with pulse oximeters, and maintain direct 24/7 Kathmandu rescue coordination.",
+  },
+  {
+    id: "default-7",
+    question: "How do I reserve my trek and what payment options are available?",
+    answer:
+      "You can submit an enquiry online, by email, or via WhatsApp directly with our Kathmandu team. We confirm your permits and dates with a transparent deposit and no hidden fees.",
+  },
+  {
+    id: "default-8",
+    question: "Do you provide sleeping bags, down jackets, or duffel bags?",
+    answer:
+      "Yes, complimentary expedition duffel bags are provided on arrival in Kathmandu, and quality 4-season sleeping bags and down jackets can be arranged on request prior to departure.",
+  },
+];
+
 export function HomeFaqSection({
-  config,
+  config: _config,
   faqs,
 }: {
   config: HomepageConfigDTO;
   faqs: SiteFaqDTO[];
 }) {
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [openId, setOpenId] = useState<string | null>(() => faqs[0]?.id ?? null);
+  const allFaqs: FaqRow[] = faqs.length > 0 ? faqs : DEFAULT_FAQS;
+  const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
+  const [showingAll, setShowingAll] = useState(false);
 
-  const categories = useMemo(() => {
-    const unique = Array.from(
-      new Set(faqs.map((f) => f.category.trim()).filter(Boolean))
-    );
-    return ["All", ...unique];
-  }, [faqs]);
+  const visibleFaqs = showingAll ? allFaqs : allFaqs.slice(0, 7);
 
-  const filteredFaqs = useMemo(() => {
-    if (selectedCategory === "All") return faqs;
-    return faqs.filter((f) => f.category === selectedCategory);
-  }, [faqs, selectedCategory]);
-
-  if (faqs.length === 0) {
-    return null;
-  }
+  const toggleRow = (id: string) => {
+    setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
+    mainEntity: allFaqs.map((f) => ({
       "@type": "Question",
       name: f.question,
       acceptedAnswer: {
@@ -47,127 +96,92 @@ export function HomeFaqSection({
 
   return (
     <section
+      id="faq-section"
       data-home-faqs="true"
-      className="w-full bg-[#faf9f6] border-t border-stone-200/80 py-11 sm:py-14"
+      className="w-full py-10 lg:py-13 bg-white"
     >
       <JsonLd data={faqJsonLd} />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* Heading Row — uniform with RegionsSliderSection, Why Choose Us & BlogSliderSection */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="max-w-2xl space-y-1.5">
-            <p
-              className="text-xs font-semibold uppercase tracking-[0.18em]"
-              style={{ color: config.primaryColor }}
-            >
-              FREQUENTLY ASKED QUESTIONS
-            </p>
-
-            <h2 className="font-heading text-[24px] sm:text-[30px] font-semibold text-slate-900 tracking-tight leading-snug">
-              Essential Answers Before You Trek
-            </h2>
-
-            <p className="text-[14.5px] sm:text-[16px] text-slate-500 leading-relaxed max-w-2xl">
-              Clear answers about permits, altitude safety, seasons, crew
-              standards, and booking payments from our Kathmandu team.
-            </p>
+      <div className="max-w-3xl mx-auto px-5 sm:px-8">
+        {/* Centered Header */}
+        <div className="text-center mb-6">
+          <div className="text-[11.5px] font-bold text-amberpeak-600 tracking-wide mb-1">
+            What people ask
           </div>
-
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-1.5 self-start md:self-end shrink-0 rounded-[6px] border border-stone-300 bg-white px-4 py-2 text-[13.5px] font-medium text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors"
-          >
-            <span>Ask a Question</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <h2 className="font-display font-extrabold text-xl sm:text-[23px] text-himalaya-900 tracking-tight">
+            Frequently Asked Questions
+          </h2>
         </div>
 
-        {/* Category Filter Pills (shown when >1 category) */}
-        {categories.length > 2 && (
-          <div className="flex flex-wrap items-center gap-2">
-            {categories.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => {
-                    setSelectedCategory(cat);
-                    const nextList =
-                      cat === "All"
-                        ? faqs
-                        : faqs.filter((f) => f.category === cat);
-                    setOpenId(nextList[0]?.id ?? null);
-                  }}
-                  className={`rounded-[6px] px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
-                    active
-                      ? "text-white"
-                      : "border border-stone-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
-                  }`}
-                  style={
-                    active ? { backgroundColor: config.primaryColor } : undefined
-                  }
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-        )}
+        {/* Elevated Single White Rounded Card Container */}
+        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-card px-4 sm:px-7 py-2 sm:py-3 divide-y divide-slate-100">
+          {visibleFaqs.map((faq, idx) => {
+            const isOpen = Boolean(openIds[faq.id]);
+            const num = String(idx + 1).padStart(2, "0");
 
-        {/* Accordion Grid */}
-        <div className="space-y-3">
-          {filteredFaqs.map((faq) => {
-            const isOpen = openId === faq.id;
             return (
               <div
                 key={faq.id}
                 data-faq-item="true"
-                className={`rounded-[8px] border bg-white transition-colors ${
-                  isOpen
-                    ? "border-slate-300 shadow-[0_4px_14px_rgba(15,23,42,0.05)]"
-                    : "border-stone-200/90 hover:border-stone-300"
-                }`}
+                className="py-3 first:pt-2 last:pb-2"
               >
                 <button
                   type="button"
                   aria-expanded={isOpen}
-                  onClick={() => setOpenId(isOpen ? null : faq.id)}
-                  className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-3 text-left cursor-pointer"
+                  onClick={() => toggleRow(faq.id)}
+                  className="w-full flex items-center justify-between gap-3 text-left group cursor-pointer"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-[#faf9f6] border border-stone-200"
-                      style={{ color: config.primaryColor }}
-                    >
-                      <HelpCircle className="h-4 w-4" />
+                    <span className="w-6.5 h-6.5 rounded-full bg-himalaya-900 text-white text-[10.5px] font-display font-bold flex items-center justify-center shrink-0 tabular-nums">
+                      {num}
                     </span>
-                    <span className="font-heading text-[15.5px] sm:text-[16.5px] font-semibold text-slate-900 leading-snug">
+                    <span className="font-display font-bold text-[13px] sm:text-[14px] text-himalaya-950 group-hover:text-himalaya-600 transition-colors leading-snug">
                       {faq.question}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
-                    {faq.category && (
-                      <span className="hidden sm:inline-block rounded-[4px] bg-[#faf5e8] border border-[#e5d5b3] px-2.5 py-0.5 text-[11px] font-semibold text-[#b7791f]">
-                        {faq.category}
-                      </span>
-                    )}
-                    <ChevronDown
-                      className={`h-4 w-4 text-slate-500 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-slate-900" : ""
-                      }`}
-                    />
-                  </div>
+                  <span className="w-6 h-6 rounded-md border border-emerald-700/35 text-emerald-700 group-hover:bg-emerald-700 group-hover:text-white flex items-center justify-center shrink-0 font-bold text-xs leading-none transition-colors">
+                    {isOpen ? "−" : "+"}
+                  </span>
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-stone-100 px-5 sm:px-6 py-4 pl-14 sm:pl-16 text-[14.5px] sm:text-[15px] text-slate-600 leading-relaxed whitespace-pre-line">
+                  <div className="pl-9.5 pr-4 sm:pr-6 pt-2 text-[12.5px] text-slate-600 leading-relaxed whitespace-pre-line">
                     {faq.answer}
                   </div>
                 )}
               </div>
             );
           })}
+        </div>
+
+        {/* Centered Pill Button 'Explore All' with Circular Dark-Navy Diagonal Arrow */}
+        <div className="mt-6 flex justify-center">
+          {allFaqs.length > 7 ? (
+            <button
+              type="button"
+              onClick={() => setShowingAll((prev) => !prev)}
+              className="group inline-flex items-center gap-2.5 bg-white hover:bg-himalaya-50 border border-slate-300/90 pl-4.5 pr-1.5 py-1.5 rounded-full shadow-2xs transition-all cursor-pointer"
+            >
+              <span className="font-display font-bold text-xs text-himalaya-900">
+                {showingAll ? "Show Less" : "Explore All"}
+              </span>
+              <span className="w-7 h-7 rounded-full bg-himalaya-900 group-hover:bg-himalaya-600 text-white flex items-center justify-center transition-colors">
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </button>
+          ) : (
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-2.5 bg-white hover:bg-himalaya-50 border border-slate-300/90 pl-4.5 pr-1.5 py-1.5 rounded-full shadow-2xs transition-all"
+            >
+              <span className="font-display font-bold text-xs text-himalaya-900">
+                Ask Our Team
+              </span>
+              <span className="w-7 h-7 rounded-full bg-himalaya-900 group-hover:bg-himalaya-600 text-white flex items-center justify-center transition-colors">
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </Link>
+          )}
         </div>
       </div>
     </section>

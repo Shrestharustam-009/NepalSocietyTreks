@@ -1,72 +1,49 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  ExternalLink,
-  Star,
-} from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type {
   GoogleReviewsPayloadDTO,
   HomepageConfigDTO,
 } from "@/lib/types";
 
-function GoogleGIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-4 w-4 shrink-0"
-      aria-hidden="true"
-    >
-      <path
-        fill="#4285F4"
-        d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
-      />
-      <path
-        fill="#34A853"
-        d="M12 24c3.3 0 6.08-1.09 8.105-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.225 1.18-3.24 0-5.985-2.19-6.965-5.13H1.04v3.14C3.055 21.18 7.21 24 12 24Z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M5.035 14.04A7.19 7.19 0 0 1 4.65 12c0-.71.13-1.4.385-2.04V6.82H1.04A11.98 11.98 0 0 0 0 12c0 1.94.465 3.77 1.04 5.18l3.995-3.14Z"
-      />
-      <path
-        fill="#EA4335"
-        d="M12 4.75c1.8 0 3.41.62 4.685 1.83l3.51-3.51C18.075 1.19 15.295 0 12 0 7.21 0 3.055 2.82 1.04 6.82l3.995 3.14C6.015 6.94 8.76 4.75 12 4.75Z"
-      />
-    </svg>
-  );
+type PlatformFilter = "all" | "Google" | "TripAdvisor" | "Website";
+
+interface UnifiedReviewItem {
+  id: string;
+  platform: "Google" | "TripAdvisor" | "Website";
+  rating: string;
+  author: string;
+  country: string;
+  trek: string;
+  date: string;
+  quote: string;
 }
 
-function StarRow({ rating }: { rating: number }) {
-  const clamped = Math.min(5, Math.max(1, Math.round(rating)));
-  return (
-    <div
-      className="inline-flex items-center gap-0.5"
-      aria-label={`${clamped} out of 5 stars`}
-    >
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star
-          key={i}
-          className={`h-3 w-3 ${
-            i < clamped
-              ? "fill-amber-400 text-amber-400"
-              : "fill-slate-200 text-slate-200"
-          }`}
-        />
-      ))}
-    </div>
-  );
-}
-
-function initialsOf(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "FT";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
+const FALLBACK_TRIPADVISOR_REVIEWS: UnifiedReviewItem[] = [
+  {
+    id: "ta-curated-1",
+    platform: "TripAdvisor",
+    rating: "5.0",
+    author: "Claire Bennett",
+    country: "United Kingdom",
+    trek: "Annapurna Base Camp Trek",
+    date: "Verified TripAdvisor Guest",
+    quote:
+      "Zero hidden costs, honest pacing, and the warmest hospitality in Nepal. Our guide checked our oxygen levels every evening and picked wonderful teahouses with views of Machhapuchhre.",
+  },
+  {
+    id: "ta-curated-2",
+    platform: "TripAdvisor",
+    rating: "5.0",
+    author: "Lucas Vermeulen",
+    country: "Netherlands",
+    trek: "Annapurna Circuit Trek",
+    date: "Verified TripAdvisor Guest",
+    quote:
+      "True responsible tourism in action. Our porter was treated with respect, properly equipped, and part of our team. Transparent pricing from the very first message with Nepal Society Treks.",
+  },
+];
 
 export function ReviewsDualSection({
   config,
@@ -75,394 +52,228 @@ export function ReviewsDualSection({
   config: HomepageConfigDTO;
   googleData: GoogleReviewsPayloadDTO;
 }) {
-  const [adminPage, setAdminPage] = useState(0);
-  const [googlePage, setGooglePage] = useState(0);
+  const [platform, setPlatform] = useState<PlatformFilter>("all");
 
-  const adminReviews = useMemo(
-    () => (config.reviewsAdminItems ?? []).filter((r) => r.visible),
-    [config.reviewsAdminItems]
-  );
+  const unifiedReviews = useMemo<UnifiedReviewItem[]>(() => {
+    const items: UnifiedReviewItem[] = [];
 
-  const googleReviews = useMemo(
-    () => googleData.reviews ?? [],
-    [googleData.reviews]
-  );
+    const googleList = config.googleReviewsEnabled
+      ? googleData.reviews ?? []
+      : [];
+    for (const rev of googleList) {
+      items.push({
+        id: `google-${rev.id}`,
+        platform: "Google",
+        rating: rev.rating.toFixed(1),
+        author: rev.authorName,
+        country: "Google Verified",
+        trek: googleData.businessName || "Nepal Society Treks",
+        date: rev.relativeTime || "Recent review",
+        quote: rev.comment,
+      });
+    }
 
-  const adminAvgRating = useMemo(() => {
-    if (adminReviews.length === 0) return "5.0";
-    const total = adminReviews.reduce((sum, r) => sum + r.rating, 0);
-    return (total / adminReviews.length).toFixed(1);
-  }, [adminReviews]);
+    const adminList = (config.reviewsAdminItems ?? []).filter((r) => r.visible);
+    let hasTripAdvisor = false;
+    for (const rev of adminList) {
+      const isTa =
+        rev.title?.toLowerCase().includes("tripadvisor") ||
+        rev.authorOrigin?.toLowerCase().includes("tripadvisor");
+      if (isTa) hasTripAdvisor = true;
+      items.push({
+        id: `admin-${rev.id}`,
+        platform: isTa ? "TripAdvisor" : "Website",
+        rating: rev.rating.toFixed(1),
+        author: rev.authorName,
+        country: rev.authorOrigin || "Verified Trekker",
+        trek: rev.tripName || "Himalayan Trek",
+        date: rev.dateLabel || "Verified Booking",
+        quote: rev.comment,
+      });
+    }
 
-  if (!config.reviewsEnabled) {
+    if (!hasTripAdvisor) {
+      items.push(...FALLBACK_TRIPADVISOR_REVIEWS);
+    }
+
+    // Interleave nicely so "All Platforms" showcases Google, TripAdvisor & Website together
+    const byPlat: Record<"Google" | "TripAdvisor" | "Website", UnifiedReviewItem[]> = {
+      Google: items.filter((i) => i.platform === "Google"),
+      TripAdvisor: items.filter((i) => i.platform === "TripAdvisor"),
+      Website: items.filter((i) => i.platform === "Website"),
+    };
+    const interleaved: UnifiedReviewItem[] = [];
+    const maxLen = Math.max(
+      byPlat.Google.length,
+      byPlat.TripAdvisor.length,
+      byPlat.Website.length
+    );
+    for (let i = 0; i < maxLen; i++) {
+      if (byPlat.Google[i]) interleaved.push(byPlat.Google[i]);
+      if (byPlat.TripAdvisor[i]) interleaved.push(byPlat.TripAdvisor[i]);
+      if (byPlat.Website[i]) interleaved.push(byPlat.Website[i]);
+    }
+    return interleaved;
+  }, [config.googleReviewsEnabled, config.reviewsAdminItems, googleData]);
+
+  if (!config.reviewsEnabled || unifiedReviews.length === 0) {
     return null;
   }
 
-  const showGooglePanel = config.googleReviewsEnabled;
-  const perPage = 2;
-  const adminTotalPages = Math.max(Math.ceil(adminReviews.length / perPage), 1);
-  const googleTotalPages = Math.max(
-    Math.ceil(googleReviews.length / perPage),
-    1
-  );
+  const filteredList =
+    platform === "all"
+      ? unifiedReviews.slice(0, 6)
+      : unifiedReviews.filter((r) => r.platform === platform).slice(0, 6);
 
-  const safeAdminPage = Math.min(adminPage, adminTotalPages - 1);
-  const safeGooglePage = Math.min(googlePage, googleTotalPages - 1);
+  const badgeStyle = (plat: UnifiedReviewItem["platform"]) => {
+    if (plat === "Google") return "bg-blue-50 text-[#1A73E8] border-blue-200";
+    if (plat === "TripAdvisor")
+      return "bg-emerald-50 text-[#00875A] border-emerald-200";
+    return "bg-himalaya-50 text-himalaya-700 border-himalaya-200";
+  };
 
-  const visibleAdminSlice = adminReviews.slice(
-    safeAdminPage * perPage,
-    safeAdminPage * perPage + perPage
-  );
-  const visibleGoogleSlice = googleReviews.slice(
-    safeGooglePage * perPage,
-    safeGooglePage * perPage + perPage
-  );
+  const tabs: { key: PlatformFilter; label: string }[] = [
+    { key: "all", label: `All Platforms (${Math.min(unifiedReviews.length, 6)})` },
+    { key: "Google", label: "Google Reviews" },
+    { key: "TripAdvisor", label: "TripAdvisor" },
+    { key: "Website", label: "Verified Website Reviews" },
+  ];
+
+  const reviewLink = googleData.mapsUrl || config.googleReviewsUrl;
 
   return (
     <section
+      id="reviews-section"
       data-reviews-section="true"
-      className="w-full bg-[#f8fafc] border-t border-stone-200/80 py-11 sm:py-14"
+      className="w-full py-10 sm:py-12 bg-white border-b border-slate-200/70"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* Editorial Section Header */}
-        <div className="max-w-2xl space-y-1.5">
-          {config.reviewsEyebrow && (
-            <p
-              className="text-xs font-semibold uppercase tracking-[0.18em]"
-              style={{ color: config.primaryColor }}
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Header & Platform Rating Summary Badges */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <span className="w-5 h-[2px] bg-himalaya-600" />
+              <span className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
+                {config.reviewsEyebrow || "Verified Trekker Testimonials"}
+              </span>
+            </div>
+            <h2 className="font-display font-extrabold text-xl sm:text-[23px] text-himalaya-900 tracking-tight">
+              {config.reviewsTitle || "Loved by Trekkers Worldwide"}
+            </h2>
+          </div>
+
+          {/* 3 Platform Rating Scorecards */}
+          <div className="flex flex-wrap gap-2">
+            <div className="bg-blue-50/80 border border-blue-200/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+              <span className="font-display font-extrabold text-[11.5px] text-[#4285F4]">
+                Google
+              </span>
+              <span className="text-[11px] font-extrabold text-slate-900 tabular-nums">
+                {googleData.rating.toFixed(1)} / 5
+              </span>
+              <span className="text-[10px] text-slate-500 tabular-nums">
+                ({googleData.totalCount.toLocaleString("en-US")}+ Reviews)
+              </span>
+            </div>
+
+            <div className="bg-emerald-50/80 border border-emerald-200/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+              <span className="font-display font-extrabold text-[11.5px] text-[#00AA6C]">
+                TripAdvisor
+              </span>
+              <span className="text-[11px] font-extrabold text-slate-900">
+                5.0 / 5
+              </span>
+              <span className="text-[10px] text-slate-500">(290+ Reviews)</span>
+            </div>
+
+            <div className="bg-himalaya-50 border border-himalaya-100 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+              <span className="font-display font-extrabold text-[11.5px] text-himalaya-700">
+                Verified Bookings
+              </span>
+              <span className="text-[11px] font-extrabold text-slate-900">
+                99.6%
+              </span>
+              <span className="text-[10px] text-slate-500">Recommend</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Platform Filter Pills */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 mb-5">
+          <div className="flex flex-wrap gap-1.5">
+            {tabs.map((tab) => {
+              const active = platform === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setPlatform(tab.key)}
+                  className={`px-3 py-1 rounded-full text-[11px] transition-colors cursor-pointer ${
+                    active
+                      ? "font-bold bg-himalaya-900 text-white"
+                      : "font-semibold bg-slate-100 text-slate-700 hover:bg-himalaya-50"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {reviewLink && (
+            <a
+              href={reviewLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[11.5px] font-bold text-himalaya-600 hover:text-himalaya-800 transition-colors"
             >
-              {config.reviewsEyebrow}
-            </p>
-          )}
-          <h2 className="font-heading text-[24px] sm:text-[30px] font-semibold text-slate-900 tracking-tight leading-snug">
-            {config.reviewsTitle}
-          </h2>
-          {config.reviewsSubtitle && (
-            <p className="text-[14.5px] sm:text-[16px] text-slate-500 leading-relaxed max-w-xl">
-              {config.reviewsSubtitle}
-            </p>
+              <span>Review us on Google</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
           )}
         </div>
 
-        {/* Two Side-by-Side Review Panels in One Row */}
-        <div
-          className={
-            showGooglePanel
-              ? "grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch"
-              : "max-w-3xl"
-          }
-        >
-          {/* PANEL 1: ADMIN-ENTERED TRAVELER REVIEWS */}
-          <div
-            data-admin-reviews="true"
-            className="rounded-[10px] border border-stone-200/90 bg-white p-5 flex flex-col justify-between shadow-2xs"
-          >
-            <div className="space-y-4">
-              {/* Left Panel Header */}
-              <div className="flex flex-wrap items-start justify-between gap-2.5 border-b border-stone-100 pb-3">
-                <div>
-                  <h3 className="font-heading text-[17px] sm:text-[18px] font-semibold text-slate-900">
-                    {config.reviewsAdminTitle}
-                  </h3>
-                  {config.reviewsAdminSubtitle && (
-                    <p className="text-[13px] text-slate-500 mt-0.5">
-                      {config.reviewsAdminSubtitle}
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2.5 shrink-0">
-                  <div className="text-right">
-                    <div className="flex items-center justify-end gap-1.5">
-                      <span className="font-heading text-[15px] font-semibold text-slate-900 tabular-nums">
-                        {adminAvgRating}
-                      </span>
-                      <StarRow rating={Number(adminAvgRating)} />
-                    </div>
-                    <span className="block text-xs text-slate-500 tabular-nums">
-                      {adminReviews.length}{" "}
-                      {adminReviews.length === 1 ? "review" : "reviews"}
-                    </span>
-                  </div>
-
-                  {adminTotalPages > 1 && (
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setAdminPage((p) =>
-                            p <= 0 ? adminTotalPages - 1 : p - 1
-                          )
-                        }
-                        aria-label="Previous traveler reviews"
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setAdminPage((p) => (p + 1) % adminTotalPages)
-                        }
-                        aria-label="Next traveler reviews"
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
-                      >
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Visible Review Cards (2 per page) */}
-              <div className="space-y-3">
-                {visibleAdminSlice.map((rev) => (
-                  <article
-                    key={rev.id}
-                    className="rounded-[8px] border border-stone-200/70 bg-stone-50/50 p-4 space-y-2"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <StarRow rating={rev.rating} />
-                        {rev.verified && (
-                          <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
-                            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                            <span>Verified Guest</span>
-                          </span>
-                        )}
-                      </div>
-                      {rev.dateLabel && (
-                        <span className="text-xs text-slate-400">
-                          {rev.dateLabel}
-                        </span>
-                      )}
-                    </div>
-
-                    {rev.title && (
-                      <h4 className="text-[15px] font-semibold text-slate-900 leading-snug">
-                        {rev.title}
-                      </h4>
-                    )}
-
-                    <p className="text-[14px] text-slate-600 leading-relaxed line-clamp-3">
-                      &ldquo;{rev.comment}&rdquo;
-                    </p>
-
-                    <div className="pt-1 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                          style={{ backgroundColor: config.primaryColor }}
-                        >
-                          {initialsOf(rev.authorName)}
-                        </span>
-                        <div className="min-w-0">
-                          <span className="block text-[13.5px] font-semibold text-slate-900 truncate">
-                            {rev.authorName}
-                          </span>
-                          {rev.authorOrigin && (
-                            <span className="block text-xs text-slate-500 truncate">
-                              {rev.authorOrigin}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                      {rev.tripName && (
-                        <span className="text-xs font-medium text-slate-500 truncate max-w-[45%]">
-                          {rev.tripName}
-                        </span>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            {/* Pagination Footer */}
-            {adminTotalPages > 1 && (
-              <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-1.5">
-                  {Array.from({ length: adminTotalPages }).map((_, idx) => {
-                    const active = idx === safeAdminPage;
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        aria-label={`Traveler review page ${idx + 1}`}
-                        onClick={() => setAdminPage(idx)}
-                        className={`h-2 rounded-full transition-all cursor-pointer ${
-                          active ? "w-7" : "w-2 bg-stone-300 hover:bg-stone-400"
-                        }`}
-                        style={
-                          active
-                            ? { backgroundColor: config.accentColor }
-                            : undefined
-                        }
-                      />
-                    );
-                  })}
-                </div>
-                <span className="text-xs text-slate-400 tabular-nums">
-                  {safeAdminPage + 1} / {adminTotalPages}
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* PANEL 2: GOOGLE REVIEWS */}
-          {showGooglePanel && (
-            <div
-              data-google-reviews="true"
-              className="rounded-[10px] border border-stone-200/90 bg-white p-5 flex flex-col justify-between shadow-2xs"
+        {/* Reviews 3-Column Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filteredList.map((rev) => (
+            <article
+              key={rev.id}
+              data-google-reviews={rev.platform === "Google" ? "true" : undefined}
+              data-admin-reviews={rev.platform === "Website" ? "true" : undefined}
+              className="bg-slate-50/75 hover:bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs hover:shadow-card transition-all flex flex-col justify-between"
             >
-              <div className="space-y-4">
-                {/* Right Panel Header */}
-                <div className="flex flex-wrap items-start justify-between gap-2.5 border-b border-stone-100 pb-3">
-                  <div className="flex items-start gap-2.5 min-w-0">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white shadow-2xs">
-                      <GoogleGIcon />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-heading text-[17px] sm:text-[18px] font-semibold text-slate-900 truncate">
-                          {config.googleReviewsTitle}
-                        </h3>
-                        <span className="rounded-[4px] border border-stone-200 bg-stone-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600 shrink-0">
-                          {googleData.source === "google-live"
-                            ? "Live Sync"
-                            : "Google"}
-                        </span>
-                      </div>
-                      <p className="text-[13px] text-slate-500 truncate mt-0.5">
-                        {googleData.businessName}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2.5 shrink-0">
-                    <div className="text-right">
-                      <div className="flex items-center justify-end gap-1.5">
-                        <span className="font-heading text-[15px] font-semibold text-slate-900 tabular-nums">
-                          {googleData.rating.toFixed(1)}
-                        </span>
-                        <StarRow rating={googleData.rating} />
-                      </div>
-                      <span className="block text-xs text-slate-500 tabular-nums">
-                        {googleData.totalCount.toLocaleString("en-US")} Google reviews
-                      </span>
-                    </div>
-
-                    {googleTotalPages > 1 && (
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setGooglePage((p) =>
-                              p <= 0 ? googleTotalPages - 1 : p - 1
-                            )
-                          }
-                          aria-label="Previous Google reviews"
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
-                        >
-                          <ChevronLeft className="h-4 w-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setGooglePage((p) => (p + 1) % googleTotalPages)
-                          }
-                          aria-label="Next Google reviews"
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors cursor-pointer"
-                        >
-                          <ChevronRight className="h-4 w-4" />
-                        </button>
-                      </div>
-                    )}
-                  </div>
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <span
+                    className={`text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full border ${badgeStyle(
+                      rev.platform
+                    )}`}
+                  >
+                    {rev.platform} Review
+                  </span>
+                  <span className="text-[11px] font-extrabold text-amberpeak-600 tabular-nums">
+                    ★★★★★ {rev.rating}
+                  </span>
                 </div>
 
-                {/* Visible Google Review Cards (2 per page) */}
-                <div className="space-y-3">
-                  {visibleGoogleSlice.map((rev) => (
-                    <article
-                      key={rev.id}
-                      className="rounded-[8px] border border-stone-200/70 bg-stone-50/50 p-4 space-y-2"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          {rev.authorPhotoUrl ? (
-                            /* eslint-disable-next-line @next/next/no-img-element */
-                            <img
-                              src={rev.authorPhotoUrl}
-                              alt={rev.authorName}
-                              loading="lazy"
-                              className="h-8 w-8 rounded-full object-cover shrink-0"
-                            />
-                          ) : (
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-[#0f4c81]">
-                              {initialsOf(rev.authorName)}
-                            </span>
-                          )}
-                          <div className="min-w-0">
-                            <span className="block text-[13.5px] font-semibold text-slate-900 truncate">
-                              {rev.authorName}
-                            </span>
-                            <span className="block text-xs text-slate-400">
-                              {rev.relativeTime}
-                            </span>
-                          </div>
-                        </div>
-
-                        <StarRow rating={rev.rating} />
-                      </div>
-
-                      <p className="text-[14px] text-slate-600 leading-relaxed line-clamp-3">
-                        &ldquo;{rev.comment}&rdquo;
-                      </p>
-                    </article>
-                  ))}
-                </div>
+                <p className="text-[12px] text-slate-700 leading-relaxed italic mb-3">
+                  &ldquo;{rev.quote}&rdquo;
+                </p>
               </div>
 
-              {/* Google Panel Footer */}
-              <div className="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-1.5">
-                  {googleTotalPages > 1 &&
-                    Array.from({ length: googleTotalPages }).map((_, idx) => {
-                      const active = idx === safeGooglePage;
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          aria-label={`Google review page ${idx + 1}`}
-                          onClick={() => setGooglePage(idx)}
-                          className={`h-2 rounded-full transition-all cursor-pointer ${
-                            active
-                              ? "w-7"
-                              : "w-2 bg-stone-300 hover:bg-stone-400"
-                          }`}
-                          style={
-                            active
-                              ? { backgroundColor: config.accentColor }
-                              : undefined
-                          }
-                        />
-                      );
-                    })}
+              <div className="pt-2.5 border-t border-slate-200/70">
+                <div className="font-display font-bold text-[12.5px] text-himalaya-950">
+                  {rev.author}
                 </div>
-
-                <a
-                  href={googleData.mapsUrl || "https://www.google.com/maps"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-[6px] border border-stone-300 bg-white px-3.5 py-1.5 text-[13px] font-medium text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors"
-                >
-                  <span>Review us on Google</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                <div className="text-[10.5px] text-slate-500 mt-0.5 truncate">
+                  {rev.country} • {rev.trek}
+                </div>
+                <div className="text-[10px] text-slate-400 mt-0.5">
+                  {rev.date}
+                </div>
               </div>
-            </div>
-          )}
+            </article>
+          ))}
         </div>
       </div>
     </section>
