@@ -238,9 +238,9 @@ function renderTextBlockLines(lines: string[], key: number | string) {
         {lines.map((line, lIdx) => (
           <li
             key={lIdx}
-            className="flex items-start gap-2.5 text-[14.5px] sm:text-[15px] leading-relaxed text-slate-600"
+            className="flex items-start gap-2.5 text-[16px] sm:text-[16.5px] leading-relaxed text-slate-600"
           >
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[var(--brand-primary)] shrink-0" />
+            <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-[var(--brand-primary)] shrink-0" />
             <span>{renderInlineEmphasis(line.replace(/^[-•]\s+/, ""))}</span>
           </li>
         ))}
@@ -251,7 +251,7 @@ function renderTextBlockLines(lines: string[], key: number | string) {
   return (
     <p
       key={key}
-      className="text-[14.5px] sm:text-[15px] leading-[1.75] text-slate-600 whitespace-pre-line"
+      className="text-[16px] sm:text-[16.5px] leading-[1.75] text-slate-600 whitespace-pre-line"
     >
       {renderInlineEmphasis(lines.join("\n"))}
     </p>
@@ -790,11 +790,11 @@ export function TripDetailView({
               )}
             </div>
 
-            <h1 className="font-heading text-[26px] sm:text-[34px] font-bold text-slate-900 tracking-tight leading-snug">
+            <h1 className="font-heading text-[28px] sm:text-[36px] font-bold text-slate-900 tracking-tight leading-snug">
               {trip.name}
             </h1>
 
-            <p className="max-w-2xl text-[15px] sm:text-[15.5px] text-slate-600 leading-relaxed">
+            <p className="max-w-2xl text-[16.5px] sm:text-[17px] text-slate-600 leading-relaxed">
               {trip.tagline}
             </p>
           </div>
@@ -1252,7 +1252,7 @@ export function TripDetailView({
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#ece5d8]">
                   <div className="flex items-center gap-2">
                     <EndlessKnotEmblem className="h-4 w-4 text-[#b7791f]" />
-                    <h2 className="font-heading text-[20px] sm:text-[23px] text-slate-900 font-bold tracking-tight">
+                    <h2 className="font-heading text-[22px] sm:text-[25px] text-slate-900 font-bold tracking-tight">
                       Overview
                     </h2>
                   </div>
@@ -1277,10 +1277,10 @@ export function TripDetailView({
                         <fact.icon className="h-3.5 w-3.5" />
                       </div>
                       <div className="min-w-0">
-                        <dt className="text-xs text-slate-500 leading-snug">
+                        <dt className="text-[13.5px] text-slate-500 leading-snug">
                           {fact.label}
                         </dt>
-                        <dd className="mt-0.5 text-[14px] font-semibold text-slate-900 leading-snug break-words">
+                        <dd className="mt-0.5 text-[15.5px] font-semibold text-slate-900 leading-snug break-words">
                           {fact.value}
                         </dd>
                       </div>
@@ -1311,7 +1311,7 @@ export function TripDetailView({
                 <div className="relative p-4 sm:p-5 space-y-4">
                   <div className="flex items-center gap-2 pb-3 border-b border-[#ece5d8]">
                     <LotusDiamondBullet className="h-4 w-4 text-[#b7791f]" />
-                    <h2 className="font-heading text-[20px] sm:text-[23px] text-slate-900 font-bold tracking-tight">
+                    <h2 className="font-heading text-[22px] sm:text-[25px] text-slate-900 font-bold tracking-tight">
                       Trip Highlights
                     </h2>
                   </div>
@@ -1362,7 +1362,7 @@ export function TripDetailView({
                   <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#ece5d8]">
                     <div className="flex items-center gap-2">
                       <Mountain className="h-4 w-4 text-[#b7791f] shrink-0" />
-                      <h2 className="font-heading text-[20px] sm:text-[23px] text-slate-900 font-bold tracking-tight">
+                      <h2 className="font-heading text-[22px] sm:text-[25px] text-slate-900 font-bold tracking-tight">
                         Day-to-Day Short Itinerary
                       </h2>
                     </div>
@@ -1409,7 +1409,7 @@ export function TripDetailView({
                 <div className="relative flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#ece5d8]">
                   <div className="flex items-center gap-2">
                     <EndlessKnotEmblem className="h-4 w-4 text-[#0f4c81]" />
-                    <h2 className="font-heading text-[20px] sm:text-[23px] text-slate-900 font-bold tracking-tight">
+                    <h2 className="font-heading text-[22px] sm:text-[25px] text-slate-900 font-bold tracking-tight">
                       Detailed Itinerary
                     </h2>
                   </div>
@@ -1645,7 +1645,7 @@ export function TripDetailView({
                     <span className="grid h-6 w-6 place-items-center rounded-full bg-[#0f766e] text-white shadow-2xs shrink-0">
                       <Check className="h-3.5 w-3.5" />
                     </span>
-                    <h2 className="font-heading text-[20px] sm:text-[23px] text-slate-900 font-bold tracking-tight">
+                    <h2 className="font-heading text-[22px] sm:text-[25px] text-slate-900 font-bold tracking-tight">
                       What&apos;s Included
                     </h2>
                   </div>
@@ -1718,7 +1718,7 @@ export function TripDetailView({
                     <span className="grid h-6 w-6 place-items-center rounded-full bg-[#9a3412]/10 border border-[#9a3412]/25 text-[#9a3412] shrink-0">
                       <X className="h-3.5 w-3.5" />
                     </span>
-                    <h2 className="font-heading text-[20px] sm:text-[23px] text-slate-900 font-bold tracking-tight">
+                    <h2 className="font-heading text-[22px] sm:text-[25px] text-slate-900 font-bold tracking-tight">
                       What&apos;s Excluded
                     </h2>
                   </div>
@@ -1779,7 +1779,7 @@ export function TripDetailView({
                 <div className="flex flex-wrap items-end justify-between gap-4 pb-3 border-b border-[#ece5d8]">
                   <div className="flex items-center gap-2">
                     <Wallet className="h-4 w-4 text-[#b7791f] shrink-0" />
-                    <h2 className="font-heading text-[20px] sm:text-[23px] text-slate-900 font-bold tracking-tight">
+                    <h2 className="font-heading text-[22px] sm:text-[25px] text-slate-900 font-bold tracking-tight">
                       Cost &amp; Group Departures
                     </h2>
                   </div>
@@ -2050,7 +2050,7 @@ export function TripDetailView({
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#ece5d8]">
                     <div className="flex items-center gap-2">
                       <MapIcon className="h-4 w-4 text-[#b7791f] shrink-0" />
-                      <h2 className="font-heading text-[20px] sm:text-[23px] text-slate-900 font-bold tracking-tight">
+                      <h2 className="font-heading text-[22px] sm:text-[25px] text-slate-900 font-bold tracking-tight">
                         Route Map &amp; Elevation Profile
                       </h2>
                     </div>
@@ -2128,10 +2128,10 @@ export function TripDetailView({
                       aria-hidden="true"
                     />
                     <div>
-                      <h2 className="font-heading text-[20px] sm:text-[23px] text-slate-900 font-bold tracking-tight leading-snug">
+                      <h2 className="font-heading text-[22px] sm:text-[25px] text-slate-900 font-bold tracking-tight leading-snug">
                         Trekking Essentials &amp; Preparation Guide
                       </h2>
-                      <p className="mt-0.5 text-xs sm:text-[13px] text-slate-500">
+                      <p className="mt-0.5 text-[13.5px] sm:text-[14.5px] text-slate-500">
                         Difficulty, best season, accommodation, meals,
                         transport, permits, altitude &amp; safety
                       </p>
@@ -2177,7 +2177,7 @@ export function TripDetailView({
                                 className="h-4 w-4"
                               />
                             </span>
-                            <h3 className="font-heading text-[15px] sm:text-[16px] font-bold text-slate-900 leading-snug tracking-tight">
+                            <h3 className="font-heading text-[16.5px] sm:text-[17.5px] font-bold text-slate-900 leading-snug tracking-tight">
                               {sec.title}
                             </h3>
                           </div>
@@ -2219,7 +2219,7 @@ export function TripDetailView({
                       <ShieldAlert className="h-4.5 w-4.5" />
                     </span>
                     <div>
-                      <h2 className="font-heading text-[20px] sm:text-[23px] text-slate-900 font-bold tracking-tight leading-snug">
+                      <h2 className="font-heading text-[22px] sm:text-[25px] text-slate-900 font-bold tracking-tight leading-snug">
                         Packing List &amp; Essential Gear
                       </h2>
                       <p className="text-xs text-slate-500 mt-0.5">
@@ -2237,7 +2237,7 @@ export function TripDetailView({
                         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--brand-primary)]/10 text-xs font-bold text-[var(--brand-primary)] tabular-nums">
                           {idx + 1}
                         </span>
-                        <p className="text-[14px] text-slate-700 leading-relaxed">
+                        <p className="text-[15.5px] text-slate-700 leading-relaxed">
                           {item}
                         </p>
                       </div>
@@ -2272,13 +2272,13 @@ export function TripDetailView({
                       key={faq.id}
                       className="group rounded-xl border border-[#e6dfd3] bg-[#faf7f1] p-4 sm:p-5 transition-all open:bg-white open:border-[var(--brand-primary)]/40 open:shadow-[0_4px_14px_-8px_rgba(15,76,129,0.2)]"
                     >
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-[14.5px] sm:text-[15.5px] font-bold text-slate-900 leading-snug">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-[16px] sm:text-[17px] font-bold text-slate-900 leading-snug">
                         <span>{faq.question}</span>
                         <span className="text-lg font-semibold text-[var(--brand-primary)] transition-transform duration-200 group-open:rotate-45 shrink-0 leading-none">
                           +
                         </span>
                       </summary>
-                      <p className="mt-3 text-[13.5px] sm:text-[14px] text-slate-600 leading-relaxed border-t border-[#ece5d8] pt-3 whitespace-pre-line">
+                      <p className="mt-3 text-[15px] sm:text-[15.5px] text-slate-600 leading-relaxed border-t border-[#ece5d8] pt-3 whitespace-pre-line">
                         {faq.answer}
                       </p>
                     </details>

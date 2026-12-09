@@ -51,17 +51,17 @@ export function BlogSliderSection({
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-6 h-[2px] bg-himalaya-600" />
-              <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
+              <span className="text-[13.5px] font-extrabold uppercase tracking-[0.16em] text-himalaya-600">
                 Himalayan Field Notes
               </span>
             </div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-[30px] text-himalaya-900 tracking-tight">
+            <h2 className="font-display font-extrabold text-[26px] sm:text-[32px] text-himalaya-900 tracking-tight">
               Trekking Guides &amp; Trail Stories
             </h2>
           </div>
 
           <div className="flex flex-col sm:items-end gap-2">
-            <p className="text-sm sm:text-[15px] text-slate-600 max-w-md sm:text-right leading-relaxed">
+            <p className="text-[15.5px] sm:text-[17px] text-slate-600 max-w-md sm:text-right leading-relaxed">
               Practical altitude advice, packing checklists, and route
               comparisons written by our senior Kathmandu trekking leaders.
             </p>
@@ -90,7 +90,7 @@ export function BlogSliderSection({
               )}
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-himalaya-600 hover:text-himalaya-800 transition-colors"
+                className="inline-flex items-center gap-1.5 text-[15.5px] font-bold text-himalaya-600 hover:text-himalaya-800 transition-colors"
               >
                 <span>Explore All Blogs</span>
                 <ArrowRight className="w-4 h-4" />
@@ -128,27 +128,27 @@ export function BlogSliderSection({
                   }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <span className="absolute top-3 left-3 bg-himalaya-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-2xs">
+                <span className="absolute top-3 left-3 bg-himalaya-600 text-white text-[12.5px] font-bold px-2.5 py-0.5 rounded-full shadow-2xs">
                   {post.category || "Trail Guide"}
                 </span>
               </div>
 
               <div className="p-4 flex-1 flex flex-col">
-                <div className="text-xs text-slate-400 font-medium mb-1.5">
+                <div className="text-[13.5px] text-slate-400 font-medium mb-1.5">
                   {formatLongDate(post.publishedAt)}
                   {post.readingTimeMin ? ` • ${post.readingTimeMin} min read` : ""}
                 </div>
-                <h3 className="font-display font-bold text-[17px] text-himalaya-950 group-hover:text-himalaya-600 transition-colors mb-2 leading-snug line-clamp-2">
+                <h3 className="font-display font-bold text-[19px] text-himalaya-950 group-hover:text-himalaya-600 transition-colors mb-2 leading-snug line-clamp-2">
                   {post.title}
                 </h3>
                 {post.excerpt && (
-                  <p className="text-[13.5px] text-slate-600 leading-relaxed line-clamp-3 mb-3.5">
+                  <p className="text-[15px] text-slate-600 leading-relaxed line-clamp-3 mb-3.5">
                     {post.excerpt}
                   </p>
                 )}
-                <span className="mt-auto inline-flex items-center gap-1.5 text-[13px] font-bold text-himalaya-600 group-hover:translate-x-1 transition-transform">
+                <span className="mt-auto inline-flex items-center gap-1.5 text-[14.5px] font-bold text-himalaya-600 group-hover:translate-x-1 transition-transform">
                   <span>Read Full Guide</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
             </Link>

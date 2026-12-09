@@ -103,11 +103,11 @@ export function TaxonomyLandingView({
               <span>{eyebrow}</span>
             </p>
 
-            <h1 className="font-heading font-bold text-[30px] sm:text-[36px] lg:text-[42px] text-white tracking-tight leading-tight">
+            <h1 className="font-heading font-bold text-[32px] sm:text-[38px] lg:text-[44px] text-white tracking-tight leading-tight">
               {title}
             </h1>
 
-            <p className="text-[14.5px] sm:text-[15.5px] text-white/85 leading-relaxed max-w-2xl">
+            <p className="text-[16px] sm:text-[17px] text-white/85 leading-relaxed max-w-2xl">
               {description}
             </p>
           </div>
@@ -160,7 +160,7 @@ export function TaxonomyLandingView({
                 <Link
                   key={sib.href}
                   href={sib.href}
-                  className={`rounded-[6px] px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+                  className={`rounded-[6px] px-3.5 py-1.5 text-[14.5px] font-medium transition-colors ${
                     sib.active
                       ? "bg-[var(--brand-primary)] text-white font-semibold shadow-2xs"
                       : "border border-stone-200 bg-[#f8fafc] text-slate-700 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"

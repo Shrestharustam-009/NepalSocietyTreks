@@ -653,8 +653,8 @@ export default function CleanHeader({
             }}
             className={`group cursor-pointer whitespace-nowrap ${
               isUtility
-                ? "text-[13px] xl:text-[13.5px] font-medium"
-                : "text-[12.5px] xl:text-[13px] font-semibold uppercase tracking-[0.04em]"
+                ? "text-[14px] xl:text-[14.5px] font-medium"
+                : "text-[13px] xl:text-[14px] font-semibold uppercase tracking-[0.03em]"
             }`}
           >
             <AnimatedNavWrapper
@@ -741,8 +741,8 @@ export default function CleanHeader({
             }}
             className={`group cursor-pointer whitespace-nowrap ${
               isUtility
-                ? "text-[13px] xl:text-[13.5px] font-medium"
-                : "text-[12.5px] xl:text-[13px] font-semibold uppercase tracking-[0.04em]"
+                ? "text-[14px] xl:text-[14.5px] font-medium"
+                : "text-[13px] xl:text-[14px] font-semibold uppercase tracking-[0.03em]"
             }`}
           >
             <AnimatedNavWrapper
@@ -831,8 +831,8 @@ export default function CleanHeader({
             }}
             className={`group cursor-pointer whitespace-nowrap ${
               isUtility
-                ? "text-[13px] xl:text-[13.5px] font-medium"
-                : "text-[12.5px] xl:text-[13px] font-semibold uppercase tracking-[0.04em]"
+                ? "text-[14px] xl:text-[14.5px] font-medium"
+                : "text-[13px] xl:text-[14px] font-semibold uppercase tracking-[0.03em]"
             }`}
           >
             <AnimatedNavWrapper
@@ -881,8 +881,8 @@ export default function CleanHeader({
         onMouseEnter={handleRegularLinkEnter}
         className={`group whitespace-nowrap ${
           isUtility
-            ? "text-[13px] xl:text-[13.5px] font-medium"
-            : "text-[12.5px] xl:text-[13px] font-semibold uppercase tracking-[0.04em]"
+            ? "text-[14px] xl:text-[14.5px] font-medium"
+            : "text-[13px] xl:text-[14px] font-semibold uppercase tracking-[0.03em]"
         }`}
       >
         <AnimatedNavWrapper
@@ -1029,7 +1029,7 @@ export default function CleanHeader({
               {isTransparent ? (
                 <Link
                   href={homepageConfig.headerCtaHref || "/contact"}
-                  className="group hidden sm:inline-flex items-center gap-1.5 rounded-[6px] border border-white/75 bg-slate-950/25 px-4 py-1.5 text-[13px] font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-slate-900"
+                  className="group hidden sm:inline-flex items-center gap-1.5 rounded-[6px] border border-white/75 bg-slate-950/25 px-4 py-1.5 text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-slate-900"
                 >
                   <Send className="h-3.5 w-3.5 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   <span>{homepageConfig.headerCtaLabel}</span>
@@ -1037,7 +1037,7 @@ export default function CleanHeader({
               ) : (
                 <Link
                   href={homepageConfig.headerCtaHref || "/contact"}
-                  className="group hidden sm:inline-flex items-center gap-1.5 rounded-[6px] border-[1.5px] px-4 py-1.5 text-[13px] font-semibold transition-all duration-250 hover:shadow-md hover:-translate-y-0.5"
+                  className="group hidden sm:inline-flex items-center gap-1.5 rounded-[6px] border-[1.5px] px-4 py-1.5 text-[14.5px] font-semibold transition-all duration-250 hover:shadow-md hover:-translate-y-0.5"
                   style={{
                     borderColor: homepageConfig.accentColor,
                     color: homepageConfig.accentColor,

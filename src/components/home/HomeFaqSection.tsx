@@ -104,10 +104,10 @@ export function HomeFaqSection({
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
         {/* Centered Header */}
         <div className="text-center mb-7">
-          <div className="text-xs font-bold uppercase tracking-[0.16em] text-amberpeak-600 mb-1.5">
+          <div className="text-[13.5px] font-bold uppercase tracking-[0.16em] text-amberpeak-600 mb-1.5">
             What people ask
           </div>
-          <h2 className="font-display font-extrabold text-2xl sm:text-[30px] text-himalaya-900 tracking-tight">
+          <h2 className="font-display font-extrabold text-[26px] sm:text-[32px] text-himalaya-900 tracking-tight">
             Frequently Asked Questions
           </h2>
         </div>
@@ -131,21 +131,21 @@ export function HomeFaqSection({
                   className="w-full flex items-center justify-between gap-3 text-left group cursor-pointer"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <span className="w-7 h-7 rounded-full bg-himalaya-900 text-white text-xs font-display font-bold flex items-center justify-center shrink-0 tabular-nums">
+                    <span className="w-7.5 h-7.5 rounded-full bg-himalaya-900 text-white text-[13px] font-display font-bold flex items-center justify-center shrink-0 tabular-nums">
                       {num}
                     </span>
-                    <span className="font-display font-bold text-[15px] sm:text-[16px] text-himalaya-950 group-hover:text-himalaya-600 transition-colors leading-snug">
+                    <span className="font-display font-bold text-[16.5px] sm:text-[17.5px] text-himalaya-950 group-hover:text-himalaya-600 transition-colors leading-snug">
                       {faq.question}
                     </span>
                   </div>
 
-                  <span className="w-6.5 h-6.5 rounded-md border border-emerald-700/35 text-emerald-700 group-hover:bg-emerald-700 group-hover:text-white flex items-center justify-center shrink-0 font-bold text-sm leading-none transition-colors">
+                  <span className="w-7 h-7 rounded-md border border-emerald-700/35 text-emerald-700 group-hover:bg-emerald-700 group-hover:text-white flex items-center justify-center shrink-0 font-bold text-base leading-none transition-colors">
                     {isOpen ? "−" : "+"}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="pl-10.5 pr-4 sm:pr-6 pt-2.5 text-[14.5px] text-slate-600 leading-relaxed whitespace-pre-line">
+                  <div className="pl-11 pr-4 sm:pr-6 pt-2.5 text-[16px] text-slate-600 leading-relaxed whitespace-pre-line">
                     {faq.answer}
                   </div>
                 )}
@@ -162,10 +162,10 @@ export function HomeFaqSection({
               onClick={() => setShowingAll((prev) => !prev)}
               className="group inline-flex items-center gap-2.5 bg-white hover:bg-himalaya-50 border border-slate-300/90 pl-5 pr-2 py-2 rounded-full shadow-2xs transition-all cursor-pointer"
             >
-              <span className="font-display font-bold text-sm text-himalaya-900">
+              <span className="font-display font-bold text-[15.5px] text-himalaya-900">
                 {showingAll ? "Show Less" : "Explore All"}
               </span>
-              <span className="w-7.5 h-7.5 rounded-full bg-himalaya-900 group-hover:bg-himalaya-600 text-white flex items-center justify-center transition-colors">
+              <span className="w-8 h-8 rounded-full bg-himalaya-900 group-hover:bg-himalaya-600 text-white flex items-center justify-center transition-colors">
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </button>
@@ -174,10 +174,10 @@ export function HomeFaqSection({
               href="/contact"
               className="group inline-flex items-center gap-2.5 bg-white hover:bg-himalaya-50 border border-slate-300/90 pl-5 pr-2 py-2 rounded-full shadow-2xs transition-all"
             >
-              <span className="font-display font-bold text-sm text-himalaya-900">
+              <span className="font-display font-bold text-[15.5px] text-himalaya-900">
                 Ask Our Team
               </span>
-              <span className="w-7.5 h-7.5 rounded-full bg-himalaya-900 group-hover:bg-himalaya-600 text-white flex items-center justify-center transition-colors">
+              <span className="w-8 h-8 rounded-full bg-himalaya-900 group-hover:bg-himalaya-600 text-white flex items-center justify-center transition-colors">
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </Link>

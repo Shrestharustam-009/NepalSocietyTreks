@@ -104,18 +104,18 @@ export function HomeWhyChooseUsSection({
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-6 h-[2px] bg-slate-400" />
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-himalaya-800">
+              <span className="text-[13.5px] font-semibold uppercase tracking-[0.14em] text-himalaya-800">
                 {page?.eyebrow || "Discover the Difference"}
               </span>
             </div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-[30px] text-slate-950 tracking-tight">
+            <h2 className="font-display font-extrabold text-[26px] sm:text-[32px] text-slate-950 tracking-tight">
               {page?.title || "Why Trek With Us?"}
             </h2>
           </div>
 
           <Link
             href="/company/why-nepal-society-treks"
-            className="inline-flex items-center gap-1.5 self-start sm:self-end text-sm font-bold text-himalaya-600 hover:text-himalaya-800 transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 self-start sm:self-end text-[15.5px] font-bold text-himalaya-600 hover:text-himalaya-800 transition-colors shrink-0"
           >
             <span>Learn More About Our Standards</span>
             <ArrowRight className="w-4 h-4" />
@@ -140,11 +140,11 @@ export function HomeWhyChooseUsSection({
                   <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-[16px] text-slate-950 mb-1 leading-snug">
+                  <h3 className="font-display font-bold text-[18px] text-slate-950 mb-1 leading-snug">
                     {card.title}
                   </h3>
                   {card.description && (
-                    <p className="text-[14px] text-slate-600 leading-relaxed">
+                    <p className="text-[15.5px] text-slate-600 leading-relaxed">
                       {card.description}
                     </p>
                   )}
