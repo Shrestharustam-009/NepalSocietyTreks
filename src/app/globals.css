@@ -600,3 +600,42 @@ iframe.skiptranslate,
   background-color: transparent !important;
   box-shadow: none !important;
 }
+
+/* ────────── Zero-Flash Initial Translation Curtain (non-EN default/active) ────────── */
+#ft-lang-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background-color: #071526;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms ease-out, visibility 200ms ease-out;
+}
+
+html[data-ft-lang-boot="pending"] #ft-lang-curtain {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: none;
+}
+
+@keyframes ftLangSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ft-lang-spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  border: 2.5px solid rgba(125, 211, 252, 0.25);
+  border-top-color: #7dd3fc;
+  animation: ftLangSpin 0.75s linear infinite;
+}

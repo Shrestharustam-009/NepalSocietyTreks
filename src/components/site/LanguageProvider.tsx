@@ -45,6 +45,7 @@ interface TranslateElementConstructor {
 declare global {
   interface Window {
     __ftDomPatched?: boolean;
+    __ftLangBootFailSafe?: number;
     googleTranslateElementInit?: () => void;
     google?: {
       translate?: {
@@ -52,6 +53,32 @@ declare global {
       };
     };
   }
+}
+
+function revealLanguageBootCurtain() {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  if (window.__ftLangBootFailSafe) {
+    window.clearTimeout(window.__ftLangBootFailSafe);
+    window.__ftLangBootFailSafe = undefined;
+  }
+  if (document.documentElement.getAttribute("data-ft-lang-boot") === "pending") {
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        document.documentElement.setAttribute("data-ft-lang-boot", "ready");
+      });
+    });
+  }
+}
+
+function isPageVisiblyTranslated(): boolean {
+  if (typeof document === "undefined") return false;
+  const html = document.documentElement;
+  const hasClass =
+    html.classList.contains("translated-ltr") ||
+    html.classList.contains("translated-rtl");
+  if (!hasClass) return false;
+  const translatedNodes = document.querySelectorAll("header font, main font");
+  return translatedNodes.length >= 2;
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
@@ -188,6 +215,7 @@ export function LanguageProvider({
     script.onerror = () => {
       clearPollTimer();
       setIsTranslating(false);
+      revealLanguageBootCurtain();
     };
     document.head.appendChild(script);
   }, [clearPollTimer]);
@@ -213,21 +241,27 @@ export function LanguageProvider({
       }
 
       let attempts = 0;
-      const maxAttempts = 34; // ~5.1s total
+      const maxAttempts = 60; // ~3.6s total
       pollTimerRef.current = window.setInterval(() => {
         attempts += 1;
         if (tryApply() || attempts >= maxAttempts) {
           clearPollTimer();
           setIsTranslating(false);
+          if (attempts >= maxAttempts) {
+            revealLanguageBootCurtain();
+          }
         }
-      }, 150);
+      }, 60);
     },
     [clearPollTimer]
   );
 
   // Sync active language from visitor override or admin default on mount and route/default changes.
   useEffect(() => {
-    if (isAdmin) return;
+    if (isAdmin) {
+      revealLanguageBootCurtain();
+      return;
+    }
     patchDomForBrowserTranslate();
 
     const active = readActiveLanguage(defaultLanguage);
@@ -238,11 +272,40 @@ export function LanguageProvider({
       setGoogleTranslateCookie(active);
       ensureGoogleTranslateLoaded();
       applyGoogleTranslateLanguage(active);
-    } else {
-      clearPollTimer();
-      setIsTranslating(false);
-      setGoogleTranslateCookie("en");
+
+      if (isPageVisiblyTranslated()) {
+        revealLanguageBootCurtain();
+        return () => clearPollTimer();
+      }
+
+      let observer: MutationObserver | null = null;
+      if (typeof MutationObserver !== "undefined") {
+        const checkReady = () => {
+          if (isPageVisiblyTranslated()) {
+            observer?.disconnect();
+            observer = null;
+            revealLanguageBootCurtain();
+          }
+        };
+        observer = new MutationObserver(checkReady);
+        observer.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["class"],
+          childList: true,
+          subtree: true,
+        });
+      }
+
+      return () => {
+        observer?.disconnect();
+        clearPollTimer();
+      };
     }
+
+    clearPollTimer();
+    setIsTranslating(false);
+    setGoogleTranslateCookie("en");
+    revealLanguageBootCurtain();
 
     return () => clearPollTimer();
   }, [
@@ -310,13 +373,6 @@ export function LanguageProvider({
   return (
     <LanguageContext.Provider value={value}>
       {children}
-      {!isAdmin && (
-        <div
-          id={GOOGLE_ELEMENT_ID}
-          aria-hidden="true"
-          className="sr-only pointer-events-none fixed -left-[9999px] top-0 h-0 w-0 overflow-hidden"
-        />
-      )}
     </LanguageContext.Provider>
   );
 }

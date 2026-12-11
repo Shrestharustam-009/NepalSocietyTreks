@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RouteLoadingIndicator from "@/components/RouteLoadingIndicator";
 import { LanguageProvider } from "@/components/site/LanguageProvider";
+import { NepalSocietyLogoMark } from "@/components/brand/NepalSocietyLogo";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -109,14 +110,46 @@ export default async function RootLayout({
     "--brand-accent": homepageConfig.accentColor,
   } as CSSProperties;
 
+  const langBootScript = `(function(){try{if(location.pathname.indexOf('/admin')===0)return;var def=${JSON.stringify(settings.defaultLanguage)};var valid={en:1,fr:1,ne:1,'zh-CN':1};var active=def;var storedDef=localStorage.getItem('ft_lang_default');var storedChoice=localStorage.getItem('ft_lang');if(storedDef!==def){localStorage.setItem('ft_lang_default',def);localStorage.removeItem('ft_lang');active=def;}else if(storedChoice&&valid[storedChoice]){active=storedChoice;}document.documentElement.lang=active;var host=location.hostname;var isDom=host.indexOf('.')!==-1&&!/^\\d{1,3}(\\.\\d{1,3}){3}$/.test(host);if(active!=='en'){document.cookie='googtrans=/en/'+active+'; path=/; SameSite=Lax';if(isDom)document.cookie='googtrans=/en/'+active+'; path=/; domain=.'+host+'; SameSite=Lax';document.documentElement.setAttribute('data-ft-lang-boot','pending');window.__ftLangBootFailSafe=setTimeout(function(){document.documentElement.setAttribute('data-ft-lang-boot','ready');},3000);}else{var past='Thu, 01 Jan 1970 00:00:00 GMT';document.cookie='googtrans=; expires='+past+'; path=/; SameSite=Lax';document.cookie='googtrans=; expires='+past+'; path=/; domain='+host+'; SameSite=Lax';if(isDom)document.cookie='googtrans=; expires='+past+'; path=/; domain=.'+host+'; SameSite=Lax';}}catch(e){}})();`;
+
   return (
     <html
       lang={settings.defaultLanguage}
       data-scroll-behavior="smooth"
       style={brandVars}
+      suppressHydrationWarning
       className={`${inter.variable} ${plusJakarta.variable} scroll-smooth`}
     >
+      <head>
+        <link rel="preconnect" href="https://translate.google.com" />
+        <link rel="preconnect" href="https://translate.googleapis.com" />
+        {settings.defaultLanguage !== "en" && (
+          <link
+            rel="preload"
+            as="script"
+            href="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+          />
+        )}
+        <script
+          id="ft-lang-boot-script"
+          dangerouslySetInnerHTML={{ __html: langBootScript }}
+        />
+      </head>
       <body className="bg-white font-sans text-[#0F172A] antialiased selection:bg-[#1D4ED8] selection:text-white min-h-screen flex flex-col">
+        <div
+          id="ft-lang-curtain"
+          translate="no"
+          className="notranslate"
+          aria-hidden="true"
+        >
+          <NepalSocietyLogoMark className="h-12 w-16 text-white/95" />
+          <div className="ft-lang-spinner" />
+        </div>
+        <div
+          id="google_translate_element"
+          aria-hidden="true"
+          className="sr-only pointer-events-none fixed -left-[9999px] top-0 h-0 w-0 overflow-hidden"
+        />
         <JsonLd data={buildOrganizationJsonLd(settings)} />
         <JsonLd data={buildWebSiteJsonLd(settings)} />
         <Suspense fallback={null}>

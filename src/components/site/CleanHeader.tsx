@@ -575,7 +575,12 @@ export default function CleanHeader({
       homepageConfig.headerNavItems && homepageConfig.headerNavItems.length > 0
         ? homepageConfig.headerNavItems
         : DEFAULT_HEADER_NAV_ITEMS;
-    return source.filter((item) => item.visible);
+    return source.filter(
+      (item) =>
+        item.visible &&
+        item.id !== "route-directory" &&
+        item.href !== "/treks"
+    );
   }, [homepageConfig.headerNavItems]);
 
   const mainNavItems = useMemo(
@@ -653,8 +658,8 @@ export default function CleanHeader({
             }}
             className={`group cursor-pointer whitespace-nowrap ${
               isUtility
-                ? "text-[14px] xl:text-[14.5px] font-medium"
-                : "text-[13px] xl:text-[14px] font-semibold uppercase tracking-[0.03em]"
+                ? "text-[13px] xl:text-[13.5px] font-medium"
+                : "text-[12px] xl:text-[13px] font-semibold uppercase tracking-[0.02em]"
             }`}
           >
             <AnimatedNavWrapper
@@ -741,8 +746,8 @@ export default function CleanHeader({
             }}
             className={`group cursor-pointer whitespace-nowrap ${
               isUtility
-                ? "text-[14px] xl:text-[14.5px] font-medium"
-                : "text-[13px] xl:text-[14px] font-semibold uppercase tracking-[0.03em]"
+                ? "text-[13px] xl:text-[13.5px] font-medium"
+                : "text-[12px] xl:text-[13px] font-semibold uppercase tracking-[0.02em]"
             }`}
           >
             <AnimatedNavWrapper
@@ -831,8 +836,8 @@ export default function CleanHeader({
             }}
             className={`group cursor-pointer whitespace-nowrap ${
               isUtility
-                ? "text-[14px] xl:text-[14.5px] font-medium"
-                : "text-[13px] xl:text-[14px] font-semibold uppercase tracking-[0.03em]"
+                ? "text-[13px] xl:text-[13.5px] font-medium"
+                : "text-[12px] xl:text-[13px] font-semibold uppercase tracking-[0.02em]"
             }`}
           >
             <AnimatedNavWrapper
@@ -881,8 +886,8 @@ export default function CleanHeader({
         onMouseEnter={handleRegularLinkEnter}
         className={`group whitespace-nowrap ${
           isUtility
-            ? "text-[14px] xl:text-[14.5px] font-medium"
-            : "text-[13px] xl:text-[14px] font-semibold uppercase tracking-[0.03em]"
+            ? "text-[13px] xl:text-[13.5px] font-medium"
+            : "text-[12px] xl:text-[13px] font-semibold uppercase tracking-[0.02em]"
         }`}
       >
         <AnimatedNavWrapper
@@ -1094,16 +1099,16 @@ export default function CleanHeader({
 
           {/* Lower Navigation Row (Desktop) */}
           <div
-            className={`hidden lg:flex items-center justify-between gap-4 border-t py-1.5 transition-colors ${
+            className={`hidden lg:flex items-center justify-between gap-3 border-t py-1.5 transition-colors ${
               isTransparent ? "border-white/15" : "border-slate-100"
             }`}
           >
-            <nav className="flex-1 flex items-center justify-center xl:pl-10 gap-1.5 xl:gap-3 min-w-0">
+            <nav className="flex-1 flex flex-wrap items-center justify-center gap-x-1 xl:gap-x-2 gap-y-1 min-w-0">
               {mainNavItems.map((item) => renderDesktopNavItem(item, false))}
             </nav>
 
             {utilityNavItems.length > 0 && (
-              <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex items-center gap-1.5 shrink-0 pl-2">
                 {utilityNavItems.map((item, idx) => (
                   <div key={item.id} className="flex items-center gap-1.5">
                     {idx > 0 && (

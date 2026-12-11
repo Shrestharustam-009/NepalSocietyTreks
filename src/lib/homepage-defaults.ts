@@ -167,14 +167,6 @@ export const DEFAULT_HEADER_NAV_ITEMS: HeaderNavItemDTO[] = [
     visible: true,
   },
   {
-    id: "route-directory",
-    label: "Route Directory",
-    href: "/treks",
-    kind: "link",
-    slot: "utility",
-    visible: true,
-  },
-  {
     id: "account",
     label: "Account",
     href: "/account",
