@@ -56,7 +56,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
-  serverExternalPackages: ["@prisma/client", "bcryptjs", "@node-rs/argon2"],
+  experimental: {
+    proxyClientMaxBodySize: "210mb",
+    cpus: 4,
+  },
+  serverExternalPackages: ["@prisma/client", "bcryptjs", "@node-rs/argon2", "sharp"],
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

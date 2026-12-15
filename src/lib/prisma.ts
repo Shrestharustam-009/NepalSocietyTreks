@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 
-const PRISMA_SCHEMA_VERSION = "2026-12-07-v10";
+const PRISMA_SCHEMA_VERSION = "2026-12-14-v11";
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
@@ -18,9 +18,7 @@ export const prisma =
             : ["error"],
       });
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-  globalForPrisma.prismaVersion = PRISMA_SCHEMA_VERSION;
-}
+globalForPrisma.prisma = prisma;
+globalForPrisma.prismaVersion = PRISMA_SCHEMA_VERSION;
 
 export default prisma;

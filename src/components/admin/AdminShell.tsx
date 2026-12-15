@@ -18,6 +18,7 @@ import {
   Mountain,
   Search,
   ShieldCheck,
+  Sparkles,
   X,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth/client";
@@ -86,6 +87,13 @@ export default function AdminShell({
       href: "/admin/trips",
       label: "Trips & Packages",
       icon: Mountain,
+      visible: canReadTrips,
+      exact: false,
+    },
+    {
+      href: "/admin/bot",
+      label: "Kushal bot V5",
+      icon: Sparkles,
       visible: canReadTrips,
       exact: false,
     },

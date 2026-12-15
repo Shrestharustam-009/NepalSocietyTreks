@@ -2,6 +2,8 @@
 
 import type { TripCurrencyDisplayMode } from "./types";
 
+export const USD_EXCHANGE_RATE = 135;
+
 export function formatRs(amount: number): string {
   return `Rs. ${new Intl.NumberFormat("en-IN").format(Math.round(amount))}`;
 }

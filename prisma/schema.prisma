@@ -980,3 +980,55 @@ model SiteFaq {
 
   @@index([isPublished, sortOrder])
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 8. KUSHAL'S BOT V4 — ENCRYPTED ENGINE CONFIG & BACKGROUND IMPORT JOBS
+// ─────────────────────────────────────────────────────────────────────────────
+
+model BotConfig {
+  id                  String   @id @default("default")
+  geminiApiKeyEnc     String?  @db.Text
+  geminiModel         String   @default("gemini-2.5-flash")
+  openaiApiKeyEnc     String?  @db.Text
+  openaiModel         String   @default("gpt-4o-mini")
+  unsplashKeyEnc      String?  @db.Text
+  pexelsKeyEnc        String?  @db.Text
+  eurExchangeRate     Float    @default(145.0)
+  defaultLanguageMode String   @default("translate_to_en")
+  updatedByAdminId    String?
+  updatedAt           DateTime @updatedAt
+}
+
+model BotImportJob {
+  id                  String    @id @default(cuid())
+  adminUserId         String
+  sourceKind          String
+  sourceName          String
+  sourceSizeBytes     Int       @default(0)
+  mode                String    @default("auto")
+  tone                String    @default("editorial")
+  customTone          String?
+  languageMode        String    @default("translate_to_en")
+  duplicatePolicy     String    @default("update_draft")
+  autoLinkMedia       Boolean   @default(true)
+  autoLinkGuides      Boolean   @default(true)
+  autoCommit          Boolean   @default(false)
+  status              String    @default("QUEUED")
+  progressPercent     Int       @default(0)
+  currentStep         String    @default("Queued for extraction")
+  totalSections       Int       @default(0)
+  processedSections   Int       @default(0)
+  embeddedImagesCount Int       @default(0)
+  outlineSummary      String?   @db.Text
+  skippedSections     Json      @default("[]")
+  extractedItems      Json      @default("[]")
+  savedResults        Json      @default("[]")
+  warnings            Json      @default("[]")
+  errorMessage        String?   @db.Text
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  completedAt         DateTime?
+
+  @@index([adminUserId, createdAt])
+  @@index([status, createdAt])
+}
