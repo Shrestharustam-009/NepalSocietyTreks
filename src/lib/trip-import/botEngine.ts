@@ -6,6 +6,11 @@ import {
   type BotLanguageMode,
 } from "@/lib/trip-import/botConfig";
 import {
+  buildGeminiGenerateRequest,
+  isVertexExpressApiKey,
+  normalizeGeminiModelId,
+} from "@/lib/trip-import/geminiModels";
+import {
   BOT_TONE_PRESETS,
   type BotToneId,
 } from "@/lib/trip-import/botTonePresets";
@@ -274,15 +279,22 @@ export async function callLlmForJson(params: {
 
   try {
     if (geminiKey) {
-      const primaryModel = secrets.geminiModel || "gemini-2.5-flash";
+      const isVertexExpress = isVertexExpressApiKey(geminiKey);
+      const primaryModel =
+        normalizeGeminiModelId(secrets.geminiModel || "") || "gemini-2.5-flash";
       const modelChain = Array.from(
-        new Set([primaryModel, "gemini-2.5-flash-lite", "gemini-2.0-flash"])
+        new Set([
+          primaryModel,
+          "gemini-2.5-flash",
+          "gemini-2.5-flash-lite",
+          "gemini-2.0-flash",
+        ])
       );
 
       const parts: Array<Record<string, unknown>> = [{ text: params.prompt }];
 
       if (params.source.kind === "pdf") {
-        if (params.preUploadedPdf) {
+        if (params.preUploadedPdf && !isVertexExpress) {
           parts.push({
             fileData: {
               mimeType: params.preUploadedPdf.mimeType,
@@ -295,7 +307,7 @@ export async function callLlmForJson(params: {
             params.source.buffer?.length ??
             Math.floor((params.source.base64.length * 3) / 4);
 
-          if (byteLen > GEMINI_FILES_API_THRESHOLD_BYTES) {
+          if (!isVertexExpress && byteLen > GEMINI_FILES_API_THRESHOLD_BYTES) {
             const pdfBuf =
               params.source.buffer ?? Buffer.from(params.source.base64, "base64");
             ephemeralUpload = await uploadPdfToGeminiFilesApi({
@@ -310,6 +322,11 @@ export async function callLlmForJson(params: {
               },
             });
           } else {
+            if (isVertexExpress && byteLen > 20 * 1024 * 1024) {
+              throw new Error(
+                "PDF exceeds Vertex AI Express 20 MB inline limit. Split the PDF, convert to DOCX, or use a Google AI Studio key (AIza...) for up to 50 MB PDF streaming."
+              );
+            }
             const b64 =
               params.source.base64 ||
               (params.source.buffer ? params.source.buffer.toString("base64") : "");
@@ -340,15 +357,13 @@ export async function callLlmForJson(params: {
 
       for (let i = 0; i < modelChain.length; i++) {
         const candidateModel = modelChain[i]!;
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-          candidateModel
-        )}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+        const reqMeta = buildGeminiGenerateRequest(candidateModel, geminiKey);
 
         for (let retry = 0; retry < 2; retry++) {
           try {
-            const attempt = await fetch(endpoint, {
+            const attempt = await fetch(reqMeta.endpoint, {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: reqMeta.headers,
               body: requestBody,
               signal: AbortSignal.timeout(120000),
             });
@@ -1522,7 +1537,11 @@ export async function runSmartBundleExtraction(params: {
           src.byteLength ??
           src.buffer?.length ??
           Math.floor((src.base64.length * 3) / 4);
-        if (byteLen > GEMINI_FILES_API_THRESHOLD_BYTES && secrets.geminiApiKey) {
+        if (
+          byteLen > GEMINI_FILES_API_THRESHOLD_BYTES &&
+          secrets.geminiApiKey &&
+          !isVertexExpressApiKey(secrets.geminiApiKey)
+        ) {
           await params.onProgress?.({
             status: "OUTLINING",
             progressPercent: 16,

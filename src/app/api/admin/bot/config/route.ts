@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireAdminApi } from "@/lib/auth/guards";
 import {
   getBotConfigStatus,
+  listAvailableGeminiModels,
   saveBotConfig,
   testGeminiApiKey,
 } from "@/lib/trip-import/botConfig";
@@ -11,7 +12,13 @@ import { requireBotStudioUnlockedApi } from "@/lib/trip-import/botStudioAuth";
 const updateConfigSchema = z.object({
   geminiApiKey: z.string().trim().max(300).optional(),
   clearGeminiKey: z.boolean().optional(),
-  geminiModel: z.string().trim().min(3).max(80).optional(),
+  geminiModel: z
+    .string()
+    .trim()
+    .min(3)
+    .max(120)
+    .regex(/^[a-zA-Z0-9._:/-]+$/, "Invalid Gemini model ID format.")
+    .optional(),
   openaiApiKey: z.string().trim().max(300).optional(),
   clearOpenAiKey: z.boolean().optional(),
   openaiModel: z.string().trim().min(3).max(80).optional(),
@@ -24,8 +31,9 @@ const updateConfigSchema = z.object({
 });
 
 const testConfigSchema = z.object({
+  action: z.enum(["test", "list_models"]).optional().default("test"),
   geminiApiKey: z.string().trim().max(300).optional(),
-  geminiModel: z.string().trim().max(80).optional(),
+  geminiModel: z.string().trim().max(120).optional(),
 });
 
 export async function GET(request: Request) {
@@ -77,6 +85,15 @@ export async function POST(request: Request) {
   try {
     const body = await request.json().catch(() => ({}));
     const parsed = testConfigSchema.safeParse(body);
+    const action = parsed.success ? parsed.data.action : "test";
+
+    if (action === "list_models") {
+      const listResult = await listAvailableGeminiModels(
+        parsed.success ? parsed.data.geminiApiKey : undefined
+      );
+      return NextResponse.json(listResult, { status: listResult.ok ? 200 : 400 });
+    }
+
     const result = await testGeminiApiKey({
       overrideKey: parsed.success ? parsed.data.geminiApiKey : undefined,
       overrideModel: parsed.success ? parsed.data.geminiModel : undefined,

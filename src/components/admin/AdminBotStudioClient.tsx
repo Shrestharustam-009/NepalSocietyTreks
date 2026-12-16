@@ -43,6 +43,11 @@ import {
   BOT_TONE_PRESETS,
   type BotToneId,
 } from "@/lib/trip-import/botTonePresets";
+import {
+  CURATED_GEMINI_MODELS,
+  normalizeGeminiModelId,
+  type GeminiModelOption,
+} from "@/lib/trip-import/geminiModels";
 import type {
   BotExtractedItem,
   BotImportJobDTO,
@@ -111,9 +116,20 @@ export default function AdminBotStudioClient({
   );
   const [geminiKeyInput, setGeminiKeyInput] = useState("");
   const [showGeminiPlain, setShowGeminiPlain] = useState(false);
-  const [geminiModelInput, setGeminiModelInput] = useState(
+  const initialModelId = normalizeGeminiModelId(
     initialConfig.geminiModel || "gemini-2.5-flash"
   );
+  const initialIsPreset = CURATED_GEMINI_MODELS.some(
+    (m) => m.id === initialModelId
+  );
+  const [geminiModelInput, setGeminiModelInput] = useState(initialModelId);
+  const [useCustomGeminiModel, setUseCustomGeminiModel] = useState(
+    !initialIsPreset
+  );
+  const [liveGeminiModels, setLiveGeminiModels] = useState<GeminiModelOption[]>(
+    []
+  );
+  const [loadingModels, setLoadingModels] = useState(false);
   const [openaiKeyInput, setOpenaiKeyInput] = useState("");
   const [unsplashKeyInput, setUnsplashKeyInput] = useState("");
   const [pexelsKeyInput, setPexelsKeyInput] = useState("");
@@ -258,6 +274,46 @@ export default function AdminBotStudioClient({
       setConfigNotice({ ok: false, text: "Network error while saving settings." });
     } finally {
       setSavingConfig(false);
+    }
+  }
+
+  async function handleLoadLiveModels() {
+    setLoadingModels(true);
+    setConfigNotice(null);
+    try {
+      const res = await authFetch("/api/admin/bot/config", {
+        method: "POST",
+        body: JSON.stringify({
+          action: "list_models",
+          ...(geminiKeyInput.trim() ? { geminiApiKey: geminiKeyInput.trim() } : {}),
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        models?: GeminiModelOption[];
+        message?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setConfigNotice({
+          ok: false,
+          text: data.message || "Could not fetch live Gemini models.",
+        });
+      } else {
+        const fetched = Array.isArray(data.models) ? data.models : [];
+        setLiveGeminiModels(fetched);
+        setConfigNotice({
+          ok: true,
+          text:
+            data.message || `Loaded ${fetched.length} live Gemini model(s).`,
+        });
+      }
+    } catch {
+      setConfigNotice({
+        ok: false,
+        text: "Network error loading live Gemini models.",
+      });
+    } finally {
+      setLoadingModels(false);
     }
   }
 
@@ -821,7 +877,7 @@ export default function AdminBotStudioClient({
                   type={showGeminiPlain ? "text" : "password"}
                   value={geminiKeyInput}
                   onChange={(e) => setGeminiKeyInput(e.target.value)}
-                  placeholder="AIzaSy... (leave blank to keep existing key)"
+                  placeholder="AIzaSy... (AI Studio) or AQ.Ab... (Vertex AI Express)"
                   className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 pr-9 text-xs font-mono text-slate-900 outline-none focus:border-[#104b87]"
                 />
                 <button
@@ -837,21 +893,93 @@ export default function AdminBotStudioClient({
                   )}
                 </button>
               </div>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_120px] gap-2">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                    Gemini Model
-                  </label>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <label className="text-[11px] font-semibold text-slate-600">
+                      Gemini Model
+                    </label>
+                    <button
+                      type="button"
+                      disabled={loadingModels || savingConfig}
+                      onClick={() => void handleLoadLiveModels()}
+                      className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-[#104b87] hover:underline disabled:opacity-50 cursor-pointer"
+                      title="Fetch all live Gemini models available on your API key"
+                    >
+                      {loadingModels ? (
+                        <Loader2 className="h-3 w-3 animate-spin" />
+                      ) : (
+                        <RefreshCw className="h-3 w-3" />
+                      )}
+                      <span>{loadingModels ? "Loading…" : "Load Live Models"}</span>
+                    </button>
+                  </div>
                   <select
-                    value={geminiModelInput}
-                    onChange={(e) => setGeminiModelInput(e.target.value)}
+                    value={
+                      useCustomGeminiModel
+                        ? "__custom__"
+                        : geminiModelInput
+                    }
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      if (val === "__custom__") {
+                        setUseCustomGeminiModel(true);
+                      } else {
+                        setUseCustomGeminiModel(false);
+                        setGeminiModelInput(val);
+                      }
+                    }}
                     className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-[#104b87]"
                   >
-                    <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
-                    <option value="gemini-2.5-pro">gemini-2.5-pro (Highest Accuracy)</option>
-                    <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Fastest)</option>
-                    <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                    {liveGeminiModels.length > 0 && (
+                      <optgroup label="Live Models Available on Your Key">
+                        {liveGeminiModels.map((m) => (
+                          <option key={`live-${m.id}`} value={m.id}>
+                            {m.label}
+                          </option>
+                        ))}
+                      </optgroup>
+                    )}
+                    <optgroup label="Gemini 3.5 & 3.x Series">
+                      {CURATED_GEMINI_MODELS.filter((m) => m.group === "gemini-3").map(
+                        (m) => (
+                          <option key={m.id} value={m.id}>
+                            {m.label}
+                          </option>
+                        )
+                      )}
+                    </optgroup>
+                    <optgroup label="Gemini 2.5 Series">
+                      {CURATED_GEMINI_MODELS.filter((m) => m.group === "gemini-2.5").map(
+                        (m) => (
+                          <option key={m.id} value={m.id}>
+                            {m.label}
+                          </option>
+                        )
+                      )}
+                    </optgroup>
+                    <optgroup label="Gemini 2.0 & Auto-Latest">
+                      {CURATED_GEMINI_MODELS.filter((m) => m.group === "gemini-2.0").map(
+                        (m) => (
+                          <option key={m.id} value={m.id}>
+                            {m.label}
+                          </option>
+                        )
+                      )}
+                    </optgroup>
+                    <optgroup label="Other / Future Releases">
+                      <option value="__custom__">Custom Model ID…</option>
+                    </optgroup>
                   </select>
+                  {useCustomGeminiModel && (
+                    <input
+                      type="text"
+                      value={geminiModelInput}
+                      onChange={(e) => setGeminiModelInput(e.target.value)}
+                      placeholder="e.g. gemini-3.5-pro or gemini-3.5-flash"
+                      className="mt-1.5 w-full rounded-lg border border-blue-200 bg-white px-2.5 py-1.5 text-xs font-mono text-slate-900 outline-none focus:border-[#104b87]"
+                    />
+                  )}
                 </div>
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-600 mb-1">

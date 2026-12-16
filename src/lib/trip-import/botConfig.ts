@@ -1,6 +1,13 @@
 import "server-only";
 import prisma from "@/lib/prisma";
 import { decryptSecret, encryptSecret } from "@/lib/auth/crypto";
+import {
+  buildGeminiGenerateRequest,
+  CURATED_GEMINI_MODELS,
+  isVertexExpressApiKey,
+  normalizeGeminiModelId,
+  type GeminiModelOption,
+} from "@/lib/trip-import/geminiModels";
 
 export type KeySource = "database" | "env" | "none";
 export type BotLanguageMode = "translate_to_en" | "keep_source";
@@ -178,7 +185,9 @@ export async function saveBotConfig(
       : existing?.pexelsKeyEnc ?? null;
 
   const nextGeminiModel =
-    input.geminiModel?.trim() || existing?.geminiModel || "gemini-2.5-flash";
+    normalizeGeminiModelId(input.geminiModel || "") ||
+    existing?.geminiModel ||
+    "gemini-2.5-flash";
   const nextOpenAiModel =
     input.openaiModel?.trim() || existing?.openaiModel || "gpt-4o-mini";
   const nextEurRate =
@@ -232,7 +241,10 @@ export async function testGeminiApiKey(params?: {
 }): Promise<{ ok: boolean; model: string; message: string }> {
   const secrets = await getEffectiveBotSecrets();
   const key = params?.overrideKey?.trim() || secrets.geminiApiKey;
-  const model = params?.overrideModel?.trim() || secrets.geminiModel || "gemini-2.5-flash";
+  const model =
+    normalizeGeminiModelId(params?.overrideModel || "") ||
+    secrets.geminiModel ||
+    "gemini-2.5-flash";
 
   if (!key) {
     return {
@@ -243,6 +255,41 @@ export async function testGeminiApiKey(params?: {
   }
 
   try {
+    // Vertex AI Express Mode keys (`AQ.`) use aiplatform.googleapis.com generateContent
+    if (isVertexExpressApiKey(key)) {
+      const req = buildGeminiGenerateRequest(model, key);
+      const res = await fetch(req.endpoint, {
+        method: "POST",
+        headers: req.headers,
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: "Reply OK" }] }],
+          generationConfig: { maxOutputTokens: 8, temperature: 0 },
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => "");
+        let detail = errBody.slice(0, 200);
+        try {
+          const parsed = JSON.parse(errBody) as { error?: { message?: string } };
+          if (parsed.error?.message) detail = parsed.error.message;
+        } catch {}
+        return {
+          ok: false,
+          model,
+          message: `Vertex AI Express error (HTTP ${res.status}) for "${model}": ${detail || "Check API key or choose another Gemini model."}`,
+        };
+      }
+
+      return {
+        ok: true,
+        model,
+        message: `Connected cleanly via Vertex AI Express Mode to "${model}"! Ready for extraction.`,
+      };
+    }
+
+    // Standard Google AI Studio keys (`AIza...`)
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
       model
     )}?key=${encodeURIComponent(key)}`;
@@ -261,7 +308,7 @@ export async function testGeminiApiKey(params?: {
       return {
         ok: false,
         model,
-        message: `Gemini rejected the key (HTTP ${res.status}): ${detail || "Invalid or unauthorized API key."}`,
+        message: `Gemini AI Studio rejected the key/model (HTTP ${res.status}): ${detail || "Invalid API key or model not found."}`,
       };
     }
 
@@ -269,7 +316,7 @@ export async function testGeminiApiKey(params?: {
     return {
       ok: true,
       model,
-      message: `Connected cleanly to ${data.displayName || model}! Ready for large PDF, DOCX, ZIP & URL extraction.`,
+      message: `Connected cleanly via Google AI Studio to ${data.displayName || model}! Ready for large PDF, DOCX, ZIP & URL extraction.`,
     };
   } catch (err) {
     return {
@@ -278,6 +325,109 @@ export async function testGeminiApiKey(params?: {
       message:
         err instanceof Error
           ? `Connection error: ${err.message}`
+          : "Unable to reach Google Gemini API.",
+    };
+  }
+}
+
+/**
+ * Fetches live Gemini models enabled on the configured API key that support
+ * `generateContent`, so new releases (Gemini 3.5, 3.x, etc.) appear immediately.
+ */
+export async function listAvailableGeminiModels(overrideKey?: string): Promise<{
+  ok: boolean;
+  models: GeminiModelOption[];
+  message: string;
+}> {
+  const secrets = await getEffectiveBotSecrets();
+  const key = overrideKey?.trim() || secrets.geminiApiKey;
+
+  if (!key) {
+    return {
+      ok: false,
+      models: [],
+      message: "Save or enter a Gemini API key first to load live models.",
+    };
+  }
+
+  if (isVertexExpressApiKey(key)) {
+    return {
+      ok: true,
+      models: CURATED_GEMINI_MODELS.map((m) => ({ ...m, group: "live" as const })),
+      message:
+        "Vertex AI Express key detected — loaded curated Gemini 3.5 / 3.x / 2.5 / 2.0 models. Pick any model or enter a Custom Model ID and click Test Connection.",
+    };
+  }
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=${encodeURIComponent(
+        key
+      )}`,
+      { method: "GET", signal: AbortSignal.timeout(12000) }
+    );
+
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => "");
+      let detail = errBody.slice(0, 180);
+      try {
+        const parsed = JSON.parse(errBody) as { error?: { message?: string } };
+        if (parsed.error?.message) detail = parsed.error.message;
+      } catch {}
+      return {
+        ok: false,
+        models: [],
+        message: `Could not fetch models (HTTP ${res.status}): ${detail || "Check API key."}`,
+      };
+    }
+
+    const data = (await res.json()) as {
+      models?: Array<{
+        name?: string;
+        displayName?: string;
+        supportedGenerationMethods?: string[];
+      }>;
+    };
+
+    const models: GeminiModelOption[] = (data.models ?? [])
+      .filter((m) => {
+        const id = normalizeGeminiModelId(m.name || "");
+        const methods = m.supportedGenerationMethods ?? [];
+        if (!id.startsWith("gemini-")) return false;
+        if (!methods.includes("generateContent")) return false;
+        if (/(embedding|imagen|tts|native-audio|aqa|robotics|computer-use)/i.test(id)) {
+          return false;
+        }
+        return true;
+      })
+      .map((m) => {
+        const id = normalizeGeminiModelId(m.name || "");
+        const display = m.displayName?.trim();
+        return {
+          id,
+          label: display && display.toLowerCase() !== id.toLowerCase()
+            ? `${id} — ${display}`
+            : id,
+          group: "live" as const,
+        };
+      })
+      .sort((a, b) => b.id.localeCompare(a.id, undefined, { numeric: true }));
+
+    return {
+      ok: true,
+      models,
+      message:
+        models.length > 0
+          ? `Loaded ${models.length} live Gemini model(s) from your API key.`
+          : "No generateContent Gemini models were returned for this key.",
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      models: [],
+      message:
+        err instanceof Error
+          ? `Connection error loading models: ${err.message}`
           : "Unable to reach Google Gemini API.",
     };
   }
